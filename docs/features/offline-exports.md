@@ -2,9 +2,15 @@
 title: "Offline exports"
 icon: material/export-variant
 description: "Serverless exports: a dashboard as one self-contained HTML file that opens with no server, a Quarto report, or both in one file."
+glightbox: true
 ---
 
 # :material-export-variant: Offline exports <small>(v1.23.0+)</small>
+
+<figure markdown="span">
+  <video preload="none" data-autoplay controls muted loop playsinline poster="../../images/features/offline-exports/offline_file_filter.webp" src="../../images/features/offline-exports/offline_file_filter.mp4"></video>
+  <figcaption>The exported iris dashboard opened from a <code>file://</code> URL with the network off: picking Setosa redraws the figures in the browser.</figcaption>
+</figure>
 
 A dashboard can leave Depictio as a file. The **serverless** export is one self-contained
 HTML file holding the dashboard and its data: it opens by double-clicking, from a USB stick
@@ -27,6 +33,9 @@ HTML, PDF), and **Report + dashboard** puts both in one file.
 
 ## Export a dashboard
 
+[![Dashboard settings, Export: the Report, Report + dashboard, Dashboard only and Quarto notebook cards](../images/features/offline-exports/settings_export_light.webp#only-light){ width="860" }](../images/features/offline-exports/settings_export_light.webp){target=_blank}
+[![Dashboard settings, Export: the Report, Report + dashboard, Dashboard only and Quarto notebook cards](../images/features/offline-exports/settings_export_dark.webp#only-dark){ width="860" }](../images/features/offline-exports/settings_export_dark.webp){target=_blank}
+
 1. Open the dashboard and its **Settings** (the gear), then **Export**.
 2. Pick a format card. **Report + dashboard** is the one to send.
 3. Read the summary (which tiles stay interactive, the estimated size), then export.
@@ -36,6 +45,9 @@ The file opens on the filters you had when you clicked (v1.24.0+), and a reader 
 them from there. Nothing in it can be saved back: it is a copy to send, not a workspace.
 
 ## What you get
+
+[![The export window: tiles that stay interactive, the estimated size, what the file carries, Tile by tile and Advanced options](../images/features/offline-exports/static_export_window_light.webp#only-light){ width="780" }](../images/features/offline-exports/static_export_window_light.webp){target=_blank}
+[![The export window: tiles that stay interactive, the estimated size, what the file carries, Tile by tile and Advanced options](../images/features/offline-exports/static_export_window_dark.webp#only-dark){ width="780" }](../images/features/offline-exports/static_export_window_dark.webp){target=_blank}
 
 | Card | File | Who may export |
 |------|------|----------------|
@@ -76,6 +88,9 @@ only, and the export window says so.
 
 ### Report editor <span class="ver-badge">v1.24.0+</span> { #report-editor }
 
+[![The report editor: front matter and structure on the left, the live preview on the right](../images/features/offline-exports/report_editor_light.webp#only-light)](../images/features/offline-exports/report_editor_light.webp){target=_blank}
+[![The report editor: front matter and structure on the left, the live preview on the right](../images/features/offline-exports/report_editor_dark.webp#only-dark)](../images/features/offline-exports/report_editor_dark.webp){target=_blank}
+
 With `DEPICTIO_REPORT_EDITOR_ENABLED`, project owners and editors get **Customise report…**
 on the report card. It opens a side-by-side page (`/dashboard-report/<id>`):
 
@@ -86,6 +101,9 @@ on the report card. It opens a side-by-side page (`/dashboard-report/<id>`):
 The report layout is versioned with the dashboard, so a restore brings it back.
 
 ## Visitors of a public project <span class="ver-badge">v1.24.1+</span> { #public-visitors }
+
+[![The export window of a public dashboard on Ready copy: dashboard only, report + dashboard and the PDF, with their sizes](../images/features/offline-exports/visitor_ready_copy_light.webp#only-light){ width="780" }](../images/features/offline-exports/visitor_ready_copy_light.webp){target=_blank}
+[![The export window of a public dashboard on Ready copy: dashboard only, report + dashboard and the PDF, with their sizes](../images/features/offline-exports/visitor_ready_copy_dark.webp#only-dark){ width="780" }](../images/features/offline-exports/visitor_ready_copy_dark.webp){target=_blank}
 
 With `DEPICTIO_STATIC_EXPORT_PUBLIC_DOWNLOAD_ENABLED=true` as well, a public project's visitors
 get its dashboards as files from the same **Settings › Export**. Each format opens on a
@@ -100,6 +118,12 @@ get its dashboards as files from the same **Settings › Export**. Each format o
 dashboard file, its PDF and the dashboard alone as plain download links, with *Your own view*
 folded below. While the report is still being prepared the card says so and checks again every
 30 s. Owners see the same card, so they see what visitors get.
+
+[![Project Permissions: the Public switch and Offline copy for visitors](../images/features/offline-exports/permissions_offline_copy_light.webp#only-light)](../images/features/offline-exports/permissions_offline_copy_light.webp){target=_blank}
+[![Project Permissions: the Public switch and Offline copy for visitors](../images/features/offline-exports/permissions_offline_copy_dark.webp#only-dark)](../images/features/offline-exports/permissions_offline_copy_dark.webp){target=_blank}
+
+[![What visitors can download: per dashboard, the tiles live and frozen, the collections with their columns and rows](../images/features/offline-exports/visitors_can_download_light.webp#only-light){ width="780" }](../images/features/offline-exports/visitors_can_download_light.webp){target=_blank}
+[![What visitors can download: per dashboard, the tiles live and frozen, the collections with their columns and rows](../images/features/offline-exports/visitors_can_download_dark.webp#only-dark){ width="780" }](../images/features/offline-exports/visitors_can_download_dark.webp){target=_blank}
 
 The owner controls it in **Project › Permissions › Offline copy for visitors**. It is on
 for every public project unless the owner turns it off
