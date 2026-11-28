@@ -218,9 +218,21 @@ mode line offer an **Admin sign-in** link to the form. `DEPICTIO_AUTH_PUBLIC_ADM
 hides the link, not the form. Guests still sign in through SSO only.
 
 An instance switched from single-user mode signs in with the
-[credentials claimed there](#admin-credentials). One created public gets them by being
-switched to single-user mode once, or from `DEPICTIO_BOOTSTRAP_ADMIN_*`. Wrong passwords
-lock the account for a while: see [Security](../../features/security.md#public-password-sign-in).
+[credentials claimed there](#admin-credentials). Wrong passwords lock the account for a
+while: see [Security](../../features/security.md#public-password-sign-in).
+
+!!! question "And an instance created public?"
+    It starts with the default admin `admin@example.com` and a random password nobody knows.
+    In public mode that admin can be neither claimed nor changed: the claim is refused there,
+    and changing a password needs a sign-in first. Two ways out:
+
+    - **Switch to single-user mode once** (on [SciLifeLab Serve](../../installation/kubernetes.md#scilifelab-serve):
+      make the app private), [claim the credentials](#admin-credentials) (no current
+      password asked the first time), then switch back and use **Admin sign-in**. The
+      admin, its content and its token stay.
+    - **Declare the admin before the first start** with `DEPICTIO_BOOTSTRAP_ADMIN_EMAIL` and
+      `DEPICTIO_BOOTSTRAP_ADMIN_PASSWORD` (Helm: `secrets.bootstrapAdmin*`). They are read
+      only on an empty database.
 
 A public showcase where signed-in readers comment combines `DEPICTIO_AUTH_PUBLIC_MODE`,
 an identity provider and `DEPICTIO_COMMENTS_VIEWERS_CAN_COMMENT`. Keep
