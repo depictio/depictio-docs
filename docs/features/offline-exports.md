@@ -117,10 +117,8 @@ get its dashboards as files from the same **Settings › Export**, which opens o
   job. Anonymous visitors get these only.
 - **My view**: a signed-in visitor (a guest account too) builds a file at their own filters.
 
-<span class="ver-badge">v1.24.2+</span> The Export section opens on the ready copy: the report +
-dashboard file, its PDF and the dashboard alone as plain download links, with *Your own view*
-folded below. While the report is still being prepared the card says so and checks again every
-30 s. Owners see the same card, so they see what visitors get.
+While a ready report is still being prepared, the card says so and checks again every 30 s.
+Owners see the same card, so they see what visitors get.
 
 [![Project Permissions: the Public switch and Offline copy for visitors](../images/features/offline-exports/permissions_offline_copy_light.webp#only-light)](../images/features/offline-exports/permissions_offline_copy_light.webp){target=_blank}
 [![Project Permissions: the Public switch and Offline copy for visitors](../images/features/offline-exports/permissions_offline_copy_dark.webp#only-dark)](../images/features/offline-exports/permissions_offline_copy_dark.webp){target=_blank}
