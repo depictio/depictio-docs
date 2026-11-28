@@ -8,8 +8,8 @@ glightbox: true
 # :material-export-variant: Offline exports <small>(v1.23.0+)</small>
 
 <figure markdown="span">
-  <video preload="none" data-autoplay controls muted loop playsinline poster="../../images/features/offline-exports/offline_file_filter.webp" src="../../images/features/offline-exports/offline_file_filter.mp4"></video>
-  <figcaption>The exported iris dashboard opened from a <code>file://</code> URL with the network off: picking Setosa redraws the figures in the browser.</figcaption>
+  <video preload="none" data-autoplay controls muted loop playsinline poster="../../images/features/offline-exports/offline_export_process.webp" src="../../images/features/offline-exports/offline_export_process.mp4"></video>
+  <figcaption>nf-core/ampliseq, v1.24.3: the ready copy downloads at once and your own view is built (sped up), then the file opens from <code>/tmp</code> with no Depictio server. Its <strong>Static snapshot</strong> note in the sidebar says what it is, the map basemap still loads from the internet, and Habitat = Soil recomputes the tiles in the browser.</figcaption>
 </figure>
 
 A dashboard can leave Depictio as a file. The **serverless** export is one self-contained
@@ -33,21 +33,24 @@ HTML, PDF), and **Report + dashboard** puts both in one file.
 
 ## Export a dashboard
 
-[![Dashboard settings, Export: the Report, Report + dashboard, Dashboard only and Quarto notebook cards](../images/features/offline-exports/settings_export_light.webp#only-light){ width="860" }](../images/features/offline-exports/settings_export_light.webp){target=_blank}
-[![Dashboard settings, Export: the Report, Report + dashboard, Dashboard only and Quarto notebook cards](../images/features/offline-exports/settings_export_dark.webp#only-dark){ width="860" }](../images/features/offline-exports/settings_export_dark.webp){target=_blank}
+[![Dashboard settings, Export: Ready to download with its three files, and Your own view folded below](../images/features/offline-exports/settings_export_light.webp#only-light){ width="860" }](../images/features/offline-exports/settings_export_light.webp){target=_blank}
+[![Dashboard settings, Export: Ready to download with its three files, and Your own view folded below](../images/features/offline-exports/settings_export_dark.webp#only-dark){ width="860" }](../images/features/offline-exports/settings_export_dark.webp){target=_blank}
 
 1. Open the dashboard and its **Settings** (the gear), then **Export**.
-2. Pick a format card. **Report + dashboard** is the one to send.
-3. Read the summary (which tiles stay interactive, the estimated size), then export.
-4. Download the file when the job is done.
+2. Where the project keeps a ready copy (a public project, see
+   [below](#public-visitors)), **Ready to download** comes first (v1.24.2+): each file
+   downloads at once. Open **Your own view** for the format cards.
+3. Pick a format card. **Report + dashboard** is the one to send.
+4. Read the summary (which tiles stay interactive, the estimated size), then export.
+5. Download the file when the job is done.
 
 The file opens on the filters you had when you clicked (v1.24.0+), and a reader can change
 them from there. Nothing in it can be saved back: it is a copy to send, not a workspace.
 
 ## What you get
 
-[![The export window: tiles that stay interactive, the estimated size, what the file carries, Tile by tile and Advanced options](../images/features/offline-exports/static_export_window_light.webp#only-light){ width="780" }](../images/features/offline-exports/static_export_window_light.webp){target=_blank}
-[![The export window: tiles that stay interactive, the estimated size, what the file carries, Tile by tile and Advanced options](../images/features/offline-exports/static_export_window_dark.webp#only-dark){ width="780" }](../images/features/offline-exports/static_export_window_dark.webp){target=_blank}
+[![The export window on My view: 103 of 111 tiles stay interactive, 7 frozen, 1 omitted, and the estimated size](../images/features/offline-exports/static_export_window_light.webp#only-light){ width="780" }](../images/features/offline-exports/static_export_window_light.webp){target=_blank}
+[![The export window on My view: 103 of 111 tiles stay interactive, 7 frozen, 1 omitted, and the estimated size](../images/features/offline-exports/static_export_window_dark.webp#only-dark){ width="780" }](../images/features/offline-exports/static_export_window_dark.webp){target=_blank}
 
 | Card | File | Who may export |
 |------|------|----------------|
@@ -106,8 +109,8 @@ The report layout is versioned with the dashboard, so a restore brings it back.
 [![The export window of a public dashboard on Ready copy: dashboard only, report + dashboard and the PDF, with their sizes](../images/features/offline-exports/visitor_ready_copy_dark.webp#only-dark){ width="780" }](../images/features/offline-exports/visitor_ready_copy_dark.webp){target=_blank}
 
 With `DEPICTIO_STATIC_EXPORT_PUBLIC_DOWNLOAD_ENABLED=true` as well, a public project's visitors
-get its dashboards as files from the same **Settings › Export**. Each format opens on a
-**Ready copy | My view** control:
+get its dashboards as files from the same **Settings › Export**, which opens on
+**Ready to download** (v1.24.2+). Each export window keeps a **Ready copy | My view** control:
 
 - **Ready copy**: built by the server at the dashboard's default view (dashboard only,
   report + dashboard and its PDF), with its size and build date. Downloading it starts no
@@ -132,6 +135,8 @@ What a public file leaves out is under
 
 - **What a file carries**: the collections its tiles read, pruned to the columns they use,
   and the dashboard's whole tab family. Once downloaded, no access control follows it.
+- **Maps**: a map's basemap (OpenStreetMap or Carto tiles) still loads from the internet. With
+  no connection, the file draws the markers on a plain background in the reader's theme.
 - **Size**: about 8 MB for the runtime in every file, then roughly 2 bytes per data cell.
   Past 25 MB the export warns (mail and load time suffer); past 100 MB it is refused.
 - **Expiry**: a built file is kept 7 days for download, a rendered report 72 hours.
