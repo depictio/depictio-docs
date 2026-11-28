@@ -13,13 +13,25 @@ hide:
     Every release publishes four images, tagged with the version without its `v`:
 
     ```bash
-    ghcr.io/depictio/depictio-api:1.24.1
-    ghcr.io/depictio/depictio-viewer:1.24.1
-    ghcr.io/depictio/depictio-worker:1.24.1
-    ghcr.io/depictio/depictio-cli:1.24.1     # from v1.10.0
+    ghcr.io/depictio/depictio-api:1.24.2
+    ghcr.io/depictio/depictio-viewer:1.24.2
+    ghcr.io/depictio/depictio-worker:1.24.2
+    ghcr.io/depictio/depictio-cli:1.24.2     # from v1.10.0
     ```
 
     Before v1.0.0, a single `ghcr.io/depictio/depictio:<version>` image shipped, with `latest`, `stable` and `edge` tags.
+
+---
+
+## **[v1.24.2](https://github.com/depictio/depictio/releases/tag/v1.24.2)** (November 27, 2026)
+
+!!! success "Patch: advanced viz controls left unset, public builds after a worker dies, the ready copy first in Export"
+
+### **🐛 Bug Fixes**
+
+* **An unset advanced viz control falls back to its default** (a stored `point_size: null` failed the figure). [Advanced visualizations](../features/advanced-visualizations.md) ([afa41cb](https://github.com/depictio/depictio/commit/afa41cbf8))
+* **A public build whose worker dies is queued again**, instead of staying "being prepared". ([00ebb95](https://github.com/depictio/depictio/commit/00ebb959b))
+* **The Export section offers the ready copy first**, your own view folded below. [Offline exports](../features/offline-exports.md#public-visitors) ([50cfc31](https://github.com/depictio/depictio/commit/50cfc31ba))
 
 ---
 
