@@ -118,6 +118,9 @@ backend:
 
 ### SciLifeLab Serve { #scilifelab-serve }
 
+![SciLifeLab](../images/logos/scilifelab_light.png#only-light){ width="160" }
+![SciLifeLab](../images/logos/scilifelab_dark.png#only-dark){ width="160" }
+
 On [SciLifeLab Serve](https://serve.scilifelab.se/), the app's permission picks the mode: a
 **private** or **project** app runs in single-user mode (Serve's own sign-in protects it, and
 every visitor reaching it is the admin), a **public** or **link only** app runs in public mode
