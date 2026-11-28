@@ -2,9 +2,9 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Depictio API",
-    "version": "1.24.2",
-    "x-generated-at": "2026-11-27T16:45:33Z",
-    "x-depictio-version": "v1.24.2"
+    "version": "1.24.3",
+    "x-generated-at": "2026-11-27T18:56:21Z",
+    "x-depictio-version": "v1.24.3"
   },
   "paths": {
     "/depictio/api/v1/projects/builder/capabilities": {
@@ -27433,7 +27433,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b09b3a510debb27d7574e04"
+            "default": "6b09d24e81f6a9c4973ff892"
           },
           "description": {
             "anyOf": [
@@ -27992,7 +27992,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b09b3a510debb27d7574e04"
+            "default": "6b09d24e81f6a9c4973ff892"
           },
           "description": {
             "anyOf": [
@@ -28055,7 +28055,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b09b3a510debb27d7574e04"
+            "default": "6b09d24e81f6a9c4973ff892"
           },
           "description": {
             "anyOf": [
@@ -28855,7 +28855,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b09b3a510debb27d7574e04"
+            "default": "6b09d24e81f6a9c4973ff892"
           },
           "description": {
             "anyOf": [
@@ -30540,7 +30540,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b09b3a510debb27d7574e04"
+            "default": "6b09d24e81f6a9c4973ff892"
           },
           "description": {
             "anyOf": [
@@ -33985,7 +33985,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b09b3a510debb27d7574e04"
+            "default": "6b09d24e81f6a9c4973ff892"
           },
           "description": {
             "anyOf": [
@@ -35114,7 +35114,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b09b3a510debb27d7574e04"
+            "default": "6b09d24e81f6a9c4973ff892"
           },
           "description": {
             "anyOf": [
@@ -40085,7 +40085,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b09b3a510debb27d7574e04"
+            "default": "6b09d24e81f6a9c4973ff892"
           },
           "description": {
             "anyOf": [
@@ -40214,7 +40214,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b09b3a510debb27d7574e04"
+            "default": "6b09d24e81f6a9c4973ff892"
           },
           "description": {
             "anyOf": [
@@ -40493,7 +40493,7 @@
             "format": "objectid",
             "title": "Sub",
             "description": "Subject of the token, typically the user ID",
-            "default": "6b09b3a610debb27d7574e05"
+            "default": "6b09d24f81f6a9c4973ff893"
           }
         },
         "type": "object",
@@ -41309,7 +41309,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b09b3a510debb27d7574e04"
+            "default": "6b09d24e81f6a9c4973ff892"
           },
           "description": {
             "anyOf": [
@@ -41482,7 +41482,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b09b3a510debb27d7574e04"
+            "default": "6b09d24e81f6a9c4973ff892"
           },
           "description": {
             "anyOf": [
@@ -41564,7 +41564,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b09b3a510debb27d7574e04"
+            "default": "6b09d24e81f6a9c4973ff892"
           },
           "description": {
             "anyOf": [
@@ -41649,7 +41649,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b09b3a510debb27d7574e04"
+            "default": "6b09d24e81f6a9c4973ff892"
           },
           "description": {
             "anyOf": [
@@ -41941,7 +41941,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b09b3a510debb27d7574e04"
+            "default": "6b09d24e81f6a9c4973ff892"
           },
           "description": {
             "anyOf": [
@@ -42116,7 +42116,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b09b3a510debb27d7574e04"
+            "default": "6b09d24e81f6a9c4973ff892"
           },
           "description": {
             "anyOf": [
@@ -42233,7 +42233,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b09b3a510debb27d7574e04"
+            "default": "6b09d24e81f6a9c4973ff892"
           },
           "description": {
             "anyOf": [
@@ -42509,7 +42509,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b09b3a510debb27d7574e04"
+            "default": "6b09d24e81f6a9c4973ff892"
           },
           "description": {
             "anyOf": [
