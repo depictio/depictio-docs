@@ -262,6 +262,33 @@ one, and a saved dashboard keeps the stable unsigned URL.
 - An unverified requester email no longer takes ownership of an imported project.
 - Backup files and their checksum sidecars are written owner-only (0600).
 
+### Offline copies for visitors <span class="ver-badge">v1.24.1+</span> { #public-offline-download }
+
+A **public** project's data are public already: every figure a visitor sees carries them. So
+an instance can let visitors take its dashboards away as
+[offline files](offline-exports.md#public-visitors). It is off unless the instance sets both
+`DEPICTIO_STATIC_EXPORT_ENABLED` and `DEPICTIO_STATIC_EXPORT_PUBLIC_DOWNLOAD_ENABLED`, and
+each project owner can turn it off in **Project › Permissions**.
+
+- **Who builds what.** Anonymous visitors download the ready copies only, built by the
+  server at the default view. A signed-in visitor (a guest account too) may export their
+  own view, from the same live data, never from a past version.
+- **The owner sees what leaves.** Project › Permissions lists, per dashboard, the
+  collections the file carries, their columns and row counts. Once downloaded, no access
+  control follows the file.
+- **A public file names no one**: no email address. Code-mode figures ship a closed list
+  of data operations, not their Python source; the ready copies carry no Python runtime.
+  A visitor's own export may carry it (checked when a figure needs it), and then the
+  code, which any visitor of the live dashboard can read already.
+- **Reports with code figures** are drawn by the same sandbox as the live dashboard. They
+  render for any signed-in reader when every owner of the dashboard is a project owner or
+  editor; a viewer's own copy renders for owners and editors only.
+- **It follows the project.** Making the project private, turning the option off, or
+  deleting the dashboard or project deletes its copies.
+- **Fail closed.** Downloads are limited to 10 a minute per address by default, visitors'
+  exports and renders per user and per address; with Redis unreachable, they are refused
+  (503). Every export counts towards a cap on the export queue.
+
 ---
 
 ## Remote Data Sources <small>(v1.16.0+)</small> { #remote-data-sources }

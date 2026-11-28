@@ -2,9 +2,9 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Depictio API",
-    "version": "1.24.0",
-    "x-generated-at": "2026-11-25T10:04:09Z",
-    "x-depictio-version": "v1.24.0"
+    "version": "1.24.1",
+    "x-generated-at": "2026-11-27T14:42:21Z",
+    "x-depictio-version": "v1.24.1"
   },
   "paths": {
     "/depictio/api/v1/projects/builder/capabilities": {
@@ -2524,6 +2524,62 @@
             }
           }
         ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/depictio/api/v1/projects/{project_id}/public_offline_download": {
+      "put": {
+        "tags": [
+          "Projects"
+        ],
+        "summary": "Set Public Offline Download",
+        "description": "Let visitors of a public project download its dashboards' offline copy (#1480).\n\nOwner-gated like visibility (`/toggle_public_private`): a sysadmin may change\nit on a published project, anyone else meets the lock. 404 while either\nswitch is off. Enabling needs a public project (409) and the owner's\nacknowledgement of the preview (422), and queues a build of every dashboard\nof the project at once; sending it again re-queues the stale ones.\nDisabling deletes the bundles.",
+        "operationId": "set_public_offline_download_depictio_api_v1_projects__project_id__public_offline_download_put",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublicOfflineDownloadRequest"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -18849,7 +18905,7 @@
           "Serverless"
         ],
         "summary": "Dispatch Export Static",
-        "description": "Enqueue a static-bundle build; poll ``/export-static/status/{job_id}``.\n\nOwner-gated (RFC §8 — a bundle is bulk data exfiltration). Denials return 404\nrather than 403 so the endpoint cannot be used to enumerate dashboards.\n\nAn optional ``{\"state\": AnalysisState}`` body freezes the bundle's tiles on\nthe exported view and makes it open on it; a state the runtime cannot\nreproduce is a 409 with the reason, before anything is enqueued. No body\n(or a ``null`` state) keeps the dashboard's own interactive defaults.",
+        "description": "Enqueue a static-bundle build; poll ``/export-static/status/{job_id}``.\n\nOwner-gated (RFC §8 — a bundle is bulk data exfiltration), with one door for\nvisitors: on a public project that offers its copies (#1480), a signed-in\nviewer (a guest account too) exports their view as a public build, limited\nper address as well, and never of pinned data. Denials return 404 rather\nthan 403 so the endpoint cannot be used to enumerate dashboards.\n\nTwo guards run before anything is enqueued. A per-user limit\n(``static_export.build_per_user_max`` per ``build_per_user_window_s``)\nbounds how many builds one owner can start in a burst; it is fail-closed,\nbecause a Redis outage is no reason to let builds through uncounted. An\ninstance-wide cap (``static_export.queue_max_pending``) keeps the queue from\ngrowing past what its workers drain.\n\nAn optional ``{\"state\": AnalysisState}`` body freezes the bundle's tiles on\nthe exported view and makes it open on it; a state the runtime cannot\nreproduce is a 409 with the reason, before anything is enqueued. No body\n(or a ``null`` state) keeps the dashboard's own interactive defaults.",
         "operationId": "dispatch_export_static_depictio_api_v1_serverless_export_static__dashboard_id__post",
         "security": [
           {
@@ -18894,7 +18950,7 @@
                     "type": "null"
                   }
                 ],
-                "title": "Request"
+                "title": "Body"
               }
             }
           }
@@ -19153,6 +19209,112 @@
             "schema": {
               "type": "string",
               "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/depictio/api/v1/serverless/public-bundle/{dashboard_id}": {
+      "get": {
+        "tags": [
+          "Serverless"
+        ],
+        "summary": "Public Bundle Status",
+        "description": "What a visitor's Download button shows. Mongo reads only.",
+        "operationId": "public_bundle_status_depictio_api_v1_serverless_public_bundle__dashboard_id__get",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "dashboard_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Dashboard Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Public Bundle Status Depictio Api V1 Serverless Public Bundle  Dashboard Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/depictio/api/v1/serverless/public-bundle/{dashboard_id}/download": {
+      "get": {
+        "tags": [
+          "Serverless"
+        ],
+        "summary": "Public Bundle Download",
+        "description": "A pre-built file. Never builds: 404 until a worker has made it.",
+        "operationId": "public_bundle_download_depictio_api_v1_serverless_public_bundle__dashboard_id__download_get",
+        "parameters": [
+          {
+            "name": "dashboard_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Dashboard Id"
+            }
+          },
+          {
+            "name": "file",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "dashboard",
+                "report",
+                "pdf"
+              ],
+              "type": "string",
+              "default": "dashboard",
+              "title": "File"
             }
           }
         ],
@@ -27271,7 +27433,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b06b29219dffc7c68891f21"
+            "default": "6b0996c2df20fd1176a60d82"
           },
           "description": {
             "anyOf": [
@@ -27830,7 +27992,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b06b29219dffc7c68891f21"
+            "default": "6b0996c2df20fd1176a60d82"
           },
           "description": {
             "anyOf": [
@@ -27893,7 +28055,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b06b29219dffc7c68891f21"
+            "default": "6b0996c2df20fd1176a60d82"
           },
           "description": {
             "anyOf": [
@@ -28693,7 +28855,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b06b29219dffc7c68891f21"
+            "default": "6b0996c2df20fd1176a60d82"
           },
           "description": {
             "anyOf": [
@@ -30378,7 +30540,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b06b29219dffc7c68891f21"
+            "default": "6b0996c2df20fd1176a60d82"
           },
           "description": {
             "anyOf": [
@@ -33823,7 +33985,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b06b29219dffc7c68891f21"
+            "default": "6b0996c2df20fd1176a60d82"
           },
           "description": {
             "anyOf": [
@@ -34247,6 +34409,17 @@
               }
             ],
             "title": "Combined Reason"
+          },
+          "render_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Render Reason"
           }
         },
         "type": "object",
@@ -34941,7 +35114,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b06b29219dffc7c68891f21"
+            "default": "6b0996c2df20fd1176a60d82"
           },
           "description": {
             "anyOf": [
@@ -35042,6 +35215,17 @@
             "type": "boolean",
             "title": "Is Public",
             "default": false
+          },
+          "public_offline_download": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Public Offline Download"
           },
           "registration_time": {
             "type": "string",
@@ -35643,6 +35827,25 @@
         ],
         "title": "ProvenanceReportGroup",
         "description": "One display group of run-provenance entries (Cutadapt, DADA2, ...)."
+      },
+      "PublicOfflineDownloadRequest": {
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          },
+          "acknowledged": {
+            "type": "boolean",
+            "title": "Acknowledged",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "enabled"
+        ],
+        "title": "PublicOfflineDownloadRequest",
+        "description": "Turn the visitors' offline download of a public project on or off."
       },
       "PublishedAnnotation": {
         "properties": {
@@ -39214,6 +39417,18 @@
                 "type": "null"
               }
             ]
+          },
+          "data_root": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Root"
           }
         },
         "type": "object",
@@ -39870,7 +40085,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b06b29219dffc7c68891f21"
+            "default": "6b0996c2df20fd1176a60d82"
           },
           "description": {
             "anyOf": [
@@ -39999,7 +40214,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b06b29219dffc7c68891f21"
+            "default": "6b0996c2df20fd1176a60d82"
           },
           "description": {
             "anyOf": [
@@ -40278,7 +40493,7 @@
             "format": "objectid",
             "title": "Sub",
             "description": "Subject of the token, typically the user ID",
-            "default": "6b06b29319dffc7c68891f22"
+            "default": "6b0996c3df20fd1176a60d83"
           }
         },
         "type": "object",
@@ -40939,6 +41154,11 @@
             "title": "Dashboard Views",
             "default": 0
           },
+          "downloads": {
+            "type": "integer",
+            "title": "Downloads",
+            "default": 0
+          },
           "temporary_users": {
             "type": "integer",
             "title": "Temporary Users",
@@ -41089,7 +41309,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b06b29219dffc7c68891f21"
+            "default": "6b0996c2df20fd1176a60d82"
           },
           "description": {
             "anyOf": [
@@ -41262,7 +41482,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b06b29219dffc7c68891f21"
+            "default": "6b0996c2df20fd1176a60d82"
           },
           "description": {
             "anyOf": [
@@ -41344,7 +41564,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b06b29219dffc7c68891f21"
+            "default": "6b0996c2df20fd1176a60d82"
           },
           "description": {
             "anyOf": [
@@ -41429,7 +41649,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b06b29219dffc7c68891f21"
+            "default": "6b0996c2df20fd1176a60d82"
           },
           "description": {
             "anyOf": [
@@ -41721,7 +41941,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b06b29219dffc7c68891f21"
+            "default": "6b0996c2df20fd1176a60d82"
           },
           "description": {
             "anyOf": [
@@ -41896,7 +42116,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b06b29219dffc7c68891f21"
+            "default": "6b0996c2df20fd1176a60d82"
           },
           "description": {
             "anyOf": [
@@ -42013,7 +42233,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b06b29219dffc7c68891f21"
+            "default": "6b0996c2df20fd1176a60d82"
           },
           "description": {
             "anyOf": [
@@ -42289,7 +42509,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b06b29219dffc7c68891f21"
+            "default": "6b0996c2df20fd1176a60d82"
           },
           "description": {
             "anyOf": [
