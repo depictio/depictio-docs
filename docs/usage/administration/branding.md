@@ -62,7 +62,9 @@ Every figure, card and advanced visualization draws from one shared depictio pal
 are named, each checked for colour-blind vision in light and dark: `marque` (the default),
 `signature`, `douce`, `joaillerie`, `terre` and `froide`. Reserved values (*Other*,
 *Unclassified*, *NA*) are grey, and up and down in differential results keep their own
-colours.
+colours. Every palette, with its hex codes, is in [Color Palette](../../more/palette.md#plot-palettes).
+
+[![The six plot palettes: 8 categorical slots, a sequential and a diverging ramp, light and dark](../../images/palettes/palettes.svg)](../../images/palettes/palettes.svg){target=_blank}
 
 ```yaml
 brand_theme:
