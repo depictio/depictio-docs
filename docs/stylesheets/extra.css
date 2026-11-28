@@ -3092,3 +3092,12 @@ html #docbot-modal.docbot-modal .vf-chatbot-modal__footnote p {
   -webkit-mask-image: var(--md-admonition-icon--docker);
           mask-image: var(--md-admonition-icon--docker);
 }
+
+/* More > Color Palette: plot palette cards (v1.24.0) */
+.plot-palette { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0.6rem 0 0.4rem; }
+.plot-palette-mode { border-radius: 10px; padding: 8px 12px 12px; border: 1px solid var(--md-default-fg-color--lightest); }
+.plot-palette-mode small { font-weight: 600; }
+.plot-palette-chips { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin: 6px 0 8px; }
+.plot-palette-chips span { aspect-ratio: 1; border-radius: 6px; }
+.plot-palette-ramp { height: 12px; border-radius: 4px; margin-top: 6px; }
+@media (max-width: 600px) { .plot-palette { grid-template-columns: 1fr; } }
