@@ -21,8 +21,8 @@ theme:
   custom_dir: overrides
   icon:
     annotation: material/record-circle
-  logo: "images/logo/animated_favicon.svg"
-  favicon: "images/logo/logo_icon.png"
+  logo: "images/logo/logo_icon.svg"
+  favicon: "images/logo/logo_icon.svg"
 
   # Color Settings
   palette:
@@ -244,7 +244,7 @@ plugins:
       auto_themed: true
       caption_position: bottom
   - inline-select-svg:
-      pattern: "images/logo/animated_favicon.svg"
+      pattern: "images/logo/logo_icon.svg"
       replace_tag: true
       add_class: "inline-svg"
   - blog:
