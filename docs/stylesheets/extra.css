@@ -3101,3 +3101,8 @@ html #docbot-modal.docbot-modal .vf-chatbot-modal__footnote p {
 .plot-palette-chips span { aspect-ratio: 1; border-radius: 6px; }
 .plot-palette-ramp { height: 12px; border-radius: 4px; margin-top: 6px; }
 @media (max-width: 600px) { .plot-palette { grid-template-columns: 1fr; } }
+
+/* SciLifeLab logo is black only: lighten it on the dark theme. */
+[data-md-color-scheme="slate"] img[src$="scilifelab_logo.png"] {
+    filter: brightness(0) invert(0.9);
+}
