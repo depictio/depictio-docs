@@ -5,7 +5,7 @@ description: "How to add a bioinformatics tool to the Depictio Tools Catalog —
 ---
 
 <div class="catalog-hero">
-  <img class="catalog-hero__logo" style="width: 104px;" src="../../images/logo/tools_catalog_logo.png" alt="Depictio Tools Catalog">
+  <img class="catalog-hero__logo" style="width: 104px;" src="../../images/logo/tools_catalog_logo.webp" alt="Depictio Tools Catalog">
   <h1 class="catalog-hero__title" id="contributing-a-tool">Contributing a Tool</h1>
 </div>
 

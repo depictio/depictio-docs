@@ -4,7 +4,7 @@ icon: material/layers-outline
 ---
 
 <div class="catalog-hero">
-  <img class="catalog-hero__logo" style="width: 104px;" src="../images/logo/templates_catalog_logo.png" alt="Depictio Templates">
+  <img class="catalog-hero__logo" style="width: 104px;" src="../images/logo/templates_catalog_logo.webp" alt="Depictio Templates">
   <h1 class="catalog-hero__title" id="depictio-templates">Depictio Templates</h1>
 </div>
 
