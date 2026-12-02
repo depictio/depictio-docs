@@ -93,22 +93,22 @@ BRAND_MARKS: dict[str, tuple[float, tuple[str, ...]]] = {
     "flag": (24, ('M14.4 6H20v10h-7l-.4-2H7v7H5V4h9zm-.4 8h2v-2h2v-2h-2V8h-2v2l-1-2V6h-2v2H9V6H7v2h2v2H7v2h2v-2h2v2h2v-2l1 2zm-3-4V8h2v2zm3 0h2v2h-2z',)),
 }
 
-# Depictio's own pinwheel, read from the asset this site already ships so the
-# figure cannot drift from the favicon. Seven shapes, each with its own colour,
+# Depictio's own rose, read from the asset this site already ships so the
+# figure cannot drift from the favicon. Eight wedges, each with its own colour,
 # so this one ignores the caller's colour.
-DEPICTIO_MARK_SVG = REPO_ROOT / "docs" / "images" / "logo" / "animated_favicon.svg"
+DEPICTIO_MARK_SVG = REPO_ROOT / "docs" / "images" / "logo" / "logo_icon.svg"
 
 
 @functools.cache
-def _depictio_mark() -> tuple[float, float, tuple[tuple[str, str], ...]]:
-    """``(width, height, ((fill, d), ...))`` for the Depictio mark."""
+def _depictio_mark() -> tuple[float, float, float, float, tuple[tuple[str, str], ...]]:
+    """``(x, y, width, height, ((fill, d), ...))``: the viewBox, then each wedge."""
     svg = DEPICTIO_MARK_SVG.read_text()
     vb = [float(v) for v in re.search(r'viewBox="([^"]+)"', svg).group(1).split()]
     shapes = tuple(
-        (re.search(r"fill:(#[0-9a-fA-F]{6})", tag).group(1), re.search(r'\bd="([^"]+)"', tag).group(1))
+        (re.search(r'fill="(#[0-9a-fA-F]{6})"', tag).group(1), re.search(r'\bd="([^"]+)"', tag).group(1))
         for tag in re.findall(r"<path\b[^>]*>", svg)
     )
-    return vb[2], vb[3], shapes
+    return vb[0], vb[1], vb[2], vb[3], shapes
 
 
 
@@ -488,11 +488,11 @@ class Sketch:
         )
 
     def _depictio_logo(self, cx: float, cy: float, size: float) -> None:
-        """Depictio's pinwheel, in its own seven colours."""
-        w, h, shapes = _depictio_mark()
+        """Depictio's rose, in its own eight colours."""
+        x0, y0, w, h, shapes = _depictio_mark()
         k = size / max(w, h)
         self._parts.append(
-            f'<g transform="translate({cx - w * k / 2:.1f},{cy - h * k / 2:.1f}) scale({k:.5f})">'
+            f'<g transform="translate({cx - w * k / 2 - x0 * k:.1f},{cy - h * k / 2 - y0 * k:.1f}) scale({k:.5f})">'
             + "".join(f'<path d="{d}" fill="{fill}"/>' for fill, d in shapes)
             + "</g>"
         )

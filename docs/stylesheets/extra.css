@@ -177,7 +177,7 @@ body.page-changelog .md-sidebar--secondary .md-nav__item > .md-nav {
     display: inline-block;
     width: 36px;
     height: 36px;
-    background-image: url('../images/logo/logo_icon.png');
+    background-image: url('../images/logo/logo_icon.svg');
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
@@ -1087,12 +1087,12 @@ h1 {
     width: 1.6em;
     height: 1.6em;
     flex-shrink: 0;
-    background: url("../images/logo/animated_favicon.svg") center / contain no-repeat;
+    background: url("../images/logo/logo_icon.svg") center / contain no-repeat;
 }
 /* Catalog Studio CTA: same button, but badged with the Tools Catalog logo
    rather than the Depictio mark, since it is the catalog's own companion app. */
 .md-typeset .catalog-cta--studio::before {
-    background-image: url("../images/logo/tools_catalog_logo.png");
+    background-image: url("../images/logo/tools_catalog_logo.webp");
 }
 .md-typeset .catalog-cta {
     display: inline-flex;
@@ -2263,7 +2263,7 @@ html .vf-chatbot-fab::before {
     content: "";
     width: 42px;
     height: 42px;
-    background: url("../images/logo/logo_icon.png") center / contain no-repeat;
+    background: url("../images/logo/logo_icon.svg") center / contain no-repeat;
     transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
