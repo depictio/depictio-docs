@@ -26,7 +26,7 @@ Each concept keeps one colour in every figure of the lesson and of the docs:
 | :material-chart-scatter-plot:{ .ws-ic .ws-ic-other } **Component** | One tile of a dashboard, reading one data collection: figure, table, card, filter, map, text, ![MultiQC](../../images/tutorials/workshop/multiqc-icon.svg){ .ws-logo .ws-logo-mono .off-glb } MultiQC plot | 2, A |
 | :material-folder-play-outline:{ .ws-ic .ws-ic-run } **Run** | One batch of results added to a project: one execution of a pipeline, one upload, one field season. A project can hold several | 3, A, B |
 | :material-database-plus-outline:{ .ws-ic .ws-ic-other } **Append** | New rows added to a table with **Manage data**. A new version of the table, not a new run; the joins that read it are rebuilt | B |
-| :material-folder-search-outline:{ .ws-ic .ws-ic-other } **Read in place** | Depictio reads the files where they are (S3, a shared folder); nothing is copied | 3 |
+| :material-folder-search-outline:{ .ws-ic .ws-ic-other } **Read in place** | You upload nothing: Depictio reads the files where they are (S3, a web address) and the source is never changed, but it still copies the tables it builds into its own storage; the dashboards read that copy | 3 |
 | :material-upload:{ .ws-ic .ws-ic-other } **Upload** | The files are copied into Depictio | A |
 | :material-file-cog-outline:{ .ws-ic .ws-ic-other } **Template** | What Depictio knows about a pipeline: which outputs to read, how to link them, which dashboard to build | 3 |
 | :material-history:{ .ws-ic .ws-ic-version } **Version** | Each change of a table (an edit, an append, **Add columns**) and each save of a dashboard is kept; earlier ones can be shown or restored | A, B |
@@ -139,7 +139,7 @@ Someone shared a finished dashboard with you: you are a **reader**. You cannot c
 In the **Analysis** panel, **Color figures by → A column** picks a column, such as `habitat`: it recolours every figure whose data carries that column. **My groups** colours the figures by the groups you saved.
 
 !!! note "Metadata mode and comments"
-    Labelling samples in **Metadata** mode and leaving a **comment** on a figure are part of Day 2: [Work on your dashboard, together](../workshop-cli/collaborate-and-export.md).
+    Labelling samples in **Metadata** mode and leaving a **comment** on a figure are part of Day 2: [Collaborate and export](../workshop-cli/collaborate-and-export.md).
 
 ## Dashboard tour { #dashboard-tour }
 
@@ -350,13 +350,13 @@ The longer explanations behind [episode 3](from-nf-core-run.md). Read them when 
 
 There are two ways to bring the data in:
 
-- **Read in place**: the run stays in its bucket. Depictio stores the tables it builds from it, not the run itself. This is what you do for the run.
+- **Read in place**: the run stays in its bucket and nothing is uploaded from your computer. Depictio still copies the tables it builds from it into its own storage (the dashboards read that copy), not the run's other files. This is what you do for the run.
 - **Upload**: the files are copied into Depictio, and each becomes a data collection. This is what you do for `sampling_sites.tsv`.
 
 You can use both in the same step.
 
-![Read in place: Depictio reads the run folder on S3 and applies the template. Upload: the files are copied, one data collection each](../../images/tutorials/workshop/diagrams/two-ways-in_light.png#only-light){ .ws-diagram }
-![Read in place: Depictio reads the run folder on S3 and applies the template. Upload: the files are copied, one data collection each](../../images/tutorials/workshop/diagrams/two-ways-in_dark.png#only-dark){ .ws-diagram }
+![Read in place: nothing is uploaded, Depictio reads the run folder on S3, applies the template and still copies the tables into its own storage. Upload: the files are copied, one data collection each](../../images/tutorials/workshop/diagrams/two-ways-in_light.png#only-light){ .ws-diagram }
+![Read in place: nothing is uploaded, Depictio reads the run folder on S3, applies the template and still copies the tables into its own storage. Upload: the files are copied, one data collection each](../../images/tutorials/workshop/diagrams/two-ways-in_dark.png#only-dark){ .ws-diagram }
 
 How Depictio reads remote folders: [Remote data](../../usage/projects/remote-data.md).
 
@@ -386,7 +386,7 @@ Details of each case: [Remote data](../../usage/projects/remote-data.md#which-wa
 
 ### :material-hammer-wrench: The Project Builder, for a pipeline with no template { #project-builder }
 
-Day 2 does this hands-on: [Your own tables, no template](../workshop-cli/project-builder.md).
+Day 2 does this hands-on: [Tables without a template](../workshop-cli/project-builder.md).
 
 Some pipelines have no template. Then you define the data collections yourself, in the **Project Builder**. The instructor shows it on the shared screen.
 

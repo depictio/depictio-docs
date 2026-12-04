@@ -68,6 +68,7 @@ More words in the [Reference](reference.md); the full picture in [Data model](..
     - A link matches the identifiers of two data collections, so a filter on one narrows the other.
     - A dashboard is made of components that read the data collections.
 
-<div class="ws-next" markdown>
+<div class="ws-next ws-pn" markdown>
+[<span class="ws-k">Back to</span><span class="ws-t">Depictio in the browser</span>](index.md){ .ws-prev .ws-ep0 }
 [<span class="ws-k">Next episode</span><span class="ws-t">1. Read a shared dashboard</span>](view.md){ .ws-go .ws-ep1 }
 </div>

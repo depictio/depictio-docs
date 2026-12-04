@@ -26,7 +26,7 @@ glightbox: true
     - Open the Guide of a dashboard and use its **Show me** buttons.
     - Find a MultiQC value with the dashboard search.
     - Filter the dashboard on a habitat.
-    - Save two groups in **Analysis** mode and compare them.
+    - Optional: save two groups in **Analysis** mode and compare them.
 
 Open **nf-core/ampliseq** from **Dashboards**. You are a **reader**: you cannot change the dashboard or its data, and what you do changes only your own view.
 
@@ -46,12 +46,12 @@ Before reading the results, check the run. The ![MultiQC](../../images/tutorials
 
 1. Press **Ctrl+K** (**⌘K** on a Mac), or click the magnifier :material-magnify: **Search this dashboard** in the bottom toolbar. The search covers every tile of every tab and opens the tab that holds what you pick.
 2. Type *General Stats* and open it.
-3. In the column **Trimmed bases** (cutadapt, % of base pairs trimmed): which sample was trimmed the most?
+3. In the column **Seqs (M)** (FastQC, millions of reads): which sample has the fewest reads?
 
 ![The bottom toolbar of the dashboard, with the search, comments, Analysis and Edit buttons](../../images/tutorials/workshop/anatomy.webp){ .ws-shot }
 
 ??? solution "Answer"
-    SRR10070132: 13.9 % of its bases trimmed, against 9.3 to 11.8 % for the other samples. It is a groundwater sample.
+    SRR10070132: 0.05 M reads, about half of the others (0.08 to 0.13 M). The same row shows its reads are also the shortest after trimming (**Avg len** 210 bp, against 240 to 247 bp) and the most trimmed (**Trimmed bases** 13.9 %). It is a groundwater sample: keep it in mind when you read its results.
 
 ## :material-filter-variant: Step 3: filter on a habitat { #filter }
 
@@ -64,9 +64,9 @@ Before reading the results, check the run. The ![MultiQC](../../images/tutorials
 ??? solution "Answer"
     26 with *Soil*, 57 without. The card reads the taxonomy, another data collection than the metadata: the link carries the three soil samples to it.
 
-## :material-chart-scatter-plot: Step 4: Analysis mode, two groups, then Compare { #groups .ws-analysis }
+## :material-chart-scatter-plot: Step 4 (optional): Analysis mode, two groups, then Compare { #groups .ws-analysis }
 
-**Analysis**, in the bottom toolbar, keeps selections as named groups and compares them. Groups are kept in your browser: nobody else sees them. First clear the Habitat filter (the red eraser icon at the top of the Filters panel).
+If you have time left. **Analysis**, in the bottom toolbar, keeps selections as named groups and compares them. Groups are kept in your browser: nobody else sees them. First clear the Habitat filter (the red eraser icon at the top of the Filters panel).
 
 1. Open **Ordination & Clustering**, then click **Analysis** in the bottom toolbar.
 2. On the PCoA, pick **Box select** in the figure's toolbar and box the water samples: the six points on the left (hover a point to read its sample ID). Scroll down the **Analysis** panel to type the group's name, then click **Save group**.
@@ -124,8 +124,9 @@ Before reading the results, check the run. The ![MultiQC](../../images/tutorials
     - The Guide in detail, with a challenge: [The Guide](reference.md#guide-detail).
     - What is yours and what is shared when you are a reader: [You are a reader](reference.md#reader).
     - The pages **Dashboards**, **Projects** and your profile, and four ways to pick samples: [Dashboard tour](reference.md#dashboard-tour).
-    - Metadata mode and comments on a figure are part of Day 2: [Work on your dashboard, together](../workshop-cli/collaborate-and-export.md).
+    - Metadata mode and comments on a figure are part of Day 2: [Collaborate and export](../workshop-cli/collaborate-and-export.md).
 
-<div class="ws-next" markdown>
+<div class="ws-next ws-pn" markdown>
+[<span class="ws-k">Previous</span><span class="ws-t">0. Setup</span>](get-started.md){ .ws-prev .ws-ep0 }
 [<span class="ws-k">Next episode</span><span class="ws-t">2. Make your own copy and edit it</span>](edit-your-copy.md){ .ws-go .ws-ep2 }
 </div>

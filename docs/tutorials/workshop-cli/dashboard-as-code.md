@@ -7,14 +7,14 @@ description: "Export a Depictio dashboard to YAML, change it, check it with vali
 # A dashboard as code
 
 <div class="ws-strip" markdown>
-[**0** Setup](setup.md){ .ws-ep0 } [**1** Your tables](project-builder.md){ .ws-ep1 } [**2** nf-core run](nf-core-run.md){ .ws-ep2 } [**3** Together](collaborate-and-export.md){ .ws-ep3 } [**+** Going further](going-further.md){ .ws-ep4 .ws-here }
+[**0** Setup](setup.md){ .ws-ep0 } [**1** No template](project-builder.md){ .ws-ep1 } [**2** nf-core run](nf-core-run.md){ .ws-ep2 } [**3** Together](collaborate-and-export.md){ .ws-ep3 } [**+** Going further](going-further.md){ .ws-ep4 .ws-here }
 </div>
 
 !!! note "Going further"
     Optional: not part of the timed workshop. It is one of the lessons of [Going further](going-further.md).
 
 <div class="ws-meta ws-ep3" markdown>
-<span class="ws-chip" markdown="span">:material-file-code-outline: **Editor, in a text editor**</span> <span class="ws-chip" markdown="span">:material-penguin: **Your penguins project**</span>
+<span class="ws-chip" markdown="span">:material-file-code-outline: **Editor, in a text editor**</span> <span class="ws-chip" markdown="span">:material-view-dashboard-outline: **Your viralrecon dashboard**</span>
 </div>
 
 !!! overview "Overview"
@@ -30,14 +30,11 @@ description: "Export a Depictio dashboard to YAML, change it, check it with vali
 
 A dashboard is also a YAML file: one entry per component, with its type, its data collection and its settings. The file can be reviewed, kept in git and handed to a colleague.
 
-![The dashboard exported to dashboard.yaml; a new title and a new figure added in the file; validate checks it; import sends it back as the dashboard Penguins, two seasons](../../images/tutorials/workshop-cli/diagrams/as-code_light.png#only-light){ .ws-diagram }
-![The dashboard exported to dashboard.yaml; a new title and a new figure added in the file; validate checks it; import sends it back as the dashboard Penguins, two seasons](../../images/tutorials/workshop-cli/diagrams/as-code_dark.png#only-dark){ .ws-diagram }
-
 ## :material-file-export-outline: Export
 
-Work in the folder of the two previous lessons, `~/depictio-workshop/penguins-workshop`: the exported file lands where you run the command.
+Work in `~/depictio-workshop/viralrecon-runs`: the exported file lands where you run the command.
 
-1. Open the penguins dashboard of the two previous lessons, *Penguin field survey*. Its **ID** is the last part of the address: `…/dashboard/<ID>`.
+1. Open the dashboard of episode 1, *Viralrecon runs*. Its **ID** is the last part of the address: `…/dashboard/<ID>`.
 2. Export it:
 
     ```console
@@ -51,28 +48,29 @@ Work in the folder of the two previous lessons, `~/depictio-workshop/penguins-wo
 
     ```yaml
     -   component_type: figure [[1]]
-        workflow_tag: field_survey [[1]]
-        data_collection_tag: physical_features [[1]]
+        workflow_tag: viralrecon [[1]]
+        data_collection_tag: variants [[1]]
         visu_type: scatter [[2]]
         # --- optional ---
         figure_params: [[3]]
-            x: flipper_length_mm [[3]]
-            y: body_mass_g [[3]]
-            color: species [[3]]
+            x: POS [[3]]
+            y: AF [[3]]
+            color: EFFECT [[3]]
+            hover_name: SAMPLE [[3]]
         mode: ui
         selection_enabled: false
-        title_size: sm
-        title_align: left
         # --- generated on export ---
-        tag: figure-scatter_flipper_length_mm_body_mass_g-2e4cdb [[4]]
-        index: 3acd1b0e-c5e7-4243-b1a8-794c5607ea4c [[4]]
+        tag: figure-scatter_POS_AF-… [[4]]
+        index: … [[4]]
         layout: [[5]]
             x: 0 [[5]]
             y: 2 [[5]]
             w: 8 [[5]]
             h: 5 [[5]]
-        title: Flipper length vs body mass
+        title: Variants: position and allele frequency
     ```
+
+    The values of `tag`, `index` and `layout` are yours: they depend on how you placed the components.
 
 What each part says:
 
@@ -84,27 +82,29 @@ What each part says:
 | `tag`, `index` | Written by the server on export: leave them out of what you add |
 | `layout` | Where the component sits on the dashboard grid (below) |
 
-**The grid** is 8 columns wide and has as many rows as it needs, each about 100 pixels high. `x` (0 to 7) is the column of the left edge, `y` the row of the top edge, `w` the width in columns, `h` the height in rows. The scatter above, `{x: 0, y: 2, w: 8, h: 5}`, takes the full width from row 2 to row 6, under the two cards of row 0; the next free row is **7**.
+**The grid** is 8 columns wide and has as many rows as it needs, each about 100 pixels high. `x` (0 to 7) is the column of the left edge, `y` the row of the top edge, `w` the width in columns, `h` the height in rows. A component with `{x: 0, y: 2, w: 8, h: 5}` takes the full width from row 2 to row 6; the next free row is **7**. Read it in your file: the largest `y + h`.
 
 **Which settings to use?** The quickest way: build the figure in the browser, export the dashboard, and copy its block. The keys of `figure_params` are passed to Plotly Express as they are; a key the figure does not know is ignored, without an error.
 
 ## :material-pencil-outline: Change it
 
-1. Change `title:` at the top, for instance to *Penguins, two seasons*.
+1. Change `title:` at the top, for instance to *Viralrecon runs, allele frequencies*.
 2. Add a figure at the end of `components:`:
 
     ```yaml
     -   component_type: figure
-        workflow_tag: field_survey
-        data_collection_tag: physical_features
-        visu_type: scatter
-        title: Bill length vs flipper length
+        workflow_tag: viralrecon
+        data_collection_tag: variants
+        visu_type: box
+        title: Allele frequency per sample
         figure_params:
-            x: bill_length_mm
-            y: flipper_length_mm
-            color: species
+            x: SAMPLE
+            y: AF
+            color: EFFECT
         layout: {x: 0, y: 7, w: 8, h: 5}
     ```
+
+    Put the `y:` of the layout on the next free row of your own file.
 
 3. Check the file:
 
@@ -132,38 +132,39 @@ Your file has a new title, so this import makes a new dashboard:
 $ depictio dashboard import dashboard.yaml
 ✓ Dashboard imported successfully!
   Dashboard ID: …
-  Title: Penguins, two seasons
+  Title: Viralrecon runs, allele frequencies
   Project ID: …
 
 View at: https://…/dashboard/…
 ```
 
-Open the address the CLI prints: the new figure is under the first two (2).
+Open the address the CLI prints: the new box plot is at the bottom.
 
-![The imported dashboard: its new title (1) and the new scatter, bill length against flipper length (2)](../../images/tutorials/workshop-cli/ep3_imported.webp){ .ws-shot }
+<!-- SHOT: dac_vr_1: the imported dashboard with its new title and the new box plot of AF per sample -->
 
-*Penguins, two seasons* now sits in your project next to *Penguin field survey*, the dashboard you exported, which has not changed.
+*Viralrecon runs, allele frequencies* now sits in your project next to *Viralrecon runs*, the dashboard you exported, which has not changed.
 
 !!! challenge "Challenge 3.1: import twice"
-    Change the colour of your new figure to `island`, then run `depictio dashboard import dashboard.yaml` again. What happens? How do you update the dashboard?
+    Change the colour of your new figure to `GENE`, then run `depictio dashboard import dashboard.yaml` again. What happens? How do you update the dashboard?
 
     ??? solution "Solution"
-        The import is refused: *Dashboard 'Penguins, two seasons' already exists in this project. Use --overwrite to update it.* With `depictio dashboard import dashboard.yaml --overwrite` it reads *Dashboard updated successfully!*, and the dashboard keeps its address.
+        The import is refused: *Dashboard 'Viralrecon runs, allele frequencies' already exists in this project. Use --overwrite to update it.* With `depictio dashboard import dashboard.yaml --overwrite` it reads *Dashboard updated successfully!*, and the dashboard keeps its address.
 
 !!! challenge "Challenge 3.2: a typo"
-    In a card of `dashboard.yaml`, change `column_name: body_mass_g` to `column_name: body_mass`. Run `depictio dashboard validate dashboard.yaml`. Is the mistake caught? Then run it with `--server ~/.depictio/CLI.yaml`.
+    In the card of `dashboard.yaml`, change `column_name: sample` to `column_name: samples`. Run `depictio dashboard validate dashboard.yaml`. Is the mistake caught? Then run it with `--server ~/.depictio/CLI.yaml`.
 
     ??? solution "Solution"
-        Without `--server`, validate only warns: *Column 'body_mass' not found in 'field_survey/physical_features'*, lists the available columns, and still ends with *Validation passed*. Naming the server makes the check count: *Validation failed (1 error(s))*. `import` refuses the file either way.
+        Without `--server`, validate only warns: *Column 'samples' not found in 'viralrecon/samplesheet'*, lists the available columns, and still ends with *Validation passed*. Naming the server makes the check count: *Validation failed (1 error(s))*. `import` refuses the file either way.
 
 !!! warning "What validate does not check: the columns of a figure"
-    The server-schema check reads the `column_name` of cards and filters, not the columns inside `figure_params`. A typo there, such as `x: flipper_lenght_mm`, passes `validate` and `import`, and the figure shows up **empty**. Before importing, compare the columns of your figures with the list `validate` prints when a card's column is wrong (challenge 3.2), or with the columns of the data collection in the browser.
+    The server-schema check reads the `column_name` of cards and filters, not the columns inside `figure_params`. A typo there, such as `x: PO`, passes `validate` and `import`, and the figure shows up **empty**. Before importing, compare the columns of your figures with the list `validate` prints when a card's column is wrong (challenge 3.2), or with the columns of the data collection in the browser.
 
 !!! keypoints "Key points"
     - `dashboard export` writes a dashboard as YAML; `import` sends one back.
     - The server matches dashboards by title: a new title makes a new dashboard, `--overwrite` updates one.
     - `validate --server ~/.depictio/CLI.yaml` checks columns against your data before you import.
 
-<div class="ws-next" markdown>
+<div class="ws-next ws-pn" markdown>
+[<span class="ws-k">Previous</span><span class="ws-t">A new run</span>](own-tables.md){ .ws-prev .ws-ep2 }
 [<span class="ws-k">Back to</span><span class="ws-t">Going further</span>](going-further.md){ .ws-go .ws-ep4 }
 </div>

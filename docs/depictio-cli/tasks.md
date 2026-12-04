@@ -90,7 +90,7 @@ Describe the data collections in a [project YAML](minimal_config.md), or let the
       --bind samples=s3://my-bucket/run42/*.samples.csv
     ```
 
-The data stays where it is. `manifest from-table` also reads a YAML or JSON samplesheet <small>(v1.22.0+)</small>. See [Remote data and manifests](../usage/projects/remote-data.md).
+The data files stay where they are: the CLI reads them and Depictio stores the tables built from them. `manifest from-table` also reads a YAML or JSON samplesheet <small>(v1.22.0+)</small>. See [Remote data and manifests](../usage/projects/remote-data.md).
 
 ## Keep it up to date
 

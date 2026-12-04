@@ -1,11 +1,11 @@
 ---
 title: "Depictio in the browser"
-icon: material/account-group-outline
+icon: material/web
 description: "A browser-only Depictio lesson: read a shared dashboard, edit your own copy, create a project from an nf-core run, browse the showcases; two optional episodes on files and on a new run."
 glightbox: true
 ---
 
-# :material-web: Depictio in the browser <small>(v1.24+)</small>
+# :material-web: Depictio in the browser
 
 <p class="ws-lead">A <a href="../courses/">hands-on course</a>, done in the browser on a Depictio server. Four episodes make the timed session of Day 1 (15 December): read a shared dashboard, edit your own copy, create a project from an nf-core run, and browse the showcases. Two more episodes, creating a project from files and following a new run, are optional: do them after the workshop, on the same server while it runs.</p>
 
@@ -147,6 +147,5 @@ After the setup, the episodes take you through three roles, one after the other.
 
 <div class="ws-next ws-links" markdown>
 [<span class="ws-k">Reference</span><span class="ws-t">The words of the lesson</span>](reference.md){ .ws-help .ws-ref }
-[<span class="ws-k">Instructors</span><span class="ws-t">Instructor notes</span>](facilitators.md){ .ws-help .ws-inst }
 [<span class="ws-k">Start here</span><span class="ws-t">0. Setup</span>](get-started.md){ .ws-go .ws-ep0 }
 </div>

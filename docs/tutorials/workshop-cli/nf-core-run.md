@@ -1,17 +1,17 @@
 ---
 glightbox: true
-title: "2. An nf-core run from the terminal"
+title: "2. An nf-core run with its template"
 description: "Turn an nf-core/viralrecon results folder into a Depictio project with no project file: two warm-up commands, a dry run, then the ingestion, and the dashboard the template built."
 ---
 
-# 2. An nf-core run from the terminal
+# 2. An nf-core run with its template
 
 <div class="ws-strip" markdown>
-[**0** Setup](setup.md){ .ws-ep0 } [**1** Your tables](project-builder.md){ .ws-ep1 } [**2** nf-core run](nf-core-run.md){ .ws-ep2 .ws-here } [**3** Together](collaborate-and-export.md){ .ws-ep3 } [**+** Going further](going-further.md){ .ws-ep4 }
+[**0** Setup](setup.md){ .ws-ep0 } [**1** No template](project-builder.md){ .ws-ep1 } [**2** nf-core run](nf-core-run.md){ .ws-ep2 .ws-here } [**3** Together](collaborate-and-export.md){ .ws-ep3 } [**+** Going further](going-further.md){ .ws-ep4 }
 </div>
 
 <div class="ws-meta ws-ep2" markdown>
-<span class="ws-chip" markdown="span">:material-console: **Creator, from the terminal**</span> <span class="ws-chip" markdown="span">![nf-core](../../images/pipeline-templates/nf-core/ampliseq/nf-core.png){ .ws-logo .off-glb } **nf-core/viralrecon 3.0.0**</span> <span class="ws-chip" markdown="span">:material-timer-outline: **Hands-on 2 · 15 min**</span>
+<span class="ws-chip" markdown="span">:material-console: **Creator, from the terminal**</span> <span class="ws-chip" markdown="span">![nf-core](../../images/pipeline-templates/nf-core/ampliseq/nf-core.png){ .ws-logo .off-glb } **nf-core/viralrecon 3.0.0**</span> <span class="ws-chip" markdown="span">:material-timer-outline: **Hands-on 2 · 10 min**</span>
 </div>
 
 !!! overview "Overview"
@@ -26,7 +26,10 @@ description: "Turn an nf-core/viralrecon results folder into a Depictio project 
     - Dry-run a run folder: the CLI finds the pipeline and its template.
     - Ingest the run into a project of your own, and open its dashboard.
 
-In episode 1 you described your own tables in the Project Builder. For a pipeline Depictio knows, a **template** does it for you: the CLI recognises the pipeline and its version from the results folder, and brings the data collections and the dashboard with it. The run here is **nf-core/viralrecon 3.0.0**: SARS-CoV-2 genomes from amplicon reads, three samples.
+In episode 1 you described a folder yourself, click by click, and the builder wrote a project file. For a pipeline Depictio knows, a **template** brings the project **and its dashboards**: the CLI recognises the pipeline and its version from the results folder, and no project file is needed. The run here is **nf-core/viralrecon 3.0.0**: SARS-CoV-2 genomes from amplicon reads, three samples.
+
+![A project file or a template. Episode 1: your folder, the project.yaml you wrote with the builder, four data collections, an empty dashboard you build. Episode 2: a run folder, recognised, and a template made of a project, recipes and a dashboard; it gives fifteen data collections and a dashboard of eight tabs.](../../images/tutorials/workshop-cli/diagrams/project-vs-template_light.png#only-light){ .ws-diagram }
+![A project file or a template. Episode 1: your folder, the project.yaml you wrote with the builder, four data collections, an empty dashboard you build. Episode 2: a run folder, recognised, and a template made of a project, recipes and a dashboard; it gives fifteen data collections and a dashboard of eight tabs.](../../images/tutorials/workshop-cli/diagrams/project-vs-template_dark.png#only-dark){ .ws-diagram }
 
 Every command runs in `~/depictio-workshop`, with the environment of [Setup](setup.md) active.
 
@@ -72,11 +75,12 @@ The catalog says which file of a run Depictio looks for (`*.pangolin.csv`), the 
 
 ## :material-folder-download-outline: Step 2: get the run { #get-the-run }
 
-Download [`viralrecon.zip`](viralrecon.zip) (1.3 MB): your browser saves it in `~/Downloads`. Move it to the workshop folder and unzip it there:
+Download [`viralrecon.zip`](viralrecon.zip) (1.2 MB) into the workshop folder and unzip it there. The commands are the same on the hub, in a Codespace and on a laptop:
 
 ```bash
-mv ~/Downloads/viralrecon.zip ~/depictio-workshop/
 cd ~/depictio-workshop
+curl -L -o viralrecon.zip \
+  https://depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/viralrecon.zip
 unzip viralrecon.zip
 ls viralrecon/run_1
 ```
@@ -762,6 +766,7 @@ Open the **nf-core/viralrecon** dashboard: eight tabs, from the quality of the r
 
     Ask the catalog about the other tools: `depictio catalog info nextclade`, `depictio catalog info mosdepth`.
 
-<div class="ws-next" markdown>
+<div class="ws-next ws-pn" markdown>
+[<span class="ws-k">Previous</span><span class="ws-t">1. A project without a template</span>](project-builder.md){ .ws-prev .ws-ep1 }
 [<span class="ws-k">Then</span><span class="ws-t">3. Work on your dashboard, together</span>](collaborate-and-export.md){ .ws-go .ws-ep3 }
 </div>

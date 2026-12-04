@@ -127,6 +127,7 @@ So far, only you see this project. Sharing is set per **project**: whoever you s
     - A join can also be written in `project.yaml` for the command-line client.
     - Sharing is set per project: a user group added as **Viewer** sees all its dashboards; **Public** opens it to every signed-in account.
 
-<div class="ws-next" markdown>
+<div class="ws-next ws-pn" markdown>
+[<span class="ws-k">Previous</span><span class="ws-t">4. Showcases</span>](showcases.md){ .ws-prev .ws-ep6 }
 [<span class="ws-k">Back to</span><span class="ws-t">Depictio in the browser</span>](index.md){ .ws-go .ws-ep4 }
 </div>

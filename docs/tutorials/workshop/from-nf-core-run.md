@@ -29,12 +29,6 @@ A **run** is one execution of a pipeline. Here, nf-core/ampliseq 2.18.0 ran once
 
 You rebuild the project you read in episode 1, from its run. In a Bonus at the end, you can add what the pipeline does not know: where and when each sample was taken.
 
-**The run location** is an address starting with `s3://`. Paste it as given, with no `/` added at the end:
-
-```text
-s3://nf-core-awsmegatests/ampliseq/results-2723d4c298d48321594920d0324697e14d73ee94
-```
-
 ## :material-pencil-outline: Hands-on 3 · Step 1: name the project { #name-the-project }
 
 1. Open **Projects**, then **New project**.
@@ -45,9 +39,20 @@ s3://nf-core-awsmegatests/ampliseq/results-2723d4c298d48321594920d0324697e14d73e
 
 ## :material-folder-search-outline: Step 2: point at the run
 
-The first step of the dialog, **Your data**, has two halves: **Upload** on the left, **Read in place** on the right. Today you use **Read in place** only: the run stays in its bucket.
+The first step of the dialog, **Your data**, has two halves: **Upload** on the left, **Read in place** on the right. Today you use **Read in place** only: the run stays in its bucket, and nothing is uploaded from your computer. The run itself is never moved or changed, but its **tables are still copied**: when you create the project, Depictio reads the files and writes **its own copy** of what it needs into its own storage, the tables and the MultiQC data. The dashboards read that copy, so it changes only when the project is ingested again.
 
-1. Under **Read in place**, on the tab **Folder or bucket**, paste the run location.
+![Where can Depictio read from: an S3 bucket (public, allowed by the admin, or private with its keys in the project settings) and a file on the web (one table) are read in place, with nothing to upload, but their tables are still copied into Depictio (the web file is fetched once at ingestion); files on your computer are uploaded, copied into Depictio. Depictio copies the tables (Delta Lake) and the MultiQC data (Parquet) in its own storage, and the dashboards read from there; changes at the source show only when the project is ingested again. Genome-browser files on S3 or the web are the exception: they are read in place, not copied. From the terminal, Day 2, the CLI reads a folder where it is and sends Depictio the tables, which it stores.](../../images/tutorials/workshop/diagrams/read-from_light.png#only-light){ .ws-diagram }
+![Where can Depictio read from: an S3 bucket (public, allowed by the admin, or private with its keys in the project settings) and a file on the web (one table) are read in place, with nothing to upload, but their tables are still copied into Depictio (the web file is fetched once at ingestion); files on your computer are uploaded, copied into Depictio. Depictio copies the tables (Delta Lake) and the MultiQC data (Parquet) in its own storage, and the dashboards read from there; changes at the source show only when the project is ingested again. Genome-browser files on S3 or the web are the exception: they are read in place, not copied. From the terminal, Day 2, the CLI reads a folder where it is and sends Depictio the tables, which it stores.](../../images/tutorials/workshop/diagrams/read-from_dark.png#only-dark){ .ws-diagram }
+
+Today, the first row: a run in a public bucket. More in [Remote data](../../usage/projects/remote-data.md).
+
+1. Under **Read in place**, on the tab **Folder or bucket**, paste the address of the run, as given, with no `/` added at the end:
+
+    ```text
+    s3://nf-core-awsmegatests/ampliseq/results-2723d4c298d48321594920d0324697e14d73ee94
+    ```
+
+    nf-core runs each release of a pipeline on a test dataset, on AWS, and keeps the results in a public bucket, `nf-core-awsmegatests`: this folder is the ampliseq 2.18.0 run.
 2. Under **How should Depictio read this folder?**, Depictio selects **Pipeline template**: nf-core/ampliseq 2.18.0, detected from the run's `pipeline_info/` folder. Leave **Only the … found** selected: Depictio reads the outputs this run has.
 3. Open **More pipeline settings** and set **Group column** to `habitat`: it is the metadata column used to group and facet in dashboards. Without it, Depictio groups by `name`, the first column of this run's sample sheet, and you get 22 collections instead of 23.
 4. Click **Next**. It can take a few seconds: wait for the page to change.
@@ -85,7 +90,7 @@ The first step of the dialog, **Your data**, has two halves: **Upload** on the l
 !!! keypoints "Key points"
     - A run is one batch of results; here one execution of a pipeline, whose results folder stays where it is, on S3.
     - Depictio reads `pipeline_info/`, finds the pipeline and its version, and builds data collections, links and a dashboard from the template.
-    - Read in place keeps the run in its bucket; upload copies your files.
+    - Read in place keeps the run in its bucket; upload sends your files. Either way, Depictio stores a copy of the tables and the MultiQC data it reads in its own storage, and the dashboards read that copy.
     - Nothing is created before you confirm.
 
 ??? note "Bonus · Your own sample table, linked to the run"
@@ -161,6 +166,7 @@ The first step of the dialog, **Your data**, has two halves: **Upload** on the l
     - Where the **Differential Abundance** tab comes from: [Template, catalog and Tool Studio](reference.md#where-project-comes-from).
     - Several MultiQC reports in one collection: [Several MultiQC reports](reference.md#several-multiqc).
 
-<div class="ws-next" markdown>
+<div class="ws-next ws-pn" markdown>
+[<span class="ws-k">Previous</span><span class="ws-t">2. Make your own copy and edit it</span>](edit-your-copy.md){ .ws-prev .ws-ep2 }
 [<span class="ws-k">Next episode</span><span class="ws-t">4. Showcases</span>](showcases.md){ .ws-go .ws-ep6 }
 </div>

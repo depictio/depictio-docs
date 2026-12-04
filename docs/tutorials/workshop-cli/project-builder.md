@@ -1,172 +1,234 @@
 ---
 glightbox: true
-title: "1. Your own tables, no template"
-description: "Hands-on 1: build a project and a dashboard from scratch in the browser. Three field seasons are three runs; join the two tables and draw a figure, a card, a table and a filter from both."
+title: "1. A project without a template"
+description: "Hands-on 1: build a project from a folder of three nf-core/viralrecon runs with the Project Builder, running where the files are, write its project file, ingest it, and build a dashboard of five components."
 ---
 
-# 1. Your own tables, no template
+# 1. A project without a template
 
 <div class="ws-strip" markdown>
-[**0** Setup](setup.md){ .ws-ep0 } [**1** Your tables](project-builder.md){ .ws-ep1 .ws-here } [**2** nf-core run](nf-core-run.md){ .ws-ep2 } [**3** Together](collaborate-and-export.md){ .ws-ep3 } [**+** Going further](going-further.md){ .ws-ep4 }
+[**0** Setup](setup.md){ .ws-ep0 } [**1** No template](project-builder.md){ .ws-ep1 .ws-here } [**2** nf-core run](nf-core-run.md){ .ws-ep2 } [**3** Together](collaborate-and-export.md){ .ws-ep3 } [**+** Going further](going-further.md){ .ws-ep4 }
 </div>
 
 <div class="ws-meta ws-ep1" markdown>
-<span class="ws-chip" markdown="span">:material-plus-box-outline: **Creator**</span> <span class="ws-chip" markdown="span">:material-web: **In the browser**</span> <span class="ws-chip" markdown="span">:material-penguin: **Palmer Penguins, three seasons**</span> <span class="ws-chip" markdown="span">:material-timer-outline: **Hands-on 1 · 10 min**</span>
+<span class="ws-chip" markdown="span">:material-plus-box-outline: **Creator**</span> <span class="ws-chip" markdown="span">:material-console: **Terminal and browser**</span> <span class="ws-chip" markdown="span">:material-folder-multiple-outline: **3 weekly runs of nf-core/viralrecon**</span> <span class="ws-chip" markdown="span">:material-timer-outline: **Hands-on 1 · 15 min**</span>
 </div>
 
 !!! overview "Overview"
     **Questions**
 
-    - How do I build a project and a dashboard from scratch, when no template exists for my data?
-    - How do I tell Depictio that each folder is one run?
-    - How do I use columns from two tables in one dashboard?
+    - How do I turn a folder of results into a project when no template exists for it?
+    - How does Depictio know that each subfolder is a run, and how do tables find each other?
+    - What does a project file hold?
 
     **Objectives**
 
-    - Define two data collections over three run folders in the **Project Builder**, preview them, create the project.
-    - Join the two tables on `individual_id` with **Add join**.
-    - Build a dashboard of four components: a card, a figure, a table and a filter.
+    - Start the **Project Builder** on a folder, and describe its data collections and links.
+    - Write the project file, ingest it, and open the project.
+    - Build a dashboard of five components, driven by one filter.
 
-Before you use the command line, you build a project and a dashboard **from scratch**, with no template: the way you would start for a workflow that Depictio does not know yet.
+You describe a folder **yourself**, with no template: the way you start for a workflow that Depictio does not know yet. The folder holds three weekly runs of nf-core/viralrecon (16 SARS-CoV-2 samples each, 48 in all) and the sample sheet. **The builder runs where your files are: nothing is uploaded until you ingest.** It writes a **project file**, `project.yaml`, next to the data, and `depictio ingest` reads it.
 
-The data is the Palmer Penguins of the browser course. Each field season is **one run folder**, just as a pipeline writes one folder per run: `season_2007`, `season_2008` and `season_2009`. In each run there are two tables: `physical_features.csv` (the measurements) and `demographic_data.csv` (who each bird is, with its `sex`). Both carry `individual_id`. Together: 342 penguins.
+!!! note "About this folder: test data, rearranged for the workshop"
+    It comes from the public **full test** of nf-core/viralrecon 2.3 (Illumina amplicon, ARTIC v1, Nextclade 1.10.2), an older version than the 3.0.0 of episode 2. It is **not** a real surveillance series:
 
-The Project Builder reads a **folder in a bucket** (`s3://…`), not files from your laptop. The location of the penguins folder is given in the chat; below it is written `s3://<workshop-bucket>/penguins`.
+    - the 48 samples (`SAMPLE_01` to `SAMPLE_48`) are split into **three weekly runs** of 16: `SAMPLE_01` to `SAMPLE_16` in `run_2026-11-03`, `SAMPLE_17` to `SAMPLE_32` in `run_2026-11-10`, `SAMPLE_33` to `SAMPLE_48` in `run_2026-11-17`;
+    - the pipeline was **not run again**: each run keeps its iVar variants and its Nextclade results as the test produced them, and its MultiQC data is MultiQC 1.31 run on that run's logs;
+    - four samples (`SAMPLE_22`, `SAMPLE_23`, `SAMPLE_26` and `SAMPLE_39`) **failed Nextclade** in the test: they have no Nextclade file and no rows in the variants table;
+    - in `samplesheet.csv`, the columns `collection_date`, `site`, `country` and `ct_value` are **invented**.
 
-## :material-folder-search-outline: Hands-on 1 · Step 1: the source and the project { #source }
+## :material-folder-download-outline: Hands-on 1 · Step 1: get the folder, start the builder { #start }
 
-1. Open **Projects**, **New project**, **Add data**, pick **2 Custom workflows**, then **Open the Project Builder** (or open `/projects/build` on the server).
-2. Under **Data root**, paste `s3://<workshop-bucket>/penguins`. If the switch **This bucket needs credentials** turns on, fill in the **Endpoint**, **Access key** and **Secret** from the chat and click **Test connection**. It reads *Connected*, then Depictio lists the folder: *3 folders, 0 files at the top*. The three folders are the three runs.
-3. Under **Project**, give a **Project name** of **your own** (it must be unique on the server), leave **Public project** off, and click **Next**.
+In a terminal. The commands are the same on the hub, in a Codespace and on a laptop:
 
-![Project Builder, step 1: the data root and its credentials with Test connection, Connected, the folder found (3 folders, 0 files at the top), then the project name](../../images/tutorials/workshop-cli/pb3_1_source.jpg){ .ws-shot }
+```bash
+cd ~/depictio-workshop
+curl -L -o viralrecon-runs.zip \
+  https://depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/viralrecon-runs.zip
+unzip viralrecon-runs.zip
+depictio project-builder viralrecon-runs
+```
 
-## :material-folder-multiple-outline: Step 2: tell Depictio that each folder is a run { #runs }
+The download is 6.1 MB. `~/depictio-workshop/viralrecon-runs/` holds the runs `run_2026-11-03`, `run_2026-11-10` and `run_2026-11-17`, and `samplesheet.csv`: the 48 samples, with the invented demo columns `collection_date`, `site`, `country` and `ct_value`. The terminal prints where the builder listens and stays busy: leave it running.
 
-You are now on **1. Describe the workflows**. A workflow is the process behind the files; here, one called `main`.
+```console
+  Depictio Project Builder on /home/you/depictio-workshop/viralrecon-runs
+  Open https://…/proxy/8129/projects/build  (Ctrl-C to stop)
+```
 
-1. Keep the **Name** `main` and the **Engine** `Python`.
-2. Under **How the folders are laid out**, open **Structure** and pick **Sequencing runs**. *Flat* would treat all files as one run; *Sequencing runs* says that each folder under the data root is a run.
-3. **Runs regex** fills in by itself: `^season_\d{4}$`, *3 of 3 are runs*. The panel **3 runs taken in** reads *Same layout in every run*, and lists `demographic_data.csv` and `physical_features.csv` as *in every run*.
+Only the way the page opens depends on where you work:
 
-![Project Builder, describe the workflow: Structure set to Sequencing runs, the runs regex, and the panel 3 runs taken in with the two files found in every run](../../images/tutorials/workshop-cli/pb3_2_runs.jpg){ .ws-shot }
+=== ":material-domain: EMBL JupyterHub"
 
-## :material-table-search: Step 3: two collections, then create { #collections }
+    The builder opens in a **new browser tab**, through the hub's proxy. If no tab opens (a pop-up blocker, for example), <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+click the address the terminal printed.
 
-1. Open **2. Pick files**. In the file tree, open `season_2007` and click `physical_features.csv`: a preview shows its columns and types. The same file in `season_2008` and `season_2009` lights up: one **scan** will cover the three runs.
-2. Keep the tag `physical_features` and the type **Table**, and click **Add to main**. Click `demographic_data.csv`, keep the tag `demographic_data`, and **Add to main** again. Click **Review & create**.
-3. The review reads *1 workflow · 2 data collections*, each a **scan** of *3 files*. On the right, **PROJECT DEFINITION** shows the **Project file** that the builder has written (see the first Bonus).
-4. Click **Preview the ingestion**: a dry run, nothing is created. It reads *2 collections ready*, with *3 files* found for each. Then click **Create project**.
-5. The dialog **Project created** reads *Ingestion completed in 0:12: 2 ingested*. Click **Open the project**: the project page shows **RUNS 3** and 2 data collections.
+=== ":material-laptop: Your laptop"
 
-![Project Builder, pick files: the three runs in the file tree, physical_features.csv ticked in season_2007 and matched in the two other seasons, and the preview of its columns](../../images/tutorials/workshop-cli/pb3_3_pick.jpg){ .ws-shot }
+    The builder opens in your browser, at `http://127.0.0.1:8129/projects/build`. If it does not, open that address. It needs the `builder` extra of the [Setup](setup.md) install.
 
-![Project Builder, review: the workflow main with physical_features and demographic_data, each a scan of 3 files, the result of Preview the ingestion (2 collections ready, 3 files each) and the Project file on the right](../../images/tutorials/workshop-cli/pb3_4_review.jpg){ .ws-shot }
+=== ":material-github: Codespace"
 
-## :material-set-center: Step 4: join the two tables { #join }
+    Codespaces forwards port 8129 and opens `https://<name>-8129.app.github.dev/projects/build` in a browser tab. If it does not, click the address in the terminal, or open the **Ports** tab, find 8129 and click its globe.
 
-Joins are usually written in the project file, and the command line makes them when it ingests. But, as in a database, you can also join two tables **on the project page**: the result is a **new table**, a view that is rebuilt whenever one of its two tables changes. The measurements are in one table and the `sex` in the other, so you need it.
+<!-- SHOT: pb_vr_1: the builder opened in its browser tab on step 1 (Source & project), with the address printed in the terminal visible beside it -->
 
-1. On the project page, in **Cross-DC links**, click **Add join**. In **Create table join**, the **Left table** is `physical_features` and the **Right table** is `demographic_data`. Set **Join column(s)** to `individual_id`.
-2. Set **Join type** to **Inner**: *Keep only the rows found in both tables*.
-3. Read the **Preview** before you create anything: *physical_features: 342 rows · demographic_data: 342 rows → joined: 342 rows · 12 columns*. A yellow note says that `species`, `island` and `year` are in both tables: the copies from `demographic_data` are kept as `species_right`, `island_right` and `year_right`.
-4. Click **Create join**. The **Joins** table lists it (**inner**, 342 rows) and the project has a third collection: `joined_physical_features_demographic_data`.
+## :material-folder-search-outline: Step 2: the source and the project { #source }
 
-![The Create table join dialog: physical_features joined with demographic_data on individual_id, an inner join, the preview 342 rows on each side and 342 joined, the note about species, island and year, and the first rows](../../images/tutorials/workshop-cli/pb3_5_join.jpg){ .ws-shot }
+On **Source & project**, **Data root** is the folder you gave on the command line, and **Writes to** is the same folder: the file lands next to the data. Under **Project**, type a **Project name** of your own, such as `yourname-viralrecon-runs` (it must be unique on the server), leave **Public project** off, and click **Data collections →**.
 
-![The project page after the join: in Cross-DC links, physical_features, demographic_data and the joined table, and in Joins the line physical_features ⋈ demographic_data on individual_id, inner, 342 rows](../../images/tutorials/workshop-cli/pb3_6_joined.jpg){ .ws-shot }
+## :material-folder-multiple-outline: Step 3: the data collections { #collections }
 
-**Inner or left?** Here they give the same 342 rows (all four join types give 342), because every bird is in both tables. They differ only when a bird is missing from the right table: a **left** join keeps it, with empty demographic values; an **inner** join drops it. Inner is the simplest choice for this exercise.
+The builder reads the folder and recognises the three run folders as **Sequencing runs**: *3 runs taken in*.
 
-## :material-view-dashboard-outline: Step 5: a dashboard with four components { #figure }
+1. Under **1. Describe the workflow**, give the **Name** `viralrecon` and the **Engine** Nextflow. Open **More about the workflow** and paste `https://github.com/nf-core/viralrecon`: the description and the logo fill in.
+2. Under **What every run contains**, click **Add all as collections**. Three collections appear at once:
 
-1. Click **Create a dashboard** at the top of the project page. **New Dashboard** opens with the project already chosen: type a title (for example `Penguins study`) and click **Create Dashboard**. You stay on the **Dashboards** list: click your new dashboard to open it.
-2. Click **Start editing**, then the **+** button. Pick **Component**, then **Manual**. For each component below, click its type tile, open the list under **Data Source**, pick `joined_physical_features_demographic_data`, click **Next Step**, set the options, then click **Create component**. Add the four, then click **Save**.
+    | Collection | Type | Reads |
+    |---|---|---|
+    | `multiqc` | :depictio-multiqc:{ .dp-multiqc } MultiQC | the 3 reports, one per run |
+    | `variants` | :octicons-table-24:{ .dp-table } Table | the 3 `variants_long_table.csv` files (1,326 variants in all: 483, 318 and 525) |
+    | `nextclade` | :octicons-table-24:{ .dp-table } Table | the 44 Nextclade files, one per sample (16, 13 and 15 per run; the 4 failed samples have none): `;` is detected as the separator, and the sample, which is the file name, becomes a `{sample}` wildcard |
 
-    | Type | Options |
-    |---|---|
-    | **Card** | **Card title** `Penguins`; **Select your column** `individual_id`. Leave the aggregation as it is: it fills in **Count**. |
-    | **Figure** | **Visualization type** **Scatter Plot**; **X axis** `flipper_length_mm`; **Y axis** `body_mass_g`; **Color by** `sex`. |
-    | **Table** | Nothing to set. |
-    | **Interactive** | **Select your column** `species`. |
+    The wildcard matters for the links. Inside a Nextclade file, `seqName` reads `SAMPLE_02 MN908947.3`: the sample *and* the reference, never equal to the sample name. The file name is the sample, so `{sample}` makes a clean column `sample` that a link can match.
 
-3. In the left panel **Filters**, **Select on species** now filters the three other components.
+3. In the file tree, click `samplesheet.csv`: one file with 48 rows, with the type **Metadata**. Click **Add to viralrecon**.
+4. Click **Review & create →**.
 
-The figure uses `flipper_length_mm` and `body_mass_g` from `physical_features` and `sex` from `demographic_data`: without the join, one figure could not use both. The card reads **342**; the table reads *1 to 100 of 342* (4 pages).
+<!-- SHOT: pb_vr_2: Data collections step: workflow viralrecon, Structure Sequencing runs (3 runs taken in), the panel "What every run contains" with Add all as collections -->
+<!-- SHOT: pb_vr_3: the three collections created by Add all as collections, then samplesheet.csv previewed with Add to viralrecon -->
 
-![The finished dashboard Penguins study: the card Penguins with 342, the scatter of flipper length against body mass coloured by sex, the table of 342 rows, and the filter Select on species on the left](../../images/tutorials/workshop-cli/pb3_7_dashboard.jpg){ .ws-shot }
+## :material-link-variant: Step 4: links, preview, project file { #review }
 
-!!! question "Check your understanding"
-    The join is an **Inner** join and gives 342 rows. What would a **Left** join give here, and when would the two differ? Where does the column `species_right` come from?
+On **Review & create**, a **link** says which identifiers match between two collections, so that a filter on one narrows the others (nothing is merged). Under **Links**, add three, all from `samplesheet`, column `sample`:
 
-    ??? solution "Answer"
-        Also 342 rows: every bird of `physical_features` has a row in `demographic_data`. They differ when a bird is missing from the right table: a left join keeps it with empty demographic values, an inner join drops it. `species_right` is the copy of `species` from `demographic_data`, renamed because `physical_features` has a `species` column too.
+| To | How it matches | Target column |
+|---|---|---|
+| `multiqc` | **Sample mapping: MultiQC sample names** | `sample_name` |
+| `variants` | direct | `SAMPLE` |
+| `nextclade` | direct | `sample` (the wildcard column) |
 
-!!! challenge "Challenge: the Chinstrap penguins"
-    In the **Filters** panel, open **Select on species** and pick **Chinstrap**. How many Chinstrap penguins are there? On which island? Then pick **Gentoo** instead: how many?
+Click **Preview the ingestion**: a dry run that creates nothing. It reads **4/4 collections ready**. Then click **Write project file**: the panel shows the path, `viralrecon-runs/project.yaml`, and the command to run next. Press <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal to stop the builder.
+
+<!-- SHOT: pb_vr_4: Review & create with the three links and the result of Preview the ingestion, 4/4 collections ready -->
+<!-- SHOT: pb_vr_5: the panel after Write project file: the path and the ingest command -->
+
+## :material-database-import-outline: Step 5: ingest the project file { #ingest }
+
+The project is only a file until you ingest it. In the terminal, still in `~/depictio-workshop`:
+
+```console
+$ depictio ingest --project-config-path viralrecon-runs/project.yaml
+…
+✓ Project created on server [[1]]
+✓ Data collection 'samplesheet' processed successfully. [[2]]
+✓ Data collection 'multiqc' processed successfully. [[2]]
+✓ Data collection 'variants' processed successfully. [[2]]
+✓ Data collection 'nextclade' processed successfully. [[2]]
+• Project: https://…/projects/… [[3]]
+✓ Ingestion completed successfully! (7/7 steps) [[3]]
+```
+
+1. **The project** is created on the server, with the name you typed in step 2 (`--project` renames it).
+2. **The four collections**: the CLI reads your files where they are and sends Depictio only the tables, which it stores.
+3. **The address of the project**, and the 7 steps done. Add `--dry-run` to any `ingest` to check before sending.
+
+Open the **Project** link: the workflow `viralrecon`, **3 runs**, 4 data collections and the 3 links.
+
+<!-- SHOT: pb_vr_6: the project page after the ingestion: 3 runs, 4 data collections, 3 links -->
+
+## :material-view-dashboard-outline: Step 6: a dashboard of five components { #dashboard }
+
+1. On the project page, click **Create a dashboard**, give it a title (`Viralrecon runs`) and click **Create Dashboard**. Open it from the list, then click **Edit**.
+2. For each component below, click **+**, then **Component**, **New component** and its type. Pick the data collection and click **Next Step**, set the options, then click **Create component**. When the five are in, click **Save**.
+
+    | Component | Data collection | Options |
+    |---|---|---|
+    | :depictio-bx-slider-alt:{ .dp-interactive } **Interactive** (a filter) | `samplesheet` | **Select your column** `site` |
+    | :depictio-formkit-number:{ .dp-card } **Card** | `samplesheet` | **Card title** `Samples`; **Select your column** `sample`; aggregation **Count** |
+    | :octicons-table-24:{ .dp-table } **Table** | `nextclade` | In **Columns visibility**, keep `sample`, `clade`, `qc.overallScore` and `qc.overallStatus` |
+    | :material-chart-box:{ .dp-figure } **Figure** | `variants` | **Scatter Plot**; **X axis** `POS`; **Y axis** `AF`; **Color by** `EFFECT`; **Hover title** `SAMPLE` |
+    | :depictio-multiqc:{ .dp-multiqc } **MultiQC** | `multiqc` | **Module** `fastp`; **Plot** `Filtered Reads` |
+
+3. Without a filter the card reads **48**. In the **Filters** panel on the left, pick a site in **Select on site**: the card, the table, the figure and the MultiQC component all follow.
+
+The filter reads a column of `samplesheet`, and each link starts there: that is how it reaches `nextclade`, `variants` and `multiqc`, none of which has a `site` column. Links go one way: a filter on `variants` would not narrow `samplesheet`.
+
+<!-- SHOT: pb_vr_7: the finished dashboard: the site filter, the Samples card, the nextclade table, the POS/AF scatter, the MultiQC general stats -->
+
+!!! challenge "Challenge: the samples that failed"
+    Pick **Grenoble**. The **Samples** card reads 18, but the `nextclade` table lists fewer rows: how many Grenoble samples failed Nextclade, and of the others, how many read `bad` in `qc.overallStatus`? How many variants does the figure draw, and which effect is the most frequent? Then pick **Hinxton**: how many samples failed there?
 
     ??? solution "Solution"
-        68 Chinstrap penguins (the card reads **68**, the table *1 to 68 of 68*), all on **Dream**. Gentoo: 123. One filter changes the card, the figure and the table at once, because they all read the same joined table.
+        **Grenoble** has 18 samples and the table lists **17**: **1** sample failed, `SAMPLE_26` (in `run_2026-11-10`): it is in `samplesheet`, so the card counts it, but it has no Nextclade file and no variants. Of the 17 others, **3** read `bad` (`SAMPLE_09`, `SAMPLE_13` and `SAMPLE_19`), 2 `mediocre` and 12 `good`. The figure draws **544** variants, **365** of them `missense_variant`, the most frequent effect. **Hinxton** has 15 samples and the table lists **13**: **2** failed, `SAMPLE_23` and `SAMPLE_39`. (The fourth failed sample, `SAMPLE_22`, is in Heidelberg.)
 
-        ![The dashboard with the filter Select on species set to Chinstrap: the card reads 68, the scatter and the table show only Chinstrap penguins, all on Dream](../../images/tutorials/workshop-cli/pb3_8_chinstrap.jpg){ .ws-shot }
+        <!-- SHOT: pb_vr_8: the dashboard filtered on Grenoble: card 18, the table with 17 rows, 544 points in the scatter -->
+
+!!! callout "Why a project file and not a template?"
+    A **project file** points at **this folder**, with its real paths: it describes one project. A **template** is a project **plus its dashboards**, written once for a pipeline and reusable on any run of it: `depictio ingest <folder>` picks the right one. Episode 2 does that on a full run, with the template that ships with Depictio.
 
 !!! keypoints "Key points"
-    - The Project Builder reads a folder in a bucket and lets you say what each file is, without a template.
-    - **Sequencing runs** tells it that each folder is a run, as a pipeline would write one folder per run.
-    - One **scan** over the runs makes one collection with the rows of every run.
-    - **Preview the ingestion** is a dry run: nothing is created until **Create project**.
-    - A **join** on the project page makes a new table from two tables on a shared column; its preview counts the rows before anything is created.
-    - A dashboard component reads one collection: the joined table lets a figure use columns from both tables.
+    - `depictio project-builder <folder>` serves the builder where the files are: nothing leaves your machine until `depictio ingest`.
+    - **Sequencing runs** makes each subfolder a run; **Add all as collections** turns each file shape into a data collection.
+    - A **wildcard** (`{sample}`) turns part of a file name into a column, so that a **link** can match it.
+    - **Links** go one way: a filter on `samplesheet` narrows the collections its links point to.
+    - The builder writes a **project file**; `depictio ingest --project-config-path` creates the project from it.
 
 ??? note "Bonus · Read the project file the builder wrote"
-    In the review step of Step 3, **PROJECT DEFINITION** shows the **Project file**: your project, written for you (**Download YAML** saves it). Here it is for the three seasons:
+    Open `~/depictio-workshop/viralrecon-runs/project.yaml` in the editor. Here it is, shortened (yours may differ in its regular expressions, not in its shape):
 
     ```yaml
-    name: <your-project-name>                       # [[1]]
-    is_public: false                                # [[1]]
+    name: yourname-viralrecon-runs [[1]]
+    is_public: false [[1]]
     workflows:
-      - name: main
-        engine:
-          name: python
-        data_location:
-          structure: sequencing-runs                # [[2]]
-          locations:
-            - s3://<workshop-bucket>/penguins       # [[2]]
-          runs_regex: ^season_\d{4}$                # [[2]]
-        data_collections:
-          - data_collection_tag: physical_features  # [[3]]
-            config:
-              type: Table                           # [[3]]
-              metatype: Aggregate                   # [[3]]
-              scan:
-                mode: s3_prefix                     # [[3]]
-                scan_parameters:
-                  prefix: s3://<workshop-bucket>/penguins/
-                  pattern: ^(?:[^/]+/)*physical_features\.csv$   # [[3]]
-                  pattern_syntax: regex
-              dc_specific_properties:
-                format: csv
+    - name: viralrecon
+      engine:
+        name: nextflow
+      data_location:
+        structure: sequencing-runs [[2]]
+        locations:
+        - /home/you/depictio-workshop/viralrecon-runs [[2]]
+        runs_regex: ^run_\d{4}-\d{2}-\d{2}$ [[2]]
+      data_collections:
+      - data_collection_tag: nextclade [[3]]
+        config:
+          type: Table
+          scan:
+            mode: recursive
+            scan_parameters:
+              regex_config:
+                pattern: ^run_[^/]+/variants/ivar/consensus/bcftools/nextclade/{sample}\.csv$ [[3]]
+                wildcards:
+                - name: sample
+                  wildcard_regex: '[^/]+'
+          dc_specific_properties:
+            polars_kwargs:
+              separator: ; [[3]]
+    links:
+    - source_dc_tag: samplesheet [[4]]
+      source_column: sample
+      target_dc_tag: nextclade
+      link_config:
+        resolver: direct [[4]]
+        target_field: sample
     ```
 
-    **Exercise.** (a) Which lines make the three season folders three runs? (b) How does a collection find its file in every run? (c) In the review, click **Template (any folder)**: which lines change?
+    1. **The project**: its name and its visibility.
+    2. **The runs**: each folder under the location whose name matches `runs_regex` is a run.
+    3. **A collection**: its tag, the pattern of its files with the `{sample}` wildcard, and the `;` separator.
+    4. **A link** from `samplesheet.sample` to the column `sample` of `nextclade`.
+
+    **Exercise.** Which lines make the column `sample` of `nextclade`, and which make the link find it?
 
     ??? solution "Solution"
-        1. **The project** (band 1): its name and the visibility you left off.
-        2. (a) **The runs** (band 2): `structure: sequencing-runs` and `runs_regex: ^season_\d{4}$` are what you set in Step 2; the location is the data root of Step 1.
-        3. (b) **A collection** (band 3): its tag, `Table`, `Aggregate` (the rows of every run add up in one table), and a scan of the bucket prefix. The regular expression `^(?:[^/]+/)*physical_features\.csv$` accepts the file at any depth, so it matches `season_2007/physical_features.csv` and the same file in the two other seasons. The file holds one such block for `demographic_data` too.
+        The `{sample}` in the `pattern`, with its entry under `wildcards`, makes the column. The link names it in `target_field: sample`, and `resolver: direct` compares the values as they are.
 
-        (c) The **Template (any folder)** switch shows the same project as a template: a `template:` block on top with a `DATA_ROOT` variable, `'{DATA_ROOT}'` in place of the location, and `mode: recursive` with no prefix. Run it on any folder with the same layout: `depictio ingest <folder> --template <file>`.
-
-        ![The review with the switch on Template (any folder): the template block with the DATA_ROOT variable, the location written {DATA_ROOT}, and the recursive scan](../../images/tutorials/workshop-cli/pb3_9_template.jpg){ .ws-shot }
-
-??? note "Bonus · A second figure: compare the islands"
-    On the same dashboard, click the pencil, then add a **Figure** on `joined_physical_features_demographic_data`. Choose **Box Plot**, **X axis** `island`, **Y axis** `body_mass_g`, **Color by** `species`. Which species live on which island? Which species is the heaviest?
+??? note "Bonus · A second figure: the allele frequencies"
+    Add a **Figure** on `variants`: **Box Plot**, **X axis** `SAMPLE`, **Y axis** `AF`. Which sample has the lowest median allele frequency?
 
     ??? solution "Solution"
-        **Biscoe** has Adelie and Gentoo, **Dream** has Adelie and Chinstrap, **Torgersen** has only Adelie. Gentoo is the heaviest: its median is about 5000 g, against about 3700 g for the other two. The figure is only a preview in the editor here: **Create component** and **Save** keep it on your dashboard.
+        `SAMPLE_01`, with a median of about **0.64**, from only 2 variants; `SAMPLE_13` follows with 0.76 (2 variants too). Every other sample is at 0.94 (`SAMPLE_31`) or 1.0: its variants are fixed. Both `SAMPLE_01` and `SAMPLE_13` read `bad` in the `nextclade` table.
 
-        ![The Figure editor with a box plot of body_mass_g by island, coloured by species: Gentoo on Biscoe, Chinstrap on Dream, Adelie on the three islands](../../images/tutorials/workshop-cli/pb3_10_islands.jpg){ .ws-shot }
-
-<div class="ws-next" markdown>
-[<span class="ws-k">Next episode</span><span class="ws-t">2. An nf-core run from the terminal</span>](nf-core-run.md){ .ws-go .ws-ep2 }
+<div class="ws-next ws-pn" markdown>
+[<span class="ws-k">Previous</span><span class="ws-t">0. Setup</span>](setup.md){ .ws-prev .ws-ep0 }
+[<span class="ws-k">Next episode</span><span class="ws-t">2. An nf-core run with its template</span>](nf-core-run.md){ .ws-go .ws-ep2 }
 </div>
