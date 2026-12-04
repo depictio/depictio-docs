@@ -44,7 +44,7 @@ In a terminal. The commands are the same on the hub, in a Codespace and on a lap
 ```bash
 cd ~/depictio-workshop
 curl -L -o viralrecon-runs.zip \
-  https://depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/viralrecon-runs.zip
+  https://github.com/depictio/depictio-workshop-2026/releases/download/workshop-data/viralrecon-runs.zip
 unzip viralrecon-runs.zip
 depictio project-builder viralrecon-runs
 ```
