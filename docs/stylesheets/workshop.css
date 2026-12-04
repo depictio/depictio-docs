@@ -179,14 +179,14 @@
 .md-content:has(.ws-meta) .md-typeset h2 .headerlink { margin-left: auto; }
 
 /* Numbered steps as a stepper: a filled number, a thread down to the next step. */
-.md-content:has(.ws-meta) .md-typeset > ol { list-style: none; counter-reset: ws-step; margin-left: 0; padding: .2em 0 .4em; }
-.md-content:has(.ws-meta) .md-typeset > ol > li { counter-increment: ws-step; position: relative; margin: 0; padding: 0 0 .85em 2.3rem; min-height: 1.6rem; }
-.md-content:has(.ws-meta) .md-typeset > ol > li::before {
+.md-content:has(.ws-meta) :is(.md-typeset, .md-typeset .tabbed-block) > ol { list-style: none; counter-reset: ws-step; margin-left: 0; padding: .2em 0 .4em; }
+.md-content:has(.ws-meta) :is(.md-typeset, .md-typeset .tabbed-block) > ol > li { counter-increment: ws-step; position: relative; margin: 0; padding: 0 0 .85em 2.3rem; min-height: 1.6rem; }
+.md-content:has(.ws-meta) :is(.md-typeset, .md-typeset .tabbed-block) > ol > li::before {
   content: counter(ws-step); position: absolute; left: 0; top: -.05rem; width: 1.45rem; height: 1.45rem; border-radius: 50%;
   display: grid; place-items: center; background: var(--ws); color: #fff; font-size: .62rem; font-weight: 700;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--ws) 18%, transparent);
 }
-.md-content:has(.ws-meta) .md-typeset > ol > li:not(:last-child)::after {
+.md-content:has(.ws-meta) :is(.md-typeset, .md-typeset .tabbed-block) > ol > li:not(:last-child)::after {
   content: ""; position: absolute; left: calc(.725rem - 1px); top: 1.55rem; bottom: .15rem; width: 2px; border-radius: 1px;
   background: color-mix(in srgb, var(--ws) 28%, transparent);
 }
@@ -388,3 +388,75 @@ html.ws-embed .md-typeset [id] { scroll-margin-top: .8rem; }
 
 /* Long terminal output (<div class="ws-scroll">): the whole output, scrolled inside the block. */
 .md-typeset .ws-scroll pre > code { max-height: 30rem; overflow: auto; }
+
+/* A lone "next episode" button (no help link beside it since the Troubleshooting pages
+   went): it takes the whole row, title on one line, instead of the narrow first column. */
+.md-typeset .ws-next:not(.ws-links):not(.ws-pair):not(.ws-pn) p { grid-template-columns: 1fr; }
+.md-typeset .ws-next:not(.ws-links):not(.ws-pair):not(.ws-pn) a.ws-go { min-height: 3.6rem; }
+.md-typeset .ws-next:not(.ws-links):not(.ws-pair):not(.ws-pn) a.ws-go .ws-t { font-size: .9rem; white-space: normal; }
+
+/* Previous / next at the end of a lesson: previous on the left (quiet, arrow pointing
+   back), next on the right (in the episode colour), with a gap between them. */
+.md-typeset .ws-next.ws-pn p { grid-template-columns: 1fr 1fr; column-gap: 3rem; }
+.md-typeset .ws-next.ws-pn a.ws-prev {
+  align-items: flex-start; text-align: left; padding: .75rem 1.2rem .75rem 3.6rem;
+  border-color: var(--md-default-fg-color--lightest); background: var(--md-default-bg-color);
+}
+.md-typeset .ws-next.ws-pn a.ws-prev .ws-k { color: var(--ws); }
+.md-typeset .ws-next.ws-pn a.ws-prev::after {
+  content: ""; position: absolute; left: 1rem; top: 50%; width: 1.9rem; height: 1.9rem; margin-top: -.95rem; border-radius: 50%;
+  background: color-mix(in srgb, var(--ws) 14%, transparent);
+}
+.md-typeset .ws-next.ws-pn a.ws-prev::before {
+  left: 1.45rem; width: 1rem; height: 1rem; margin-top: -.5rem; z-index: 1; background-color: var(--ws);
+  -webkit-mask-image: var(--ws-i-next); mask-image: var(--ws-i-next); transform: rotate(180deg); transition: transform .2s;
+}
+.md-typeset .ws-next.ws-pn a.ws-prev:hover { border-color: color-mix(in srgb, var(--ws) 45%, transparent); }
+.md-typeset .ws-next.ws-pn a.ws-prev:hover::before { transform: rotate(180deg) translateX(3px); }
+.md-typeset .ws-next.ws-pn a { min-height: 3.6rem; }
+.md-typeset .ws-next.ws-pn a .ws-t { font-size: .8rem; }
+/* Previous always on the left, next always on the right, on every screen width. */
+.md-typeset .ws-next.ws-pn a.ws-prev { grid-column: 1; grid-row: 1; }
+.md-typeset .ws-next.ws-pn a.ws-go { grid-column: 2; grid-row: 1; }
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .ws-next.ws-pn p { column-gap: .8rem; }
+  .md-typeset .ws-next.ws-pn a.ws-prev { padding-left: 2.9rem; }
+  .md-typeset .ws-next.ws-pn a.ws-prev::after { left: .6rem; }
+  .md-typeset .ws-next.ws-pn a.ws-prev::before { left: 1.05rem; }
+  .md-typeset .ws-next.ws-pn a .ws-t { font-size: .72rem; }
+  .md-typeset .ws-next.ws-pn a.ws-go { padding: .75rem 2.9rem .75rem .9rem; }
+  .md-typeset .ws-next.ws-pn a.ws-go::after { right: .6rem; }
+  .md-typeset .ws-next.ws-pn a.ws-go::before { right: 1.05rem; }
+  .md-typeset .ws-next.ws-pn a.ws-prev { padding-right: .9rem; }
+}
+
+/* Two links only (a help and Start here): one row, as Previous / Next, the help on the left and
+   Start here on the right, on every screen width. With three links, Start here keeps its own row. */
+.md-typeset .ws-next.ws-links p:has(> a:nth-of-type(2):last-of-type) { grid-template-columns: 1fr 1fr; column-gap: 3rem; }
+.md-typeset .ws-next.ws-links p:has(> a:nth-of-type(2):last-of-type) > a { grid-row: 1; min-height: 3.6rem; }
+.md-typeset .ws-next.ws-links p:has(> a:nth-of-type(2):last-of-type) > a.ws-help { grid-column: 1; }
+.md-typeset .ws-next.ws-links p:has(> a:nth-of-type(2):last-of-type) > a.ws-go { grid-column: 2; }
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .ws-next.ws-links p:has(> a:nth-of-type(2):last-of-type) { column-gap: .8rem; }
+}
+
+/* Call to action (the Codespace button on Setup): centred, a little larger than a plain md-button. */
+.md-typeset .ws-cta { text-align: center; margin: 1.2em 0 1.4em; }
+.md-typeset .ws-cta .md-button { display: inline-flex; align-items: center; gap: .55em; font-size: .8rem; padding: .7em 1.7em; margin: 0; }
+.md-typeset .ws-cta .md-button .twemoji { display: inline-flex; margin: 0; }
+.md-typeset .ws-cta .md-button .twemoji svg { height: 1.3em; width: 1.3em; fill: currentColor; }
+
+/* 03/12: the "On this page" icons take the episode colour of the headings they point to */
+body:has(.ws-meta.ws-ep0) .md-sidebar--secondary .twemoji { color: #7A5DC7; }
+body:has(.ws-meta.ws-ep1) .md-sidebar--secondary .twemoji { color: #6495ED; }
+body:has(.ws-meta.ws-ep2) .md-sidebar--secondary .twemoji { color: #9966CC; }
+body:has(.ws-meta.ws-ep3) .md-sidebar--secondary .twemoji { color: #45B8AC; }
+body:has(.ws-meta.ws-ep4) .md-sidebar--secondary .twemoji { color: #D4A017; }
+/* component and data collection types in tables: the colours the app gives them */
+.md-typeset table .twemoji.dp-figure { color: #9966CC; }
+.md-typeset table .twemoji.dp-card { color: #45B8AC; }
+.md-typeset table .twemoji.dp-interactive { color: #8BC34A; }
+.md-typeset table .twemoji.dp-table { color: #6495ED; }
+.md-typeset table .twemoji.dp-multiqc { color: #201637; } /* the app's current MultiQC mark */
+[data-md-color-scheme="slate"] .md-typeset table .twemoji.dp-multiqc { color: #fff; }
+.md-typeset table .twemoji[class*="dp-"] { font-size: 1.15em; vertical-align: -.12em; margin-right: .15em; }

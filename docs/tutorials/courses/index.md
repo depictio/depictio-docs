@@ -1,7 +1,7 @@
 ---
 title: "Hands-on courses"
 icon: material/account-group-outline
-description: "Two Depictio lessons in episodes, with challenges and solutions: Depictio in the browser, and Depictio from the command line. Taught live or followed on your own."
+description: "Two Depictio lessons in episodes, with challenges and solutions: Depictio in the browser, and Depictio: build and share. Taught live or followed on your own."
 ---
 
 # :material-account-group-outline: Hands-on courses
@@ -18,21 +18,21 @@ description: "Two Depictio lessons in episodes, with challenges and solutions: D
 
     ---
 
-    <span class="ws-role">Course 1 · in the browser · 6 episodes</span>
+    <span class="ws-role">Course 1 · in the browser · 4 episodes</span>
 
-    Read a shared dashboard, edit your copy, create projects from files and from an nf-core run, follow a new run.
+    Read a shared dashboard, edit your copy, create a project from an nf-core run, explore the showcases.
 
     :material-account-school-outline: No Depictio experience<br>
     :material-web: A browser<br>
     :material-server-outline: No server? Run one in the [workshop Codespace](https://codespaces.new/depictio/depictio?devcontainer_path=.devcontainer/workshop/devcontainer.json&quickstart=1)
 
--   <span class="ws-num">:material-console:</span> **[Depictio from the command line](../workshop-cli/index.md)**
+-   <span class="ws-num">:material-hammer-wrench:</span> **[Depictio: build and share](../workshop-cli/index.md)**
 
     ---
 
-    <span class="ws-role">Course 2 · in a terminal · 5 episodes</span>
+    <span class="ws-role">Course 2 · browser and terminal · 3 episodes</span>
 
-    Your tables become a project, a new run is compared, a dashboard is a file, a template reads an nf-core run.
+    A project from a folder without a template, an nf-core run with its template, then work on the dashboard together. All on nf-core/viralrecon.
 
     :material-console: Some terminal practice<br>
     :material-language-python: Python 3.11+, macOS or Linux<br>
@@ -42,10 +42,5 @@ description: "Two Depictio lessons in episodes, with challenges and solutions: D
 
 <div class="ws-next ws-pair" markdown>
 [<span class="ws-k">Start course 1</span><span class="ws-t">Depictio in the browser</span>](../workshop/index.md){ .ws-go .ws-ep1 }
-[<span class="ws-k">Start course 2</span><span class="ws-t">Depictio from the command line</span>](../workshop-cli/index.md){ .ws-go .ws-ep4 }
-</div>
-
-<div class="ws-next ws-links" markdown>
-[<span class="ws-k">Teaching it?</span><span class="ws-t">Instructor notes, course 1</span>](../workshop/facilitators.md){ .ws-help .ws-inst }
-[<span class="ws-k">Teaching it?</span><span class="ws-t">Instructor notes, course 2</span>](../workshop-cli/facilitators.md){ .ws-help .ws-inst }
+[<span class="ws-k">Start course 2</span><span class="ws-t">Depictio: build and share</span>](../workshop-cli/index.md){ .ws-go .ws-ep4 }
 </div>

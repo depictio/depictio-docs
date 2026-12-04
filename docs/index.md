@@ -629,7 +629,7 @@ hide:
       <div class="feature-row-text">
         <span class="feature-kicker"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M19,20H4C2.89,20 2,19.1 2,18V6C2,4.89 2.89,4 4,4H10L12,6H19A2,2 0 0,1 21,8H21L4,8V18L6.14,10H23.21L20.93,18.5C20.7,19.37 19.92,20 19,20Z"/></svg><span>New project</span></span>
         <h3>Start from the data</h3>
-        <p>Upload a table, or point Depictio at a folder, a bucket or one file URL and read it in place. It detects the pipeline and offers how to read the folder: flat tables, your own collections with the Project Builder, or a pipeline template. Another run or more tables join the same project later through <strong>Add data</strong>.</p>
+        <p>Upload a table, or point Depictio at a folder, a bucket or one file URL and read it in place (nothing to upload; the tables are still copied into Depictio). It detects the pipeline and offers how to read the folder: flat tables, your own collections with the Project Builder, or a pipeline template. Another run or more tables join the same project later through <strong>Add data</strong>.</p>
         <span class="feature-links">
           <a class="feature-link" href="usage/projects/guide/#create-a-project">Create a project &rarr;</a>
           <a class="feature-link" href="usage/projects/guide/#project-builder">Project Builder &rarr;</a>

@@ -207,7 +207,7 @@ something arrived.
     | Capability | Since | Docs |
     | ---------- | ----- | ---- |
     | A dashboard composed from what the tools catalog recognises in a results directory, the way MultiQC builds its report | v1.16.0 | [Composed dashboards](../usage/projects/composed-dashboards.md) |
-    | Data read where it is: an `s3://` run folder, a URL, a bucket prefix or a data manifest; projects created from a run folder in the web UI, refreshed in place, exported as a template | v1.16.0 | [Remote data and manifests](../usage/projects/remote-data.md) · [Export a project as a template](../usage/projects/templates.md#export-a-project-as-a-template) |
+    | Data read without uploading it (the tables are still copied into Depictio): an `s3://` run folder, a URL, a bucket prefix or a data manifest; projects created from a run folder in the web UI, refreshed in place, exported as a template | v1.16.0 | [Remote data and manifests](../usage/projects/remote-data.md) · [Export a project as a template](../usage/projects/templates.md#export-a-project-as-a-template) |
     | Dashboard version history: bookmarks, read-only previews, restoring a dashboard or one component | v1.15.0 | [Dashboard and data versions](../features/versioning.md#history) · [Component history](../features/versioning.md#component-history) |
     | Every write a Delta commit; dashboards, previews and datasets read as a past commit wrote them | v1.15.0 | [Data versions](../features/versioning.md#data-versions) |
     | `depictio watch` re-ingests on its own, with a Watchers pane and live ingestion steps | v1.15.0 | [Watch Command](../depictio-cli/usage.md#watch-command) · [Monitoring](../usage/administration/monitoring.md#watchers) |
