@@ -32,7 +32,7 @@ Recipes are the data transformation layer of the Depictio CLI. They convert raw 
 
   <div style="width:100%;border:1.5px solid #45B8AC;border-radius:8px;background:#f0fafa;padding:12px 16px;">
     <div style="display:flex;align-items:center;gap:6px;font-weight:600;color:#45B8AC;font-size:0.75em;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">
-      <img src="../../../images/logo/logo_icon.png" alt="Depictio" style="height:16px;width:auto;vertical-align:middle;">
+      <img src="../../../images/logo/logo_icon.svg" alt="Depictio" style="height:16px;width:auto;vertical-align:middle;">
       Downstream — Depictio
     </div>
     <div style="background:#b2dfdb;border:1px solid #45B8AC;border-radius:6px;padding:9px 13px;">
