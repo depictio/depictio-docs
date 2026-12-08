@@ -19,7 +19,7 @@
         
       
       
-      <link rel="icon" href="../../../images/logo/logo_icon.png">
+      <link rel="icon" href="../../../images/logo/logo_icon.svg">
       <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
     
     
@@ -151,7 +151,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../../.." title="Depictio Documentation" class="md-header__button md-logo" aria-label="Depictio Documentation" data-md-component="logo">
       
-  <img src="../../../images/logo/animated_favicon.svg" alt="logo">
+  <img src="../../../images/logo/logo_icon.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -582,7 +582,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../../.." title="Depictio Documentation" class="md-nav__button md-logo" aria-label="Depictio Documentation" data-md-component="logo">
       
-  <img src="../../../images/logo/animated_favicon.svg" alt="logo">
+  <img src="../../../images/logo/logo_icon.svg" alt="logo">
 
     </a>
     Depictio Documentation
@@ -8641,55 +8641,48 @@
   
 
 
-<h1 id="recipes"><span style="color: #45B8AC;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12.5 1.5c-1.77 0-3.33 1.17-3.83 2.87C8.14 4.13 7.58 4 7 4a4 4 0 0 0-4 4 4.01 4.01 0 0 0 3 3.87V19h13v-7.13c1.76-.46 3-2.05 3-3.87a4 4 0 0 0-4-4c-.58 0-1.14.13-1.67.37-.5-1.7-2.06-2.87-3.83-2.87m-.5 9h1v7h-1zm-3 2h1v5H9zm6 0h1v5h-1zM6 20v1a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-1z"></path></svg></span></span> Recipes<a class="headerlink" href="#recipes" title="Permanent link">¶</a></h1>
+<h1 id="recipes"><span style="color: #45B8AC;"><span class="twemoji"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.5 1.5c-1.77 0-3.33 1.17-3.83 2.87C8.14 4.13 7.58 4 7 4a4 4 0 0 0-4 4 4.01 4.01 0 0 0 3 3.87V19h13v-7.13c1.76-.46 3-2.05 3-3.87a4 4 0 0 0-4-4c-.58 0-1.14.13-1.67.37-.5-1.7-2.06-2.87-3.83-2.87m-.5 9h1v7h-1zm-3 2h1v5H9zm6 0h1v5h-1zM6 20v1a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-1z"></path></svg></span></span> Recipes<a class="headerlink" href="#recipes" title="Permanent link">¶</a></h1>
 <p>Recipes are the data transformation layer of the Depictio CLI. They convert raw bioinformatics pipeline output files into clean, dashboard-ready <a href="https://pola.rs/">Polars</a> DataFrames — automatically, reproducibly, and with full validation.</p>
 <div style="display:flex;flex-direction:column;align-items:center;gap:10px;max-width:420px;margin:24px auto;font-size:0.9em;">
-
-  <div style="width:100%;border:1.5px solid #bbb;border-radius:8px;background:#f9f9f9;padding:12px 16px;">
-    <div style="font-weight:600;color:#888;font-size:0.75em;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">Upstream — Workflow</div>
-    <div style="background:#efefef;border:1px solid #ccc;border-radius:6px;padding:9px 13px;">
-      <strong>Bioinformatics pipeline</strong><br>
-      <span style="color:#666;font-size:0.85em;">nf-core / Nextflow / Snakemake</span>
-    </div>
-    <div style="text-align:center;color:#aaa;margin:6px 0;font-size:1.1em;">↓</div>
-    <div style="background:#efefef;border:1px solid #ccc;border-radius:6px;padding:9px 13px;">
-      <strong>Raw output files</strong>
-      <ul style="margin:5px 0 0 0;padding-left:16px;color:#555;font-size:0.85em;">
-        <li>wide CSV</li><li>nested TSV</li><li>non-standard headers</li>
-      </ul>
-    </div>
-  </div>
-
-  <div style="color:#45B8AC;font-size:1.4em;line-height:1;">↓</div>
-
-  <div style="width:100%;background:#45B8AC;color:#fff;border-radius:8px;padding:12px 16px;">
-    <strong>Recipe</strong>
-    <ul style="margin:5px 0 0 0;padding-left:16px;font-size:0.85em;">
-      <li>reformat &amp; reshape</li><li>wide → long</li><li>rename columns</li><li>compute metrics</li>
-    </ul>
-  </div>
-
-  <div style="color:#45B8AC;font-size:1.4em;line-height:1;">↓</div>
-
-  <div style="width:100%;border:1.5px solid #45B8AC;border-radius:8px;background:#f0fafa;padding:12px 16px;">
-    <div style="display:flex;align-items:center;gap:6px;font-weight:600;color:#45B8AC;font-size:0.75em;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">
-      <img src="../../../images/logo/logo_icon.png" alt="Depictio" style="height:16px;width:auto;vertical-align:middle;">
+<div style="width:100%;border:1.5px solid #bbb;border-radius:8px;background:#f9f9f9;padding:12px 16px;">
+<div style="font-weight:600;color:#888;font-size:0.75em;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">Upstream — Workflow</div>
+<div style="background:#efefef;border:1px solid #ccc;border-radius:6px;padding:9px 13px;">
+<strong>Bioinformatics pipeline</strong><br>
+<span style="color:#666;font-size:0.85em;">nf-core / Nextflow / Snakemake</span>
+</div>
+<div style="text-align:center;color:#aaa;margin:6px 0;font-size:1.1em;">↓</div>
+<div style="background:#efefef;border:1px solid #ccc;border-radius:6px;padding:9px 13px;">
+<strong>Raw output files</strong>
+<ul style="margin:5px 0 0 0;padding-left:16px;color:#555;font-size:0.85em;">
+<li>wide CSV</li><li>nested TSV</li><li>non-standard headers</li>
+</ul>
+</div>
+</div>
+<div style="color:#45B8AC;font-size:1.4em;line-height:1;">↓</div>
+<div style="width:100%;background:#45B8AC;color:#fff;border-radius:8px;padding:12px 16px;">
+<strong>Recipe</strong>
+<ul style="margin:5px 0 0 0;padding-left:16px;font-size:0.85em;">
+<li>reformat &amp; reshape</li><li>wide → long</li><li>rename columns</li><li>compute metrics</li>
+</ul>
+</div>
+<div style="color:#45B8AC;font-size:1.4em;line-height:1;">↓</div>
+<div style="width:100%;border:1.5px solid #45B8AC;border-radius:8px;background:#f0fafa;padding:12px 16px;">
+<div style="display:flex;align-items:center;gap:6px;font-weight:600;color:#45B8AC;font-size:0.75em;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">
+<svg viewBox="-302 -302 520 520" xmlns="http://www.w3.org/2000/svg"><path d="M7.7 -18.59L7.7 -299.9A300 300 0 0 1 206.62 -217.51Z" fill="#7F5FEE"></path><path d="M18.59 -7.7L158.08 -147.19A216 216 0 0 1 215.86 -7.7Z" fill="#627BF2"></path><path d="M18.59 7.7L215.86 7.7A216 216 0 0 1 158.08 147.19Z" fill="#F09745"></path><path d="M7.7 18.59L74.98 85.87A114 114 0 0 1 7.7 113.74Z" fill="#F3C647"></path><path d="M-7.7 18.59L-7.7 215.86A216 216 0 0 1 -147.19 158.08Z" fill="#A2D64E"></path><path d="M-18.59 7.7L-217.51 206.62A300 300 0 0 1 -299.9 7.7Z" fill="#59B5CC"></path><path d="M-18.59 -7.7L-131.78 -7.7A132 132 0 0 1 -98.62 -87.73Z" fill="#DE6E94"></path><path d="M-7.7 -18.59L-147.19 -158.08A216 216 0 0 1 -7.7 -215.86Z" fill="#BE63E2"></path></svg>
       Downstream — Depictio
     </div>
-    <div style="background:#b2dfdb;border:1px solid #45B8AC;border-radius:6px;padding:9px 13px;">
-      <strong>Tidy DataFrame</strong>
-      <ul style="margin:5px 0 0 0;padding-left:16px;font-size:0.85em;">
-        <li>long format</li><li>clean schema</li><li>validated types</li>
-      </ul>
-    </div>
-    <div style="text-align:center;color:#45B8AC;margin:6px 0;font-size:1.1em;">↓</div>
-    <div style="background:#45B8AC;color:#fff;border-radius:6px;padding:9px 13px;text-align:center;font-weight:600;">
+<div style="background:#b2dfdb;border:1px solid #45B8AC;border-radius:6px;padding:9px 13px;">
+<strong>Tidy DataFrame</strong>
+<ul style="margin:5px 0 0 0;padding-left:16px;font-size:0.85em;">
+<li>long format</li><li>clean schema</li><li>validated types</li>
+</ul>
+</div>
+<div style="text-align:center;color:#45B8AC;margin:6px 0;font-size:1.1em;">↓</div>
+<div style="background:#45B8AC;color:#fff;border-radius:6px;padding:9px 13px;text-align:center;font-weight:600;">
       Dashboard figures &amp; tables
     </div>
-  </div>
-
 </div>
-
+</div>
 <h2 id="what-is-a-recipe">What is a Recipe?<a class="headerlink" href="#what-is-a-recipe" title="Permanent link">¶</a></h2>
 <blockquote>
 <p><strong>In one sentence:</strong> a recipe is the reshaping step a <a href="../templates/">template</a> runs for you to turn a raw pipeline output into a tidy, dashboard-ready table. Templates bundle their recipes — <em>you rarely write one unless you're adding support for a new pipeline output.</em></p>
@@ -8753,7 +8746,7 @@
 <p>If any checkpoint fails, execution stops with a clear error message pointing to the exact problem.</p>
 <p><img alt="Checkpoints 3 and 5 around transform(): a file missing a declared column stops before the transform runs" src="../../../images/recipes/input_schema_checkpoints.png"></p>
 <p>The input check is deliberately loose on types: readers infer them from the data, so a text or all-null column passes wherever the recipe casts the value itself, and one numeric type stands for another. A missing column always fails, naming the source and the column:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>RecipeError: Recipe arriba/fusions.py: source 'fusions' lacks input column(s) ['#gene1']. Got columns: ['gene1', ...]
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>RecipeError: Recipe arriba/fusions.py: source 'fusions' lacks input column(s) ['#gene1']. Got columns: ['gene1', ...]
 </code></pre></div>
 <p>A YAML or JSON samplesheet, read as the same CSV would be, gets the same message with "key(s)" <small>(v1.22.0+)</small>.</p>
 <hr>
@@ -8761,64 +8754,63 @@
 <p>The recipe commands sit in the <code>depictio dev</code> group, the maintainer tools that
 <code>depictio --help</code> does not list.</p>
 <p>Here the recipes of sylph are found, inspected, then run on nf-core/taxprofiler results:</p>
-<div class="asciinema-cast" data-cast="assets/casts/depictio-recipe.cast" data-poster="npt:0:19" data-idle-time-limit="2.5"></div>
-
+<div class="asciinema-cast" data-cast="assets/casts/depictio-recipe.cast" data-idle-time-limit="2.5" data-poster="npt:0:19"></div>
 <h3 id="depictio-dev-recipe-list"><code>depictio dev recipe list</code><a class="headerlink" href="#depictio-dev-recipe-list" title="Permanent link">¶</a></h3>
 <p>List all bundled recipes.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>depictio<span class="w"> </span>dev<span class="w"> </span>recipe<span class="w"> </span>list
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a>depictio<span class="w"> </span>dev<span class="w"> </span>recipe<span class="w"> </span>list
 </code></pre></div>
 <p><strong>Output:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>                 Available recipes (327)
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>╭────────────────────────────────────────────────────────╮
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>│ Recipe                                                 │
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>├────────────────────────────────────────────────────────┤
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>│ adapterremoval/settings.py                             │
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>│ ampcombi/clusters.py                                   │
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>│ ampcombi/embedding.py                                  │
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>│ ampcombi/summary.py                                    │
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>…
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a>                 Available recipes (327)
+<a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a>╭────────────────────────────────────────────────────────╮
+<a href="#__codelineno-2-3" id="__codelineno-2-3" name="__codelineno-2-3"></a>│ Recipe                                                 │
+<a href="#__codelineno-2-4" id="__codelineno-2-4" name="__codelineno-2-4"></a>├────────────────────────────────────────────────────────┤
+<a href="#__codelineno-2-5" id="__codelineno-2-5" name="__codelineno-2-5"></a>│ adapterremoval/settings.py                             │
+<a href="#__codelineno-2-6" id="__codelineno-2-6" name="__codelineno-2-6"></a>│ ampcombi/clusters.py                                   │
+<a href="#__codelineno-2-7" id="__codelineno-2-7" name="__codelineno-2-7"></a>│ ampcombi/embedding.py                                  │
+<a href="#__codelineno-2-8" id="__codelineno-2-8" name="__codelineno-2-8"></a>│ ampcombi/summary.py                                    │
+<a href="#__codelineno-2-9" id="__codelineno-2-9" name="__codelineno-2-9"></a>…
 </code></pre></div>
 <hr>
 <h3 id="depictio-dev-recipe-info-name"><code>depictio dev recipe info &lt;name&gt;</code><a class="headerlink" href="#depictio-dev-recipe-info-name" title="Permanent link">¶</a></h3>
 <p>Show recipe details: docstring, sources, input schema and output schema. Pass <code>--version</code> to inspect a version-specific override.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>depictio<span class="w"> </span>dev<span class="w"> </span>recipe<span class="w"> </span>info<span class="w"> </span>nf-core/ampliseq/alpha_diversity.py
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a>depictio<span class="w"> </span>dev<span class="w"> </span>recipe<span class="w"> </span>info<span class="w"> </span>nf-core/ampliseq/alpha_diversity.py
 </code></pre></div>
 <p><strong>Output:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Recipe: nf-core/ampliseq/alpha_diversity.py
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>Description: Transform QIIME2 alpha diversity vector to per-sample Faith PD table.
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>When ampliseq is run with --metadata, QIIME2 embeds metadata columns directly
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>into the faith_pd_vector/metadata.tsv file (e.g. habitat). This recipe handles
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>both cases: with and without embedded metadata columns.
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>                                     Sources (1)
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>╭──────────┬───────────────────────────────────────────────────────────────┬────────╮
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>│ Source   │ Location                                                      │ Format │
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>├──────────┼───────────────────────────────────────────────────────────────┼────────┤
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>│ faith_pd │ qiime2/diversity/alpha_diversity/faith_pd_vector/metadata.tsv │ tsv    │
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>╰──────────┴───────────────────────────────────────────────────────────────┴────────╯
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    Input schema:
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>faith_pd (2 columns)
-<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>╭──────────┬────────╮
-<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>│ Column   │ Type   │
-<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>├──────────┼────────┤
-<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>│ id       │ String │
-<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>│ faith_pd │ String │
-<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>╰──────────┴────────╯
-<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>   Output schema (2
-<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a>       columns)
-<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a>╭──────────┬─────────╮
-<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a>│ Column   │ Type    │
-<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a>├──────────┼─────────┤
-<a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a>│ sample   │ String  │
-<a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a>│ faith_pd │ Float64 │
-<a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a>╰──────────┴─────────╯
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a>Recipe: nf-core/ampliseq/alpha_diversity.py
+<a href="#__codelineno-4-2" id="__codelineno-4-2" name="__codelineno-4-2"></a>Description: Transform QIIME2 alpha diversity vector to per-sample Faith PD table.
+<a href="#__codelineno-4-3" id="__codelineno-4-3" name="__codelineno-4-3"></a>
+<a href="#__codelineno-4-4" id="__codelineno-4-4" name="__codelineno-4-4"></a>When ampliseq is run with --metadata, QIIME2 embeds metadata columns directly
+<a href="#__codelineno-4-5" id="__codelineno-4-5" name="__codelineno-4-5"></a>into the faith_pd_vector/metadata.tsv file (e.g. habitat). This recipe handles
+<a href="#__codelineno-4-6" id="__codelineno-4-6" name="__codelineno-4-6"></a>both cases: with and without embedded metadata columns.
+<a href="#__codelineno-4-7" id="__codelineno-4-7" name="__codelineno-4-7"></a>                                     Sources (1)
+<a href="#__codelineno-4-8" id="__codelineno-4-8" name="__codelineno-4-8"></a>╭──────────┬───────────────────────────────────────────────────────────────┬────────╮
+<a href="#__codelineno-4-9" id="__codelineno-4-9" name="__codelineno-4-9"></a>│ Source   │ Location                                                      │ Format │
+<a href="#__codelineno-4-10" id="__codelineno-4-10" name="__codelineno-4-10"></a>├──────────┼───────────────────────────────────────────────────────────────┼────────┤
+<a href="#__codelineno-4-11" id="__codelineno-4-11" name="__codelineno-4-11"></a>│ faith_pd │ qiime2/diversity/alpha_diversity/faith_pd_vector/metadata.tsv │ tsv    │
+<a href="#__codelineno-4-12" id="__codelineno-4-12" name="__codelineno-4-12"></a>╰──────────┴───────────────────────────────────────────────────────────────┴────────╯
+<a href="#__codelineno-4-13" id="__codelineno-4-13" name="__codelineno-4-13"></a>    Input schema:
+<a href="#__codelineno-4-14" id="__codelineno-4-14" name="__codelineno-4-14"></a>faith_pd (2 columns)
+<a href="#__codelineno-4-15" id="__codelineno-4-15" name="__codelineno-4-15"></a>╭──────────┬────────╮
+<a href="#__codelineno-4-16" id="__codelineno-4-16" name="__codelineno-4-16"></a>│ Column   │ Type   │
+<a href="#__codelineno-4-17" id="__codelineno-4-17" name="__codelineno-4-17"></a>├──────────┼────────┤
+<a href="#__codelineno-4-18" id="__codelineno-4-18" name="__codelineno-4-18"></a>│ id       │ String │
+<a href="#__codelineno-4-19" id="__codelineno-4-19" name="__codelineno-4-19"></a>│ faith_pd │ String │
+<a href="#__codelineno-4-20" id="__codelineno-4-20" name="__codelineno-4-20"></a>╰──────────┴────────╯
+<a href="#__codelineno-4-21" id="__codelineno-4-21" name="__codelineno-4-21"></a>   Output schema (2
+<a href="#__codelineno-4-22" id="__codelineno-4-22" name="__codelineno-4-22"></a>       columns)
+<a href="#__codelineno-4-23" id="__codelineno-4-23" name="__codelineno-4-23"></a>╭──────────┬─────────╮
+<a href="#__codelineno-4-24" id="__codelineno-4-24" name="__codelineno-4-24"></a>│ Column   │ Type    │
+<a href="#__codelineno-4-25" id="__codelineno-4-25" name="__codelineno-4-25"></a>├──────────┼─────────┤
+<a href="#__codelineno-4-26" id="__codelineno-4-26" name="__codelineno-4-26"></a>│ sample   │ String  │
+<a href="#__codelineno-4-27" id="__codelineno-4-27" name="__codelineno-4-27"></a>│ faith_pd │ Float64 │
+<a href="#__codelineno-4-28" id="__codelineno-4-28" name="__codelineno-4-28"></a>╰──────────┴─────────╯
 </code></pre></div>
 <p>When the recipe declares a non-empty <code>OPTIONAL_OUTPUT_SCHEMA</code>, an <code>Optional output schema (N columns)</code> table follows.</p>
 <hr>
 <h3 id="depictio-dev-recipe-run-name"><code>depictio dev recipe run &lt;name&gt;</code><a class="headerlink" href="#depictio-dev-recipe-run-name" title="Permanent link">¶</a></h3>
 <p>Execute a recipe against local data with all 5 validation checkpoints.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>depictio<span class="w"> </span>dev<span class="w"> </span>recipe<span class="w"> </span>run<span class="w"> </span>nf-core/ampliseq/alpha_diversity.py<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span>--data-dir<span class="w"> </span>/data/ampliseq_results
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-5-1" id="__codelineno-5-1" name="__codelineno-5-1"></a>depictio<span class="w"> </span>dev<span class="w"> </span>recipe<span class="w"> </span>run<span class="w"> </span>nf-core/ampliseq/alpha_diversity.py<span class="w"> </span><span class="se">\</span>
+<a href="#__codelineno-5-2" id="__codelineno-5-2" name="__codelineno-5-2"></a><span class="w">  </span>--data-dir<span class="w"> </span>/data/ampliseq_results
 </code></pre></div>
 <p><strong>Options:</strong></p>
 <table>
@@ -8867,108 +8859,108 @@
 <p>The two examples below show the patterns specific to Depictio — referencing another data collection, and parameterising source paths from the template. The file parsing itself is just standard Polars; study these as a basis for writing your own recipes.</p>
 <h3 id="example-1-cross-dc-join-with-optional-metadata-taxonomy_rel_abundancepy">Example 1 — Cross-DC join with optional metadata (<code>taxonomy_rel_abundance.py</code>)<a class="headerlink" href="#example-1-cross-dc-join-with-optional-metadata-taxonomy_rel_abundancepy" title="Permanent link">¶</a></h3>
 <p><strong>Pattern:</strong> Reference another data collection via <code>dc_ref</code>, join generically on a shared key. The metadata source is <strong>optional</strong> — when absent, the recipe produces core columns only.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="sd">"""Transform QIIME2 relative abundance table to long-format per-sample taxonomy table."""</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">polars</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pl</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">depictio.models.models.transforms</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecipeSource</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="c1"># INPUT SCHEMA: the columns each source must contain, checked before transform().</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="n">SOURCES</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RecipeSource</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    <span class="n">RecipeSource</span><span class="p">(</span>
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>        <span class="n">ref</span><span class="o">=</span><span class="s2">"rel_table"</span><span class="p">,</span>
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>        <span class="n">path</span><span class="o">=</span><span class="s2">"qiime2/rel_abundance_tables/rel-table-2.tsv"</span><span class="p">,</span>
-<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>        <span class="nb">format</span><span class="o">=</span><span class="s2">"TSV"</span><span class="p">,</span>
-<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>        <span class="n">input_schema</span><span class="o">=</span><span class="p">{</span><span class="s2">"#OTU ID"</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Utf8</span><span class="p">},</span>
-<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>        <span class="n">read_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"skip_rows"</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span>
-<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>    <span class="p">),</span>
-<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>    <span class="c1"># No input_schema: the sample id column is found by name or position.</span>
-<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>    <span class="n">RecipeSource</span><span class="p">(</span>
-<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>        <span class="n">ref</span><span class="o">=</span><span class="s2">"metadata"</span><span class="p">,</span>
-<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>        <span class="n">dc_ref</span><span class="o">=</span><span class="s2">"metadata"</span><span class="p">,</span>    <span class="c1"># references another DC by tag</span>
-<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>        <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>         <span class="c1"># absent when no metadata provided</span>
-<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>    <span class="p">),</span>
-<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a><span class="p">]</span>
-<a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>
-<a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a><span class="c1"># OUTPUT SCHEMA: the columns transform() returns, checked after it.</span>
-<a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a><span class="n">OUTPUT_SCHEMA</span> <span class="o">=</span> <span class="p">{</span>
-<a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a>    <span class="s2">"sample"</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Utf8</span><span class="p">,</span>
-<a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a>    <span class="s2">"taxonomy"</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Utf8</span><span class="p">,</span>
-<a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a>    <span class="s2">"rel_abundance"</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Float64</span><span class="p">,</span>
-<a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a>    <span class="s2">"Kingdom"</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Utf8</span><span class="p">,</span>
-<a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a>    <span class="s2">"Phylum"</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Utf8</span><span class="p">,</span>
-<a id="__codelineno-6-30" name="__codelineno-6-30" href="#__codelineno-6-30"></a><span class="p">}</span>
-<a id="__codelineno-6-31" name="__codelineno-6-31" href="#__codelineno-6-31"></a><span class="c1"># Metadata columns are user-defined; validated dynamically</span>
-<a id="__codelineno-6-32" name="__codelineno-6-32" href="#__codelineno-6-32"></a><span class="n">OPTIONAL_OUTPUT_SCHEMA</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">type</span><span class="p">[</span><span class="n">pl</span><span class="o">.</span><span class="n">DataType</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
-<a id="__codelineno-6-33" name="__codelineno-6-33" href="#__codelineno-6-33"></a>
-<a id="__codelineno-6-34" name="__codelineno-6-34" href="#__codelineno-6-34"></a>
-<a id="__codelineno-6-35" name="__codelineno-6-35" href="#__codelineno-6-35"></a><span class="k">def</span><span class="w"> </span><span class="nf">transform</span><span class="p">(</span><span class="n">sources</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<a id="__codelineno-6-36" name="__codelineno-6-36" href="#__codelineno-6-36"></a>    <span class="n">df</span> <span class="o">=</span> <span class="n">sources</span><span class="p">[</span><span class="s2">"rel_table"</span><span class="p">]</span>
-<a id="__codelineno-6-37" name="__codelineno-6-37" href="#__codelineno-6-37"></a>    <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">rename</span><span class="p">({</span><span class="s2">"#OTU ID"</span><span class="p">:</span> <span class="s2">"taxonomy"</span><span class="p">})</span>
-<a id="__codelineno-6-38" name="__codelineno-6-38" href="#__codelineno-6-38"></a>    <span class="n">sample_cols</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">c</span> <span class="o">!=</span> <span class="s2">"taxonomy"</span><span class="p">]</span>
-<a id="__codelineno-6-39" name="__codelineno-6-39" href="#__codelineno-6-39"></a>    <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">with_columns</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="n">sample_cols</span><span class="p">)</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">Float64</span><span class="p">))</span>
-<a id="__codelineno-6-40" name="__codelineno-6-40" href="#__codelineno-6-40"></a>    <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">unpivot</span><span class="p">(</span>
-<a id="__codelineno-6-41" name="__codelineno-6-41" href="#__codelineno-6-41"></a>        <span class="n">on</span><span class="o">=</span><span class="n">sample_cols</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="s2">"taxonomy"</span><span class="p">,</span> <span class="n">variable_name</span><span class="o">=</span><span class="s2">"sample"</span><span class="p">,</span> <span class="n">value_name</span><span class="o">=</span><span class="s2">"rel_abundance"</span>
-<a id="__codelineno-6-42" name="__codelineno-6-42" href="#__codelineno-6-42"></a>    <span class="p">)</span>
-<a id="__codelineno-6-43" name="__codelineno-6-43" href="#__codelineno-6-43"></a>    <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"rel_abundance"</span><span class="p">)</span><span class="o">.</span><span class="n">is_not_null</span><span class="p">()</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"rel_abundance"</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">))</span>
-<a id="__codelineno-6-44" name="__codelineno-6-44" href="#__codelineno-6-44"></a>    <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">with_columns</span><span class="p">(</span>
-<a id="__codelineno-6-45" name="__codelineno-6-45" href="#__codelineno-6-45"></a>        <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"taxonomy"</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">";"</span><span class="p">)</span><span class="o">.</span><span class="n">list</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"Kingdom"</span><span class="p">),</span>
-<a id="__codelineno-6-46" name="__codelineno-6-46" href="#__codelineno-6-46"></a>        <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"taxonomy"</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">";"</span><span class="p">)</span><span class="o">.</span><span class="n">list</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">fill_null</span><span class="p">(</span><span class="s2">"Unclassified"</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"Phylum"</span><span class="p">),</span>
-<a id="__codelineno-6-47" name="__codelineno-6-47" href="#__codelineno-6-47"></a>    <span class="p">)</span>
-<a id="__codelineno-6-48" name="__codelineno-6-48" href="#__codelineno-6-48"></a>
-<a id="__codelineno-6-49" name="__codelineno-6-49" href="#__codelineno-6-49"></a>    <span class="c1"># Join ALL metadata columns generically when metadata is available</span>
-<a id="__codelineno-6-50" name="__codelineno-6-50" href="#__codelineno-6-50"></a>    <span class="n">metadata</span> <span class="o">=</span> <span class="n">sources</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"metadata"</span><span class="p">)</span>
-<a id="__codelineno-6-51" name="__codelineno-6-51" href="#__codelineno-6-51"></a>    <span class="k">if</span> <span class="n">metadata</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-<a id="__codelineno-6-52" name="__codelineno-6-52" href="#__codelineno-6-52"></a>        <span class="n">metadata</span> <span class="o">=</span> <span class="n">metadata</span><span class="o">.</span><span class="n">rename</span><span class="p">({</span><span class="s2">"ID"</span><span class="p">:</span> <span class="s2">"sample"</span><span class="p">})</span>
-<a id="__codelineno-6-53" name="__codelineno-6-53" href="#__codelineno-6-53"></a>        <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">metadata</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">"sample"</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
-<a id="__codelineno-6-54" name="__codelineno-6-54" href="#__codelineno-6-54"></a>
-<a id="__codelineno-6-55" name="__codelineno-6-55" href="#__codelineno-6-55"></a>    <span class="n">core</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"sample"</span><span class="p">,</span> <span class="s2">"taxonomy"</span><span class="p">,</span> <span class="s2">"rel_abundance"</span><span class="p">,</span> <span class="s2">"Kingdom"</span><span class="p">,</span> <span class="s2">"Phylum"</span><span class="p">]</span>
-<a id="__codelineno-6-56" name="__codelineno-6-56" href="#__codelineno-6-56"></a>    <span class="n">extra</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">core</span><span class="p">]</span>
-<a id="__codelineno-6-57" name="__codelineno-6-57" href="#__codelineno-6-57"></a>    <span class="k">return</span> <span class="n">df</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">core</span> <span class="o">+</span> <span class="n">extra</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-6-1" id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="sd">"""Transform QIIME2 relative abundance table to long-format per-sample taxonomy table."""</span>
+<a href="#__codelineno-6-2" id="__codelineno-6-2" name="__codelineno-6-2"></a>
+<a href="#__codelineno-6-3" id="__codelineno-6-3" name="__codelineno-6-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">polars</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pl</span>
+<a href="#__codelineno-6-4" id="__codelineno-6-4" name="__codelineno-6-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">depictio.models.models.transforms</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecipeSource</span>
+<a href="#__codelineno-6-5" id="__codelineno-6-5" name="__codelineno-6-5"></a>
+<a href="#__codelineno-6-6" id="__codelineno-6-6" name="__codelineno-6-6"></a><span class="c1"># INPUT SCHEMA: the columns each source must contain, checked before transform().</span>
+<a href="#__codelineno-6-7" id="__codelineno-6-7" name="__codelineno-6-7"></a><span class="n">SOURCES</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RecipeSource</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+<a href="#__codelineno-6-8" id="__codelineno-6-8" name="__codelineno-6-8"></a>    <span class="n">RecipeSource</span><span class="p">(</span>
+<a href="#__codelineno-6-9" id="__codelineno-6-9" name="__codelineno-6-9"></a>        <span class="n">ref</span><span class="o">=</span><span class="s2">"rel_table"</span><span class="p">,</span>
+<a href="#__codelineno-6-10" id="__codelineno-6-10" name="__codelineno-6-10"></a>        <span class="n">path</span><span class="o">=</span><span class="s2">"qiime2/rel_abundance_tables/rel-table-2.tsv"</span><span class="p">,</span>
+<a href="#__codelineno-6-11" id="__codelineno-6-11" name="__codelineno-6-11"></a>        <span class="nb">format</span><span class="o">=</span><span class="s2">"TSV"</span><span class="p">,</span>
+<a href="#__codelineno-6-12" id="__codelineno-6-12" name="__codelineno-6-12"></a>        <span class="n">input_schema</span><span class="o">=</span><span class="p">{</span><span class="s2">"#OTU ID"</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Utf8</span><span class="p">},</span>
+<a href="#__codelineno-6-13" id="__codelineno-6-13" name="__codelineno-6-13"></a>        <span class="n">read_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"skip_rows"</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span>
+<a href="#__codelineno-6-14" id="__codelineno-6-14" name="__codelineno-6-14"></a>    <span class="p">),</span>
+<a href="#__codelineno-6-15" id="__codelineno-6-15" name="__codelineno-6-15"></a>    <span class="c1"># No input_schema: the sample id column is found by name or position.</span>
+<a href="#__codelineno-6-16" id="__codelineno-6-16" name="__codelineno-6-16"></a>    <span class="n">RecipeSource</span><span class="p">(</span>
+<a href="#__codelineno-6-17" id="__codelineno-6-17" name="__codelineno-6-17"></a>        <span class="n">ref</span><span class="o">=</span><span class="s2">"metadata"</span><span class="p">,</span>
+<a href="#__codelineno-6-18" id="__codelineno-6-18" name="__codelineno-6-18"></a>        <span class="n">dc_ref</span><span class="o">=</span><span class="s2">"metadata"</span><span class="p">,</span>    <span class="c1"># references another DC by tag</span>
+<a href="#__codelineno-6-19" id="__codelineno-6-19" name="__codelineno-6-19"></a>        <span class="n">optional</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>         <span class="c1"># absent when no metadata provided</span>
+<a href="#__codelineno-6-20" id="__codelineno-6-20" name="__codelineno-6-20"></a>    <span class="p">),</span>
+<a href="#__codelineno-6-21" id="__codelineno-6-21" name="__codelineno-6-21"></a><span class="p">]</span>
+<a href="#__codelineno-6-22" id="__codelineno-6-22" name="__codelineno-6-22"></a>
+<a href="#__codelineno-6-23" id="__codelineno-6-23" name="__codelineno-6-23"></a><span class="c1"># OUTPUT SCHEMA: the columns transform() returns, checked after it.</span>
+<a href="#__codelineno-6-24" id="__codelineno-6-24" name="__codelineno-6-24"></a><span class="n">OUTPUT_SCHEMA</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-6-25" id="__codelineno-6-25" name="__codelineno-6-25"></a>    <span class="s2">"sample"</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Utf8</span><span class="p">,</span>
+<a href="#__codelineno-6-26" id="__codelineno-6-26" name="__codelineno-6-26"></a>    <span class="s2">"taxonomy"</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Utf8</span><span class="p">,</span>
+<a href="#__codelineno-6-27" id="__codelineno-6-27" name="__codelineno-6-27"></a>    <span class="s2">"rel_abundance"</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Float64</span><span class="p">,</span>
+<a href="#__codelineno-6-28" id="__codelineno-6-28" name="__codelineno-6-28"></a>    <span class="s2">"Kingdom"</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Utf8</span><span class="p">,</span>
+<a href="#__codelineno-6-29" id="__codelineno-6-29" name="__codelineno-6-29"></a>    <span class="s2">"Phylum"</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Utf8</span><span class="p">,</span>
+<a href="#__codelineno-6-30" id="__codelineno-6-30" name="__codelineno-6-30"></a><span class="p">}</span>
+<a href="#__codelineno-6-31" id="__codelineno-6-31" name="__codelineno-6-31"></a><span class="c1"># Metadata columns are user-defined; validated dynamically</span>
+<a href="#__codelineno-6-32" id="__codelineno-6-32" name="__codelineno-6-32"></a><span class="n">OPTIONAL_OUTPUT_SCHEMA</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">type</span><span class="p">[</span><span class="n">pl</span><span class="o">.</span><span class="n">DataType</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+<a href="#__codelineno-6-33" id="__codelineno-6-33" name="__codelineno-6-33"></a>
+<a href="#__codelineno-6-34" id="__codelineno-6-34" name="__codelineno-6-34"></a>
+<a href="#__codelineno-6-35" id="__codelineno-6-35" name="__codelineno-6-35"></a><span class="k">def</span><span class="w"> </span><span class="nf">transform</span><span class="p">(</span><span class="n">sources</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<a href="#__codelineno-6-36" id="__codelineno-6-36" name="__codelineno-6-36"></a>    <span class="n">df</span> <span class="o">=</span> <span class="n">sources</span><span class="p">[</span><span class="s2">"rel_table"</span><span class="p">]</span>
+<a href="#__codelineno-6-37" id="__codelineno-6-37" name="__codelineno-6-37"></a>    <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">rename</span><span class="p">({</span><span class="s2">"#OTU ID"</span><span class="p">:</span> <span class="s2">"taxonomy"</span><span class="p">})</span>
+<a href="#__codelineno-6-38" id="__codelineno-6-38" name="__codelineno-6-38"></a>    <span class="n">sample_cols</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">c</span> <span class="o">!=</span> <span class="s2">"taxonomy"</span><span class="p">]</span>
+<a href="#__codelineno-6-39" id="__codelineno-6-39" name="__codelineno-6-39"></a>    <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">with_columns</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="n">sample_cols</span><span class="p">)</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">Float64</span><span class="p">))</span>
+<a href="#__codelineno-6-40" id="__codelineno-6-40" name="__codelineno-6-40"></a>    <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">unpivot</span><span class="p">(</span>
+<a href="#__codelineno-6-41" id="__codelineno-6-41" name="__codelineno-6-41"></a>        <span class="n">on</span><span class="o">=</span><span class="n">sample_cols</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="s2">"taxonomy"</span><span class="p">,</span> <span class="n">variable_name</span><span class="o">=</span><span class="s2">"sample"</span><span class="p">,</span> <span class="n">value_name</span><span class="o">=</span><span class="s2">"rel_abundance"</span>
+<a href="#__codelineno-6-42" id="__codelineno-6-42" name="__codelineno-6-42"></a>    <span class="p">)</span>
+<a href="#__codelineno-6-43" id="__codelineno-6-43" name="__codelineno-6-43"></a>    <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"rel_abundance"</span><span class="p">)</span><span class="o">.</span><span class="n">is_not_null</span><span class="p">()</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"rel_abundance"</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">))</span>
+<a href="#__codelineno-6-44" id="__codelineno-6-44" name="__codelineno-6-44"></a>    <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">with_columns</span><span class="p">(</span>
+<a href="#__codelineno-6-45" id="__codelineno-6-45" name="__codelineno-6-45"></a>        <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"taxonomy"</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">";"</span><span class="p">)</span><span class="o">.</span><span class="n">list</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"Kingdom"</span><span class="p">),</span>
+<a href="#__codelineno-6-46" id="__codelineno-6-46" name="__codelineno-6-46"></a>        <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"taxonomy"</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">";"</span><span class="p">)</span><span class="o">.</span><span class="n">list</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">fill_null</span><span class="p">(</span><span class="s2">"Unclassified"</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"Phylum"</span><span class="p">),</span>
+<a href="#__codelineno-6-47" id="__codelineno-6-47" name="__codelineno-6-47"></a>    <span class="p">)</span>
+<a href="#__codelineno-6-48" id="__codelineno-6-48" name="__codelineno-6-48"></a>
+<a href="#__codelineno-6-49" id="__codelineno-6-49" name="__codelineno-6-49"></a>    <span class="c1"># Join ALL metadata columns generically when metadata is available</span>
+<a href="#__codelineno-6-50" id="__codelineno-6-50" name="__codelineno-6-50"></a>    <span class="n">metadata</span> <span class="o">=</span> <span class="n">sources</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"metadata"</span><span class="p">)</span>
+<a href="#__codelineno-6-51" id="__codelineno-6-51" name="__codelineno-6-51"></a>    <span class="k">if</span> <span class="n">metadata</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<a href="#__codelineno-6-52" id="__codelineno-6-52" name="__codelineno-6-52"></a>        <span class="n">metadata</span> <span class="o">=</span> <span class="n">metadata</span><span class="o">.</span><span class="n">rename</span><span class="p">({</span><span class="s2">"ID"</span><span class="p">:</span> <span class="s2">"sample"</span><span class="p">})</span>
+<a href="#__codelineno-6-53" id="__codelineno-6-53" name="__codelineno-6-53"></a>        <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">metadata</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">"sample"</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
+<a href="#__codelineno-6-54" id="__codelineno-6-54" name="__codelineno-6-54"></a>
+<a href="#__codelineno-6-55" id="__codelineno-6-55" name="__codelineno-6-55"></a>    <span class="n">core</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"sample"</span><span class="p">,</span> <span class="s2">"taxonomy"</span><span class="p">,</span> <span class="s2">"rel_abundance"</span><span class="p">,</span> <span class="s2">"Kingdom"</span><span class="p">,</span> <span class="s2">"Phylum"</span><span class="p">]</span>
+<a href="#__codelineno-6-56" id="__codelineno-6-56" name="__codelineno-6-56"></a>    <span class="n">extra</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">core</span><span class="p">]</span>
+<a href="#__codelineno-6-57" id="__codelineno-6-57" name="__codelineno-6-57"></a>    <span class="k">return</span> <span class="n">df</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">core</span> <span class="o">+</span> <span class="n">extra</span><span class="p">)</span>
 </code></pre></div>
 <hr>
 <h3 id="example-2-multi-file-merge-with-source-overrides-ancombcpy">Example 2 — Multi-file merge with source overrides (<code>ancombc.py</code>)<a class="headerlink" href="#example-2-multi-file-merge-with-source-overrides-ancombcpy" title="Permanent link">¶</a></h3>
 <p><strong>Pattern:</strong> Merge multiple slices of the same analysis into one long-format table. The recipe declares default source paths, but the <strong>template overrides them</strong> via <code>source_overrides</code> to parameterize the directory name with <code>{GROUP_COL}</code>.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="sd">"""Merge ANCOM-BC differential abundance results (5 files) into one long-format table."""</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">polars</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pl</span>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">depictio.models.models.transforms</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecipeSource</span>
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="c1"># Default paths — overridden by template.yaml source_overrides with {GROUP_COL}</span>
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="n">SOURCES</span> <span class="o">=</span> <span class="p">[</span>
-<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>    <span class="n">RecipeSource</span><span class="p">(</span><span class="n">ref</span><span class="o">=</span><span class="s2">"lfc"</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="s2">"qiime2/ancombc/differentials/Category-habitat-level-2/lfc_slice.csv"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"CSV"</span><span class="p">),</span>
-<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>    <span class="n">RecipeSource</span><span class="p">(</span><span class="n">ref</span><span class="o">=</span><span class="s2">"p_val"</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="s2">"qiime2/ancombc/differentials/Category-habitat-level-2/p_val_slice.csv"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"CSV"</span><span class="p">),</span>
-<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>    <span class="n">RecipeSource</span><span class="p">(</span><span class="n">ref</span><span class="o">=</span><span class="s2">"q_val"</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="s2">"qiime2/ancombc/differentials/Category-habitat-level-2/q_val_slice.csv"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"CSV"</span><span class="p">),</span>
-<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>    <span class="n">RecipeSource</span><span class="p">(</span><span class="n">ref</span><span class="o">=</span><span class="s2">"w"</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="s2">"qiime2/ancombc/differentials/Category-habitat-level-2/w_slice.csv"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"CSV"</span><span class="p">),</span>
-<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>    <span class="n">RecipeSource</span><span class="p">(</span><span class="n">ref</span><span class="o">=</span><span class="s2">"se"</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="s2">"qiime2/ancombc/differentials/Category-habitat-level-2/se_slice.csv"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"CSV"</span><span class="p">),</span>
-<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="p">]</span>
-<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>
-<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="n">OUTPUT_SCHEMA</span> <span class="o">=</span> <span class="p">{</span>
-<a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a>    <span class="s2">"id"</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Utf8</span><span class="p">,</span> <span class="s2">"contrast"</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Utf8</span><span class="p">,</span>
-<a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a>    <span class="s2">"lfc"</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Float64</span><span class="p">,</span> <span class="s2">"p_val"</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Float64</span><span class="p">,</span> <span class="s2">"q_val"</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Float64</span><span class="p">,</span>
-<a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a>    <span class="s2">"w"</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Float64</span><span class="p">,</span> <span class="s2">"se"</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Float64</span><span class="p">,</span>
-<a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a>    <span class="s2">"Kingdom"</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Utf8</span><span class="p">,</span> <span class="s2">"Phylum"</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Utf8</span><span class="p">,</span>
-<a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a>    <span class="s2">"neg_log10_qval"</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Float64</span><span class="p">,</span> <span class="s2">"significant"</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Boolean</span><span class="p">,</span>
-<a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a><span class="p">}</span>
-<a id="__codelineno-7-22" name="__codelineno-7-22" href="#__codelineno-7-22"></a>
-<a id="__codelineno-7-23" name="__codelineno-7-23" href="#__codelineno-7-23"></a>
-<a id="__codelineno-7-24" name="__codelineno-7-24" href="#__codelineno-7-24"></a><span class="k">def</span><span class="w"> </span><span class="nf">transform</span><span class="p">(</span><span class="n">sources</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<a id="__codelineno-7-25" name="__codelineno-7-25" href="#__codelineno-7-25"></a>    <span class="n">contrast_cols</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">sources</span><span class="p">[</span><span class="s2">"lfc"</span><span class="p">]</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"(Intercept)"</span><span class="p">)]</span>
-<a id="__codelineno-7-26" name="__codelineno-7-26" href="#__codelineno-7-26"></a>    <span class="n">melted</span> <span class="o">=</span> <span class="p">{</span>
-<a id="__codelineno-7-27" name="__codelineno-7-27" href="#__codelineno-7-27"></a>        <span class="n">name</span><span class="p">:</span> <span class="n">sources</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">"id"</span><span class="p">,</span> <span class="o">*</span><span class="n">contrast_cols</span><span class="p">)</span>
-<a id="__codelineno-7-28" name="__codelineno-7-28" href="#__codelineno-7-28"></a>            <span class="o">.</span><span class="n">unpivot</span><span class="p">(</span><span class="n">on</span><span class="o">=</span><span class="n">contrast_cols</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="s2">"id"</span><span class="p">,</span> <span class="n">variable_name</span><span class="o">=</span><span class="s2">"contrast"</span><span class="p">,</span> <span class="n">value_name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
-<a id="__codelineno-7-29" name="__codelineno-7-29" href="#__codelineno-7-29"></a>        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"lfc"</span><span class="p">,</span> <span class="s2">"p_val"</span><span class="p">,</span> <span class="s2">"q_val"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="s2">"se"</span><span class="p">]</span>
-<a id="__codelineno-7-30" name="__codelineno-7-30" href="#__codelineno-7-30"></a>    <span class="p">}</span>
-<a id="__codelineno-7-31" name="__codelineno-7-31" href="#__codelineno-7-31"></a>    <span class="n">result</span> <span class="o">=</span> <span class="n">melted</span><span class="p">[</span><span class="s2">"lfc"</span><span class="p">]</span>
-<a id="__codelineno-7-32" name="__codelineno-7-32" href="#__codelineno-7-32"></a>    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"p_val"</span><span class="p">,</span> <span class="s2">"q_val"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="s2">"se"</span><span class="p">]:</span>
-<a id="__codelineno-7-33" name="__codelineno-7-33" href="#__codelineno-7-33"></a>        <span class="n">result</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">melted</span><span class="p">[</span><span class="n">name</span><span class="p">],</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"contrast"</span><span class="p">],</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
-<a id="__codelineno-7-34" name="__codelineno-7-34" href="#__codelineno-7-34"></a>
-<a id="__codelineno-7-35" name="__codelineno-7-35" href="#__codelineno-7-35"></a>    <span class="k">return</span> <span class="n">result</span><span class="o">.</span><span class="n">with_columns</span><span class="p">(</span>
-<a id="__codelineno-7-36" name="__codelineno-7-36" href="#__codelineno-7-36"></a>        <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">";"</span><span class="p">)</span><span class="o">.</span><span class="n">list</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"Kingdom"</span><span class="p">),</span>
-<a id="__codelineno-7-37" name="__codelineno-7-37" href="#__codelineno-7-37"></a>        <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">";"</span><span class="p">)</span><span class="o">.</span><span class="n">list</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">fill_null</span><span class="p">(</span><span class="s2">"Unclassified"</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"Phylum"</span><span class="p">),</span>
-<a id="__codelineno-7-38" name="__codelineno-7-38" href="#__codelineno-7-38"></a>        <span class="p">(</span><span class="o">-</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"q_val"</span><span class="p">)</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">base</span><span class="o">=</span><span class="mi">10</span><span class="p">))</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"neg_log10_qval"</span><span class="p">),</span>
-<a id="__codelineno-7-39" name="__codelineno-7-39" href="#__codelineno-7-39"></a>        <span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"q_val"</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.05</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"significant"</span><span class="p">),</span>
-<a id="__codelineno-7-40" name="__codelineno-7-40" href="#__codelineno-7-40"></a>    <span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"contrast"</span><span class="p">,</span> <span class="s2">"lfc"</span><span class="p">,</span> <span class="s2">"p_val"</span><span class="p">,</span> <span class="s2">"q_val"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="s2">"se"</span><span class="p">,</span>
-<a id="__codelineno-7-41" name="__codelineno-7-41" href="#__codelineno-7-41"></a>             <span class="s2">"Kingdom"</span><span class="p">,</span> <span class="s2">"Phylum"</span><span class="p">,</span> <span class="s2">"neg_log10_qval"</span><span class="p">,</span> <span class="s2">"significant"</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-7-1" id="__codelineno-7-1" name="__codelineno-7-1"></a><span class="sd">"""Merge ANCOM-BC differential abundance results (5 files) into one long-format table."""</span>
+<a href="#__codelineno-7-2" id="__codelineno-7-2" name="__codelineno-7-2"></a>
+<a href="#__codelineno-7-3" id="__codelineno-7-3" name="__codelineno-7-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">polars</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pl</span>
+<a href="#__codelineno-7-4" id="__codelineno-7-4" name="__codelineno-7-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">depictio.models.models.transforms</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecipeSource</span>
+<a href="#__codelineno-7-5" id="__codelineno-7-5" name="__codelineno-7-5"></a>
+<a href="#__codelineno-7-6" id="__codelineno-7-6" name="__codelineno-7-6"></a><span class="c1"># Default paths — overridden by template.yaml source_overrides with {GROUP_COL}</span>
+<a href="#__codelineno-7-7" id="__codelineno-7-7" name="__codelineno-7-7"></a><span class="n">SOURCES</span> <span class="o">=</span> <span class="p">[</span>
+<a href="#__codelineno-7-8" id="__codelineno-7-8" name="__codelineno-7-8"></a>    <span class="n">RecipeSource</span><span class="p">(</span><span class="n">ref</span><span class="o">=</span><span class="s2">"lfc"</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="s2">"qiime2/ancombc/differentials/Category-habitat-level-2/lfc_slice.csv"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"CSV"</span><span class="p">),</span>
+<a href="#__codelineno-7-9" id="__codelineno-7-9" name="__codelineno-7-9"></a>    <span class="n">RecipeSource</span><span class="p">(</span><span class="n">ref</span><span class="o">=</span><span class="s2">"p_val"</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="s2">"qiime2/ancombc/differentials/Category-habitat-level-2/p_val_slice.csv"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"CSV"</span><span class="p">),</span>
+<a href="#__codelineno-7-10" id="__codelineno-7-10" name="__codelineno-7-10"></a>    <span class="n">RecipeSource</span><span class="p">(</span><span class="n">ref</span><span class="o">=</span><span class="s2">"q_val"</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="s2">"qiime2/ancombc/differentials/Category-habitat-level-2/q_val_slice.csv"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"CSV"</span><span class="p">),</span>
+<a href="#__codelineno-7-11" id="__codelineno-7-11" name="__codelineno-7-11"></a>    <span class="n">RecipeSource</span><span class="p">(</span><span class="n">ref</span><span class="o">=</span><span class="s2">"w"</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="s2">"qiime2/ancombc/differentials/Category-habitat-level-2/w_slice.csv"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"CSV"</span><span class="p">),</span>
+<a href="#__codelineno-7-12" id="__codelineno-7-12" name="__codelineno-7-12"></a>    <span class="n">RecipeSource</span><span class="p">(</span><span class="n">ref</span><span class="o">=</span><span class="s2">"se"</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="s2">"qiime2/ancombc/differentials/Category-habitat-level-2/se_slice.csv"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"CSV"</span><span class="p">),</span>
+<a href="#__codelineno-7-13" id="__codelineno-7-13" name="__codelineno-7-13"></a><span class="p">]</span>
+<a href="#__codelineno-7-14" id="__codelineno-7-14" name="__codelineno-7-14"></a>
+<a href="#__codelineno-7-15" id="__codelineno-7-15" name="__codelineno-7-15"></a><span class="n">OUTPUT_SCHEMA</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-7-16" id="__codelineno-7-16" name="__codelineno-7-16"></a>    <span class="s2">"id"</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Utf8</span><span class="p">,</span> <span class="s2">"contrast"</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Utf8</span><span class="p">,</span>
+<a href="#__codelineno-7-17" id="__codelineno-7-17" name="__codelineno-7-17"></a>    <span class="s2">"lfc"</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Float64</span><span class="p">,</span> <span class="s2">"p_val"</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Float64</span><span class="p">,</span> <span class="s2">"q_val"</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Float64</span><span class="p">,</span>
+<a href="#__codelineno-7-18" id="__codelineno-7-18" name="__codelineno-7-18"></a>    <span class="s2">"w"</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Float64</span><span class="p">,</span> <span class="s2">"se"</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Float64</span><span class="p">,</span>
+<a href="#__codelineno-7-19" id="__codelineno-7-19" name="__codelineno-7-19"></a>    <span class="s2">"Kingdom"</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Utf8</span><span class="p">,</span> <span class="s2">"Phylum"</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Utf8</span><span class="p">,</span>
+<a href="#__codelineno-7-20" id="__codelineno-7-20" name="__codelineno-7-20"></a>    <span class="s2">"neg_log10_qval"</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Float64</span><span class="p">,</span> <span class="s2">"significant"</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Boolean</span><span class="p">,</span>
+<a href="#__codelineno-7-21" id="__codelineno-7-21" name="__codelineno-7-21"></a><span class="p">}</span>
+<a href="#__codelineno-7-22" id="__codelineno-7-22" name="__codelineno-7-22"></a>
+<a href="#__codelineno-7-23" id="__codelineno-7-23" name="__codelineno-7-23"></a>
+<a href="#__codelineno-7-24" id="__codelineno-7-24" name="__codelineno-7-24"></a><span class="k">def</span><span class="w"> </span><span class="nf">transform</span><span class="p">(</span><span class="n">sources</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<a href="#__codelineno-7-25" id="__codelineno-7-25" name="__codelineno-7-25"></a>    <span class="n">contrast_cols</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">sources</span><span class="p">[</span><span class="s2">"lfc"</span><span class="p">]</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"(Intercept)"</span><span class="p">)]</span>
+<a href="#__codelineno-7-26" id="__codelineno-7-26" name="__codelineno-7-26"></a>    <span class="n">melted</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-7-27" id="__codelineno-7-27" name="__codelineno-7-27"></a>        <span class="n">name</span><span class="p">:</span> <span class="n">sources</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">"id"</span><span class="p">,</span> <span class="o">*</span><span class="n">contrast_cols</span><span class="p">)</span>
+<a href="#__codelineno-7-28" id="__codelineno-7-28" name="__codelineno-7-28"></a>            <span class="o">.</span><span class="n">unpivot</span><span class="p">(</span><span class="n">on</span><span class="o">=</span><span class="n">contrast_cols</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="s2">"id"</span><span class="p">,</span> <span class="n">variable_name</span><span class="o">=</span><span class="s2">"contrast"</span><span class="p">,</span> <span class="n">value_name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+<a href="#__codelineno-7-29" id="__codelineno-7-29" name="__codelineno-7-29"></a>        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"lfc"</span><span class="p">,</span> <span class="s2">"p_val"</span><span class="p">,</span> <span class="s2">"q_val"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="s2">"se"</span><span class="p">]</span>
+<a href="#__codelineno-7-30" id="__codelineno-7-30" name="__codelineno-7-30"></a>    <span class="p">}</span>
+<a href="#__codelineno-7-31" id="__codelineno-7-31" name="__codelineno-7-31"></a>    <span class="n">result</span> <span class="o">=</span> <span class="n">melted</span><span class="p">[</span><span class="s2">"lfc"</span><span class="p">]</span>
+<a href="#__codelineno-7-32" id="__codelineno-7-32" name="__codelineno-7-32"></a>    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"p_val"</span><span class="p">,</span> <span class="s2">"q_val"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="s2">"se"</span><span class="p">]:</span>
+<a href="#__codelineno-7-33" id="__codelineno-7-33" name="__codelineno-7-33"></a>        <span class="n">result</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">melted</span><span class="p">[</span><span class="n">name</span><span class="p">],</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"contrast"</span><span class="p">],</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
+<a href="#__codelineno-7-34" id="__codelineno-7-34" name="__codelineno-7-34"></a>
+<a href="#__codelineno-7-35" id="__codelineno-7-35" name="__codelineno-7-35"></a>    <span class="k">return</span> <span class="n">result</span><span class="o">.</span><span class="n">with_columns</span><span class="p">(</span>
+<a href="#__codelineno-7-36" id="__codelineno-7-36" name="__codelineno-7-36"></a>        <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">";"</span><span class="p">)</span><span class="o">.</span><span class="n">list</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"Kingdom"</span><span class="p">),</span>
+<a href="#__codelineno-7-37" id="__codelineno-7-37" name="__codelineno-7-37"></a>        <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">";"</span><span class="p">)</span><span class="o">.</span><span class="n">list</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">fill_null</span><span class="p">(</span><span class="s2">"Unclassified"</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"Phylum"</span><span class="p">),</span>
+<a href="#__codelineno-7-38" id="__codelineno-7-38" name="__codelineno-7-38"></a>        <span class="p">(</span><span class="o">-</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"q_val"</span><span class="p">)</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">base</span><span class="o">=</span><span class="mi">10</span><span class="p">))</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"neg_log10_qval"</span><span class="p">),</span>
+<a href="#__codelineno-7-39" id="__codelineno-7-39" name="__codelineno-7-39"></a>        <span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"q_val"</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.05</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"significant"</span><span class="p">),</span>
+<a href="#__codelineno-7-40" id="__codelineno-7-40" name="__codelineno-7-40"></a>    <span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"contrast"</span><span class="p">,</span> <span class="s2">"lfc"</span><span class="p">,</span> <span class="s2">"p_val"</span><span class="p">,</span> <span class="s2">"q_val"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="s2">"se"</span><span class="p">,</span>
+<a href="#__codelineno-7-41" id="__codelineno-7-41" name="__codelineno-7-41"></a>             <span class="s2">"Kingdom"</span><span class="p">,</span> <span class="s2">"Phylum"</span><span class="p">,</span> <span class="s2">"neg_log10_qval"</span><span class="p">,</span> <span class="s2">"significant"</span><span class="p">)</span>
 </code></pre></div>
 <!-- prettier-ignore -->
 <div class="admonition note">
@@ -9053,13 +9045,13 @@ the CLI runner's job, not the recipe's — recipes stay pure <code>sources → D
 <p>Use <code>glob_pattern</code> instead of <code>path</code> to fan multiple per-sample files
 into one DataFrame. The glob is expanded by the recipe runner relative
 to the project's <code>data_dir</code> (typically the results directory given to <code>depictio ingest</code>):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">SOURCES</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RecipeSource</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="n">RecipeSource</span><span class="p">(</span>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>        <span class="n">ref</span><span class="o">=</span><span class="s2">"pangolin_raw"</span><span class="p">,</span>
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>        <span class="n">glob_pattern</span><span class="o">=</span><span class="s2">"variants/ivar/consensus/bcftools/pangolin/*.pangolin.csv"</span><span class="p">,</span>
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>        <span class="nb">format</span><span class="o">=</span><span class="s2">"CSV"</span><span class="p">,</span>
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>    <span class="p">),</span>
-<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="p">]</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-8-1" id="__codelineno-8-1" name="__codelineno-8-1"></a><span class="n">SOURCES</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RecipeSource</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+<a href="#__codelineno-8-2" id="__codelineno-8-2" name="__codelineno-8-2"></a>    <span class="n">RecipeSource</span><span class="p">(</span>
+<a href="#__codelineno-8-3" id="__codelineno-8-3" name="__codelineno-8-3"></a>        <span class="n">ref</span><span class="o">=</span><span class="s2">"pangolin_raw"</span><span class="p">,</span>
+<a href="#__codelineno-8-4" id="__codelineno-8-4" name="__codelineno-8-4"></a>        <span class="n">glob_pattern</span><span class="o">=</span><span class="s2">"variants/ivar/consensus/bcftools/pangolin/*.pangolin.csv"</span><span class="p">,</span>
+<a href="#__codelineno-8-5" id="__codelineno-8-5" name="__codelineno-8-5"></a>        <span class="nb">format</span><span class="o">=</span><span class="s2">"CSV"</span><span class="p">,</span>
+<a href="#__codelineno-8-6" id="__codelineno-8-6" name="__codelineno-8-6"></a>    <span class="p">),</span>
+<a href="#__codelineno-8-7" id="__codelineno-8-7" name="__codelineno-8-7"></a><span class="p">]</span>
 </code></pre></div>
 <p>Matched files are read individually and concatenated with
 <code>pl.concat([...], how="diagonal_relaxed")</code>. <code>glob_pattern</code> is mutually
@@ -9073,23 +9065,23 @@ them apart.</p>
 the path of the file the row was read from, relative to the data root with <code>/</code> separators
 (absolute when the file sits outside the data root). The recipe then derives the key from
 it:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">SOURCES</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RecipeSource</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="n">RecipeSource</span><span class="p">(</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>        <span class="n">ref</span><span class="o">=</span><span class="s2">"calls"</span><span class="p">,</span>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>        <span class="n">glob_pattern</span><span class="o">=</span><span class="s2">"caller/*.calls.tsv"</span><span class="p">,</span>
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>        <span class="nb">format</span><span class="o">=</span><span class="s2">"TSV"</span><span class="p">,</span>
-<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>        <span class="n">source_path</span><span class="o">=</span><span class="s2">"_source_path"</span><span class="p">,</span>
-<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>    <span class="p">),</span>
-<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="p">]</span>
-<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>
-<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>
-<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="k">def</span><span class="w"> </span><span class="nf">transform</span><span class="p">(</span><span class="n">sources</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>    <span class="n">df</span> <span class="o">=</span> <span class="n">sources</span><span class="p">[</span><span class="s2">"calls"</span><span class="p">]</span>
-<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>    <span class="c1"># caller/S1.calls.tsv -&gt; S1</span>
-<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>    <span class="n">sample</span> <span class="o">=</span> <span class="p">(</span>
-<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>        <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"_source_path"</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)</span><span class="o">.</span><span class="n">list</span><span class="o">.</span><span class="n">last</span><span class="p">()</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">strip_suffix</span><span class="p">(</span><span class="s2">".calls.tsv"</span><span class="p">)</span>
-<a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>    <span class="p">)</span>
-<a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>    <span class="k">return</span> <span class="n">df</span><span class="o">.</span><span class="n">with_columns</span><span class="p">(</span><span class="n">sample</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"sample"</span><span class="p">))</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s2">"_source_path"</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-9-1" id="__codelineno-9-1" name="__codelineno-9-1"></a><span class="n">SOURCES</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RecipeSource</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+<a href="#__codelineno-9-2" id="__codelineno-9-2" name="__codelineno-9-2"></a>    <span class="n">RecipeSource</span><span class="p">(</span>
+<a href="#__codelineno-9-3" id="__codelineno-9-3" name="__codelineno-9-3"></a>        <span class="n">ref</span><span class="o">=</span><span class="s2">"calls"</span><span class="p">,</span>
+<a href="#__codelineno-9-4" id="__codelineno-9-4" name="__codelineno-9-4"></a>        <span class="n">glob_pattern</span><span class="o">=</span><span class="s2">"caller/*.calls.tsv"</span><span class="p">,</span>
+<a href="#__codelineno-9-5" id="__codelineno-9-5" name="__codelineno-9-5"></a>        <span class="nb">format</span><span class="o">=</span><span class="s2">"TSV"</span><span class="p">,</span>
+<a href="#__codelineno-9-6" id="__codelineno-9-6" name="__codelineno-9-6"></a>        <span class="n">source_path</span><span class="o">=</span><span class="s2">"_source_path"</span><span class="p">,</span>
+<a href="#__codelineno-9-7" id="__codelineno-9-7" name="__codelineno-9-7"></a>    <span class="p">),</span>
+<a href="#__codelineno-9-8" id="__codelineno-9-8" name="__codelineno-9-8"></a><span class="p">]</span>
+<a href="#__codelineno-9-9" id="__codelineno-9-9" name="__codelineno-9-9"></a>
+<a href="#__codelineno-9-10" id="__codelineno-9-10" name="__codelineno-9-10"></a>
+<a href="#__codelineno-9-11" id="__codelineno-9-11" name="__codelineno-9-11"></a><span class="k">def</span><span class="w"> </span><span class="nf">transform</span><span class="p">(</span><span class="n">sources</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<a href="#__codelineno-9-12" id="__codelineno-9-12" name="__codelineno-9-12"></a>    <span class="n">df</span> <span class="o">=</span> <span class="n">sources</span><span class="p">[</span><span class="s2">"calls"</span><span class="p">]</span>
+<a href="#__codelineno-9-13" id="__codelineno-9-13" name="__codelineno-9-13"></a>    <span class="c1"># caller/S1.calls.tsv -&gt; S1</span>
+<a href="#__codelineno-9-14" id="__codelineno-9-14" name="__codelineno-9-14"></a>    <span class="n">sample</span> <span class="o">=</span> <span class="p">(</span>
+<a href="#__codelineno-9-15" id="__codelineno-9-15" name="__codelineno-9-15"></a>        <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"_source_path"</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)</span><span class="o">.</span><span class="n">list</span><span class="o">.</span><span class="n">last</span><span class="p">()</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">strip_suffix</span><span class="p">(</span><span class="s2">".calls.tsv"</span><span class="p">)</span>
+<a href="#__codelineno-9-16" id="__codelineno-9-16" name="__codelineno-9-16"></a>    <span class="p">)</span>
+<a href="#__codelineno-9-17" id="__codelineno-9-17" name="__codelineno-9-17"></a>    <span class="k">return</span> <span class="n">df</span><span class="o">.</span><span class="n">with_columns</span><span class="p">(</span><span class="n">sample</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"sample"</span><span class="p">))</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s2">"_source_path"</span><span class="p">)</span>
 </code></pre></div>
 <p>The column is added after the file is read and before the files are concatenated, so it
 works with <code>path</code> and <code>glob_pattern</code> alike. The runner refuses a <code>source_path</code> name the file
@@ -9099,31 +9091,31 @@ keep it, in what <code>transform()</code> returns.</p>
 <hr>
 <h2 id="declaring-a-recipe-in-projectyaml">Declaring a Recipe in <code>project.yaml</code><a class="headerlink" href="#declaring-a-recipe-in-projectyaml" title="Permanent link">¶</a></h2>
 <p>To use a recipe in a project, set <code>source: "transformed"</code> on the data collection and specify the recipe name under <code>transform.recipe</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nt">data_collections</span><span class="p">:</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">data_collection_tag</span><span class="p">:</span><span class="w"> </span><span class="s">"alpha_diversity"</span>
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"Per-sample</span><span class="nv"> </span><span class="s">alpha</span><span class="nv"> </span><span class="s">diversity"</span>
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span><span class="nt">config</span><span class="p">:</span>
-<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"Table"</span>
-<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">      </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="s">"transformed"</span>
-<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">      </span><span class="nt">transform</span><span class="p">:</span>
-<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">        </span><span class="nt">recipe</span><span class="p">:</span><span class="w"> </span><span class="s">"nf-core/ampliseq/alpha_diversity.py"</span>
-<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="w">      </span><span class="nt">dc_specific_properties</span><span class="p">:</span>
-<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="w">        </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="s">"TSV"</span>
-<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="w">        </span><span class="nt">columns_description</span><span class="p">:</span>
-<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="w">          </span><span class="s">"sample"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="s">"Sample</span><span class="nv"> </span><span class="s">identifier"</span>
-<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="w">          </span><span class="s">"faith_pd"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="s">"Faith's</span><span class="nv"> </span><span class="s">Phylogenetic</span><span class="nv"> </span><span class="s">Diversity"</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-10-1" id="__codelineno-10-1" name="__codelineno-10-1"></a><span class="nt">data_collections</span><span class="p">:</span>
+<a href="#__codelineno-10-2" id="__codelineno-10-2" name="__codelineno-10-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">data_collection_tag</span><span class="p">:</span><span class="w"> </span><span class="s">"alpha_diversity"</span>
+<a href="#__codelineno-10-3" id="__codelineno-10-3" name="__codelineno-10-3"></a><span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"Per-sample</span><span class="nv"> </span><span class="s">alpha</span><span class="nv"> </span><span class="s">diversity"</span>
+<a href="#__codelineno-10-4" id="__codelineno-10-4" name="__codelineno-10-4"></a><span class="w">    </span><span class="nt">config</span><span class="p">:</span>
+<a href="#__codelineno-10-5" id="__codelineno-10-5" name="__codelineno-10-5"></a><span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"Table"</span>
+<a href="#__codelineno-10-6" id="__codelineno-10-6" name="__codelineno-10-6"></a><span class="w">      </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="s">"transformed"</span>
+<a href="#__codelineno-10-7" id="__codelineno-10-7" name="__codelineno-10-7"></a><span class="w">      </span><span class="nt">transform</span><span class="p">:</span>
+<a href="#__codelineno-10-8" id="__codelineno-10-8" name="__codelineno-10-8"></a><span class="w">        </span><span class="nt">recipe</span><span class="p">:</span><span class="w"> </span><span class="s">"nf-core/ampliseq/alpha_diversity.py"</span>
+<a href="#__codelineno-10-9" id="__codelineno-10-9" name="__codelineno-10-9"></a><span class="w">      </span><span class="nt">dc_specific_properties</span><span class="p">:</span>
+<a href="#__codelineno-10-10" id="__codelineno-10-10" name="__codelineno-10-10"></a><span class="w">        </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="s">"TSV"</span>
+<a href="#__codelineno-10-11" id="__codelineno-10-11" name="__codelineno-10-11"></a><span class="w">        </span><span class="nt">columns_description</span><span class="p">:</span>
+<a href="#__codelineno-10-12" id="__codelineno-10-12" name="__codelineno-10-12"></a><span class="w">          </span><span class="s">"sample"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="s">"Sample</span><span class="nv"> </span><span class="s">identifier"</span>
+<a href="#__codelineno-10-13" id="__codelineno-10-13" name="__codelineno-10-13"></a><span class="w">          </span><span class="s">"faith_pd"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="s">"Faith's</span><span class="nv"> </span><span class="s">Phylogenetic</span><span class="nv"> </span><span class="s">Diversity"</span>
 </code></pre></div>
 <p>Use <code>source_overrides</code> to parameterize recipe source paths via template variables:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">data_collection_tag</span><span class="p">:</span><span class="w"> </span><span class="s">"ancombc_results"</span>
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="nt">config</span><span class="p">:</span>
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"Table"</span>
-<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">      </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="s">"transformed"</span>
-<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">      </span><span class="nt">transform</span><span class="p">:</span>
-<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="w">        </span><span class="nt">recipe</span><span class="p">:</span><span class="w"> </span><span class="s">"nf-core/ampliseq/ancombc.py"</span>
-<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="w">        </span><span class="nt">source_overrides</span><span class="p">:</span>
-<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="w">          </span><span class="nt">lfc</span><span class="p">:</span>
-<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="w">            </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="s">"qiime2/ancombc/differentials/Category-{GROUP_COL}-level-2/lfc_slice.csv"</span>
-<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="w">          </span><span class="c1"># ... one override per source ref</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-11-1" id="__codelineno-11-1" name="__codelineno-11-1"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">data_collection_tag</span><span class="p">:</span><span class="w"> </span><span class="s">"ancombc_results"</span>
+<a href="#__codelineno-11-2" id="__codelineno-11-2" name="__codelineno-11-2"></a><span class="w">    </span><span class="nt">config</span><span class="p">:</span>
+<a href="#__codelineno-11-3" id="__codelineno-11-3" name="__codelineno-11-3"></a><span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"Table"</span>
+<a href="#__codelineno-11-4" id="__codelineno-11-4" name="__codelineno-11-4"></a><span class="w">      </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="s">"transformed"</span>
+<a href="#__codelineno-11-5" id="__codelineno-11-5" name="__codelineno-11-5"></a><span class="w">      </span><span class="nt">transform</span><span class="p">:</span>
+<a href="#__codelineno-11-6" id="__codelineno-11-6" name="__codelineno-11-6"></a><span class="w">        </span><span class="nt">recipe</span><span class="p">:</span><span class="w"> </span><span class="s">"nf-core/ampliseq/ancombc.py"</span>
+<a href="#__codelineno-11-7" id="__codelineno-11-7" name="__codelineno-11-7"></a><span class="w">        </span><span class="nt">source_overrides</span><span class="p">:</span>
+<a href="#__codelineno-11-8" id="__codelineno-11-8" name="__codelineno-11-8"></a><span class="w">          </span><span class="nt">lfc</span><span class="p">:</span>
+<a href="#__codelineno-11-9" id="__codelineno-11-9" name="__codelineno-11-9"></a><span class="w">            </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="s">"qiime2/ancombc/differentials/Category-{GROUP_COL}-level-2/lfc_slice.csv"</span>
+<a href="#__codelineno-11-10" id="__codelineno-11-10" name="__codelineno-11-10"></a><span class="w">          </span><span class="c1"># ... one override per source ref</span>
 </code></pre></div>
 <p>The recipe is executed during <code>depictio data process</code> (the process step of <code>depictio ingest</code>). All five checkpoints run automatically. If the recipe fails, the data collection is skipped and an error is logged.</p>
 <!-- prettier-ignore -->
@@ -9136,24 +9128,24 @@ keep it, in what <code>transform()</code> returns.</p>
 data: a grouping column, an identifier column, a significance cutoff, anything the user
 chooses when instantiating the template and the recipe would otherwise have to hardcode.</p>
 <p>Declare them under <code>transform.params</code> as string values, usually template variables:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">data_collection_tag</span><span class="p">:</span><span class="w"> </span><span class="s">"grouped_metadata"</span>
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="nt">config</span><span class="p">:</span>
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"Table"</span>
-<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">      </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="s">"transformed"</span>
-<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">      </span><span class="nt">transform</span><span class="p">:</span>
-<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="w">        </span><span class="nt">recipe</span><span class="p">:</span><span class="w"> </span><span class="s">"nf-core/&lt;pipeline&gt;/&lt;recipe&gt;.py"</span>
-<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="w">        </span><span class="nt">params</span><span class="p">:</span>
-<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="w">          </span><span class="nt">group_col</span><span class="p">:</span><span class="w"> </span><span class="s">"{GROUP_COL}"</span>
-<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="w">          </span><span class="nt">id_col</span><span class="p">:</span><span class="w"> </span><span class="s">"{METADATA_ID_COL}"</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-12-1" id="__codelineno-12-1" name="__codelineno-12-1"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">data_collection_tag</span><span class="p">:</span><span class="w"> </span><span class="s">"grouped_metadata"</span>
+<a href="#__codelineno-12-2" id="__codelineno-12-2" name="__codelineno-12-2"></a><span class="w">    </span><span class="nt">config</span><span class="p">:</span>
+<a href="#__codelineno-12-3" id="__codelineno-12-3" name="__codelineno-12-3"></a><span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"Table"</span>
+<a href="#__codelineno-12-4" id="__codelineno-12-4" name="__codelineno-12-4"></a><span class="w">      </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="s">"transformed"</span>
+<a href="#__codelineno-12-5" id="__codelineno-12-5" name="__codelineno-12-5"></a><span class="w">      </span><span class="nt">transform</span><span class="p">:</span>
+<a href="#__codelineno-12-6" id="__codelineno-12-6" name="__codelineno-12-6"></a><span class="w">        </span><span class="nt">recipe</span><span class="p">:</span><span class="w"> </span><span class="s">"nf-core/&lt;pipeline&gt;/&lt;recipe&gt;.py"</span>
+<a href="#__codelineno-12-7" id="__codelineno-12-7" name="__codelineno-12-7"></a><span class="w">        </span><span class="nt">params</span><span class="p">:</span>
+<a href="#__codelineno-12-8" id="__codelineno-12-8" name="__codelineno-12-8"></a><span class="w">          </span><span class="nt">group_col</span><span class="p">:</span><span class="w"> </span><span class="s">"{GROUP_COL}"</span>
+<a href="#__codelineno-12-9" id="__codelineno-12-9" name="__codelineno-12-9"></a><span class="w">          </span><span class="nt">id_col</span><span class="p">:</span><span class="w"> </span><span class="s">"{METADATA_ID_COL}"</span>
 </code></pre></div>
 <p>A recipe opts in by giving <code>transform()</code> a <code>params</code> keyword, and should treat every key as
 optional:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">transform</span><span class="p">(</span>
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    <span class="n">sources</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">],</span> <span class="n">params</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>    <span class="n">group_col</span> <span class="o">=</span> <span class="p">(</span><span class="n">params</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"group_col"</span><span class="p">)</span>
-<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>    <span class="k">if</span> <span class="n">group_col</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>        <span class="o">...</span>  <span class="c1"># fall back: detect a usable column, or skip the grouping</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-13-1" id="__codelineno-13-1" name="__codelineno-13-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">transform</span><span class="p">(</span>
+<a href="#__codelineno-13-2" id="__codelineno-13-2" name="__codelineno-13-2"></a>    <span class="n">sources</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">],</span> <span class="n">params</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<a href="#__codelineno-13-3" id="__codelineno-13-3" name="__codelineno-13-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<a href="#__codelineno-13-4" id="__codelineno-13-4" name="__codelineno-13-4"></a>    <span class="n">group_col</span> <span class="o">=</span> <span class="p">(</span><span class="n">params</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"group_col"</span><span class="p">)</span>
+<a href="#__codelineno-13-5" id="__codelineno-13-5" name="__codelineno-13-5"></a>    <span class="k">if</span> <span class="n">group_col</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a href="#__codelineno-13-6" id="__codelineno-13-6" name="__codelineno-13-6"></a>        <span class="o">...</span>  <span class="c1"># fall back: detect a usable column, or skip the grouping</span>
 </code></pre></div>
 <p>How the values reach the recipe:</p>
 <ul>
@@ -9169,27 +9161,27 @@ optional:</p>
 <hr>
 <h2 id="recipe-file-locations">Recipe File Locations<a class="headerlink" href="#recipe-file-locations" title="Permanent link">¶</a></h2>
 <p>Recipes live inside the <code>depictio/projects/</code> directory, co-located with the templates that use them:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>depictio/projects/
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>└── nf-core/
-<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>    └── ampliseq/
-<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>        ├── recipes/                          ← shared recipes (all pipeline versions)
-<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>        │   ├── alpha_diversity.py
-<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>        │   ├── alpha_rarefaction.py
-<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>        │   ├── ancombc.py
-<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>        │   ├── taxonomy_composition.py
-<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>        │   ├── taxonomy_heatmap.py
-<a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>        │   └── taxonomy_rel_abundance.py
-<a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>        ├── 2.14.0/
-<a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>        │   ├── template.yaml
-<a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a>        │   └── recipes/                      ← version-specific overrides
-<a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a>        │       └── taxonomy_rel_abundance.py
-<a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>        └── 3.1.0/
-<a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a>            ├── template.yaml                 ← no overrides, inherits shared
-<a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a>            └── dashboards/
-<a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a>                └── base.yaml                 ← single dashboard; adapts via
-<a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a>                                                template conditionals (metadata-
-<a id="__codelineno-14-20" name="__codelineno-14-20" href="#__codelineno-14-20"></a>                                                dependent tabs/components are
-<a id="__codelineno-14-21" name="__codelineno-14-21" href="#__codelineno-14-21"></a>                                                pruned when no metadata is given)
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-14-1" id="__codelineno-14-1" name="__codelineno-14-1"></a>depictio/projects/
+<a href="#__codelineno-14-2" id="__codelineno-14-2" name="__codelineno-14-2"></a>└── nf-core/
+<a href="#__codelineno-14-3" id="__codelineno-14-3" name="__codelineno-14-3"></a>    └── ampliseq/
+<a href="#__codelineno-14-4" id="__codelineno-14-4" name="__codelineno-14-4"></a>        ├── recipes/                          ← shared recipes (all pipeline versions)
+<a href="#__codelineno-14-5" id="__codelineno-14-5" name="__codelineno-14-5"></a>        │   ├── alpha_diversity.py
+<a href="#__codelineno-14-6" id="__codelineno-14-6" name="__codelineno-14-6"></a>        │   ├── alpha_rarefaction.py
+<a href="#__codelineno-14-7" id="__codelineno-14-7" name="__codelineno-14-7"></a>        │   ├── ancombc.py
+<a href="#__codelineno-14-8" id="__codelineno-14-8" name="__codelineno-14-8"></a>        │   ├── taxonomy_composition.py
+<a href="#__codelineno-14-9" id="__codelineno-14-9" name="__codelineno-14-9"></a>        │   ├── taxonomy_heatmap.py
+<a href="#__codelineno-14-10" id="__codelineno-14-10" name="__codelineno-14-10"></a>        │   └── taxonomy_rel_abundance.py
+<a href="#__codelineno-14-11" id="__codelineno-14-11" name="__codelineno-14-11"></a>        ├── 2.14.0/
+<a href="#__codelineno-14-12" id="__codelineno-14-12" name="__codelineno-14-12"></a>        │   ├── template.yaml
+<a href="#__codelineno-14-13" id="__codelineno-14-13" name="__codelineno-14-13"></a>        │   └── recipes/                      ← version-specific overrides
+<a href="#__codelineno-14-14" id="__codelineno-14-14" name="__codelineno-14-14"></a>        │       └── taxonomy_rel_abundance.py
+<a href="#__codelineno-14-15" id="__codelineno-14-15" name="__codelineno-14-15"></a>        └── 3.1.0/
+<a href="#__codelineno-14-16" id="__codelineno-14-16" name="__codelineno-14-16"></a>            ├── template.yaml                 ← no overrides, inherits shared
+<a href="#__codelineno-14-17" id="__codelineno-14-17" name="__codelineno-14-17"></a>            └── dashboards/
+<a href="#__codelineno-14-18" id="__codelineno-14-18" name="__codelineno-14-18"></a>                └── base.yaml                 ← single dashboard; adapts via
+<a href="#__codelineno-14-19" id="__codelineno-14-19" name="__codelineno-14-19"></a>                                                template conditionals (metadata-
+<a href="#__codelineno-14-20" id="__codelineno-14-20" name="__codelineno-14-20"></a>                                                dependent tabs/components are
+<a href="#__codelineno-14-21" id="__codelineno-14-21" name="__codelineno-14-21"></a>                                                pruned when no metadata is given)
 </code></pre></div>
 <p>To add a recipe for a new pipeline, create <code>depictio/projects/{org}/{pipeline}/recipes/{name}.py</code> following the contract: define <code>SOURCES</code> (with their <code>input_schema</code>), <code>OUTPUT_SCHEMA</code>, and <code>transform()</code>.</p>
 <hr>
@@ -9202,13 +9194,13 @@ optional:</p>
 </ol>
 <p>Most recipes are shared across all versions. Only the ones that actually differ need an override.</p>
 <p>To test a version-specific recipe standalone:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># Uses shared recipe</span>
-<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>depictio<span class="w"> </span>dev<span class="w"> </span>recipe<span class="w"> </span>run<span class="w"> </span>nf-core/ampliseq/taxonomy_rel_abundance.py<span class="w"> </span>--data-dir<span class="w"> </span>/data/run
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>
-<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="c1"># Uses the v2.14.0 override if it exists, falls back to shared otherwise</span>
-<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>depictio<span class="w"> </span>dev<span class="w"> </span>recipe<span class="w"> </span>run<span class="w"> </span>nf-core/ampliseq/taxonomy_rel_abundance.py<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="w">  </span>--data-dir<span class="w"> </span>/data/run<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="w">  </span>--version<span class="w"> </span><span class="m">2</span>.14.0
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-15-1" id="__codelineno-15-1" name="__codelineno-15-1"></a><span class="c1"># Uses shared recipe</span>
+<a href="#__codelineno-15-2" id="__codelineno-15-2" name="__codelineno-15-2"></a>depictio<span class="w"> </span>dev<span class="w"> </span>recipe<span class="w"> </span>run<span class="w"> </span>nf-core/ampliseq/taxonomy_rel_abundance.py<span class="w"> </span>--data-dir<span class="w"> </span>/data/run
+<a href="#__codelineno-15-3" id="__codelineno-15-3" name="__codelineno-15-3"></a>
+<a href="#__codelineno-15-4" id="__codelineno-15-4" name="__codelineno-15-4"></a><span class="c1"># Uses the v2.14.0 override if it exists, falls back to shared otherwise</span>
+<a href="#__codelineno-15-5" id="__codelineno-15-5" name="__codelineno-15-5"></a>depictio<span class="w"> </span>dev<span class="w"> </span>recipe<span class="w"> </span>run<span class="w"> </span>nf-core/ampliseq/taxonomy_rel_abundance.py<span class="w"> </span><span class="se">\</span>
+<a href="#__codelineno-15-6" id="__codelineno-15-6" name="__codelineno-15-6"></a><span class="w">  </span>--data-dir<span class="w"> </span>/data/run<span class="w"> </span><span class="se">\</span>
+<a href="#__codelineno-15-7" id="__codelineno-15-7" name="__codelineno-15-7"></a><span class="w">  </span>--version<span class="w"> </span><span class="m">2</span>.14.0
 </code></pre></div>
 <hr>
 <h2 id="shared-helpers">Shared helpers (<code>depictio/recipes/lib/</code>)<a class="headerlink" href="#shared-helpers" title="Permanent link">¶</a></h2>
@@ -9217,7 +9209,7 @@ recipe cannot import another. When several recipes need the same parsing step (r
 sample id from a file name, reading a cutoff from <code>params</code>, a dimensionality reduction, an
 empty frame with the right schema), that code lives in <code>depictio/recipes/lib/</code>, an ordinary
 package every recipe can import:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">depictio.recipes.lib.sample_ids</span><span class="w"> </span><span class="kn">import</span> <span class="n">strip_stage_suffixes</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-16-1" id="__codelineno-16-1" name="__codelineno-16-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">depictio.recipes.lib.sample_ids</span><span class="w"> </span><span class="kn">import</span> <span class="n">strip_stage_suffixes</span>
 </code></pre></div>
 <p>Put a helper there when a second recipe needs it, and keep it free of anything specific to
 one pipeline's layout: the helper receives frames, column names and parameters, and the
@@ -9274,7 +9266,7 @@ the standard library and Polars only.</p>
 
       <!-- Logo Column -->
       <div class="depictio-footer__section depictio-footer__brand">
-        <img src="../../../images/logo/logo_icon.png" alt="Depictio" class="depictio-footer__logo">
+        <img src="../../../images/logo/logo_icon.svg" alt="Depictio" class="depictio-footer__logo">
         <span class="depictio-footer__title">Depictio</span>
         <p class="depictio-footer__tagline">Interactive dashboards for bioinformatics</p>
       </div>
