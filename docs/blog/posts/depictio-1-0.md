@@ -331,7 +331,7 @@ A stable foundation is the point, not the finish line, and the next post is
 already taking shape. It's about the two pieces I deliberately kept out of this
 one: Depictio's dashboard **templates** and its bioinformatics **tools catalog**.
 
-![Depictio Templates](../../images/logo/templates_catalog_logo.webp){ .off-glb .blog-logo width="220" }
+![Depictio Templates](../../images/logo/templates_catalog_logo.svg){ .off-glb .blog-logo width="220" }
 
 A **template** is a ready-made dashboard for a known pipeline, curated by the
 community and by the pipeline developers themselves, who know better than anyone
@@ -343,7 +343,7 @@ populated, interactive dashboard in minutes. That fits **nf-core** pipelines
 especially well, where the outputs are already standardised across every run of
 the same workflow.
 
-![Depictio Tools Catalog](../../images/logo/tools_catalog_logo.webp){ .off-glb .blog-logo width="220" }
+![Depictio Tools Catalog](../../images/logo/tools_catalog_logo.svg){ .off-glb .blog-logo width="220" }
 
 The **tools catalog** is the library that makes both dashboards and templates
 easier to build. For each bioinformatics tool, it records what the tool's output
