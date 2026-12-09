@@ -7,7 +7,7 @@ glightbox: true
 # 1. Read a shared dashboard
 
 <div class="ws-strip" markdown>
-[**0** Setup](get-started.md){ .ws-ep0 } [**1** Read](view.md){ .ws-ep1 .ws-here } [**2** Edit](edit-your-copy.md){ .ws-ep2 } [**3** From a run](from-nf-core-run.md){ .ws-ep3 } [**4** Showcases](showcases.md){ .ws-ep6 } [**+** From files](from-a-file.md){ .ws-ep4 }
+[**0** Setup](get-started.md){ .ws-ep0 } [**1** Read](view.md){ .ws-ep1 .ws-here } [**2** Edit](edit-your-copy.md){ .ws-ep2 } [**3** Create](from-nf-core-run.md){ .ws-ep3 } [**4** Showcases](showcases.md){ .ws-ep6 } [**+** From files](from-a-file.md){ .ws-ep4 }
 </div>
 
 <div class="ws-meta ws-ep1" markdown>
@@ -45,35 +45,41 @@ Every dashboard comes with a **Guide**: one page that explains how to move aroun
 Before reading the results, check the run. The ![MultiQC](../../images/tutorials/workshop/multiqc-icon.svg){ .ws-logo .ws-logo-mono .off-glb } MultiQC report of the pipeline is on the dashboard.
 
 1. Press **Ctrl+K** (**⌘K** on a Mac), or click the magnifier :material-magnify: **Search this dashboard** in the bottom toolbar. The search covers every tile of every tab and opens the tab that holds what you pick.
-2. Type *General Stats* and open it.
-3. In the column **Seqs (M)** (FastQC, millions of reads): which sample has the fewest reads?
+2. Type *Filtered Reads* and open it: a Cutadapt plot, on the **MultiQC** tab.
+3. In red, the read pairs removed when the primers were trimmed. Which sample lost the biggest share of its pairs?
 
-![The bottom toolbar of the dashboard, with the search, comments, Analysis and Edit buttons](../../images/tutorials/workshop/anatomy.webp){ .ws-shot }
-
-??? solution "Answer"
-    SRR10070132: 0.05 M reads, about half of the others (0.08 to 0.13 M). The same row shows its reads are also the shortest after trimming (**Avg len** 210 bp, against 240 to 247 bp) and the most trimmed (**Trimmed bases** 13.9 %). It is a groundwater sample: keep it in mind when you read its results.
-
-## :material-filter-variant: Step 3: filter on a habitat { #filter }
-
-1. Open the **Community & Diversity** tab.
-2. The **Filters** panel is open on the left; if it is not, click **Filters**, near the bottom of the left sidebar. Under **Sample filters**, set **Habitat** to *Soil*.
-3. Read the **Phyla** card. How many phyla with the filter, and how many without?
-
-![The Community & Diversity tab of the nf-core/ampliseq dashboard, with the Filters panel on the left](../../images/tutorials/workshop/app_community.webp){ .ws-shot }
+![The dashboard search with Filtered Reads typed: one result, a MultiQC tile](../../images/tutorials/workshop/ep1_search_filtered_reads.jpg){ .ws-shot }
 
 ??? solution "Answer"
-    26 with *Soil*, 57 without. The card reads the taxonomy, another data collection than the metadata: the link carries the three soil samples to it.
+    SRR10070132: 10,488 of its 50,654 pairs (21 %), against 2 to 7 % for the others. It is also the sample with the fewest reads (0.05 M in **General Stats**) and the shortest after trimming. It is a groundwater sample: keep it in mind when you read its results.
+
+## :material-filter-variant: Step 3: filter the samples { #filter }
+
+1. Click **Filters** in the left sidebar. The panel is the same on every tab: **Sample filters**, **Campaign design** (date, site) and **Environment** (collapsed: click to open).
+2. Set **Habitat** to *Soil*. Back on **Overview**, scroll to **Key figures**: **Samples**, **Phyla**, **Shannon diversity**.
+3. Clear the filter (red eraser in the panel header). Under **Environment**, drag **Temperature (°C)** to a maximum of 6: how many samples are left, from which habitats?
+
+![The Overview tab of the nf-core/ampliseq dashboard, with the Filters panel on the left](../../images/tutorials/workshop/app_community.webp){ .ws-shot }
+
+??? solution "Answer"
+    Step 2: 3 samples of 12, and 26 phyla (57 without the filter): the link carries the three soil samples to the taxonomy. Step 3: 5 samples, 2 *Riverwater* (SRR10070130, SRR10070134) and 3 *Soil*.
+
+!!! challenge "Challenge: find the samples without choosing a habitat"
+    Clear the filters. With **Environment** only, keep **Nitrate** of at least 15 mg/L **and** **Temperature** of at most 6 °C. Which habitat is left, how many samples and phyla?
+
+    ??? solution "Solution"
+        Only *Soil*: 3 samples (SRR10102392, SRR10102393, SRR10102394) and 26 phyla, as with **Habitat** = *Soil*. Filters add up: a sample must pass all of them.
 
 ## :material-chart-scatter-plot: Step 4 (optional): Analysis mode, two groups, then Compare { #groups .ws-analysis }
 
-If you have time left. **Analysis**, in the bottom toolbar, keeps selections as named groups and compares them. Groups are kept in your browser: nobody else sees them. First clear the Habitat filter (the red eraser icon at the top of the Filters panel).
+If you have time left. **Analysis** (bottom toolbar) keeps selections as named groups and compares them; groups stay in your browser. Clear all filters first. Use **Water** (*Riverwater*, *Groundwater*) and **Solid** (*Sediment*, *Soil*), so your results match the challenge.
 
 1. Open **Ordination & Clustering**, then click **Analysis** in the bottom toolbar.
-2. On the PCoA, pick **Box select** in the figure's toolbar and box the water samples: the six points on the left (hover a point to read its sample ID). Scroll down the **Analysis** panel to type the group's name, then click **Save group**.
-3. Box-select the soil and sediment samples together, and save them as a second group.
-4. Turn on **Compare groups in cards**, then open **Alpha Diversity**. Each card now shows one value per group, beside **All**.
+2. On the PCoA, use **Box select** on the six water points on the left (hover a point for its ID). In the **Analysis** panel, name the group `Water` and click **Save group**.
+3. Box-select the six other points and save them as `Solid`.
+4. Turn on **Compare groups in cards**, then open **Alpha Diversity**: each card shows one value per group beside **All**.
 
-![Two saved groups, Soil and Water, colour the PCoA and the distance matrix; the sediment samples stay grey as Other](../../images/tutorials/workshop/hands_groups.webp){ .ws-shot }
+![Two saved groups colour the PCoA and the distance matrix; the samples you did not group stay grey as Other](../../images/tutorials/workshop/hands_groups.webp){ .ws-shot }
 
 !!! question "Check your understanding"
     You filtered on **Habitat**, a column of the sample metadata, yet the **Phyla** card, which reads the taxonomy, changed. Why? Which of your two actions, the filter or a selection on a figure, reached the other tabs?
@@ -82,10 +88,10 @@ If you have time left. **Analysis**, in the bottom toolbar, keeps selections as 
         The metadata is linked to the other data collections: the link carries the picked samples to every component that reads them. **Sample filters** carries a pin :material-pin:, so its filters reach every tab. A selection, such as a box on the PCoA, acts on its own tab only.
 
 !!! challenge "Challenge: compare two groups"
-    Do your two groups differ in diversity? Read the cards of **Alpha Diversity**, then say which group is the more diverse, and by how much.
+    With your groups **Water** and **Solid**, read the **Shannon** and **Observed ASVs** cards of **Alpha Diversity**. Which group is the more diverse, and by how much?
 
     ??? solution "Solution"
-        The answer depends on your groups. On **Alpha Diversity**, each card shows one value per group beside **All**: start with the Shannon diversity card. To see why, colour a figure by your groups: the **Analysis** panel does it for every figure at once.
+        **Solid**: Shannon about 9.0 against 6.2 for **Water**, and about 1050 observed ASVs against 470 (medians of each group).
 
 !!! keypoints "Key points"
     - A dashboard is made of components, grouped in sections, on tabs: filters on the left, a bottom bar for search, comments, Analysis and Edit.
@@ -93,6 +99,23 @@ If you have time left. **Analysis**, in the bottom toolbar, keeps selections as 
     - A filter of a pinned section reaches every tab. From the metadata, the links carry the picked samples to every data collection, MultiQC included.
     - **Analysis** keeps selections as groups and compares them in the cards; groups stay in your browser.
     - As a reader, the dashboard and its data are read only. Others see your view only through a view link.
+
+??? note "Bonus · Label samples in Metadata mode, on the ampliseq dashboard"
+    Label the 12 samples, then colour the ampliseq figures by your labels. Labels are yours alone.
+
+    1. On the **nf-core/ampliseq** dashboard, click **Metadata** in the dock at the bottom: the table `metadata`, one row per sample (key: `sample`).
+    2. Download [my_group.tsv](my_group.tsv) (`water` for the six *Riverwater* and *Groundwater* samples, `solid` for the six others) and drop it on the panel, as **As labels**, then **Apply**. A teal column `my_group` appears, with its 12 labels. To label by hand, use the green **+**, then double-click a cell.
+    3. In the header of `my_group`, click the chart icon: the **Analysis** button reads **2 groups**.
+    4. Click **Analysis**, then **Color figures by** › **My groups**, and pick `my_group` as **Label column**: `solid` and `water`, 6 samples each.
+    5. Open **Ordination & Clustering**: the PCoA and the heatmap are coloured by your two groups.
+
+    ![The Metadata panel: the table metadata with the new column my_group, water on six rows and solid on six rows](../../images/tutorials/workshop/ep1_bonus_metadata.jpg){ .ws-shot }
+
+    ![The Analysis panel: Color figures by My groups, label column my_group, two groups solid and water with 6 samples each](../../images/tutorials/workshop/ep1_bonus_metadata_analysis.jpg){ .ws-shot }
+
+    ![Ordination and Clustering: the PCoA legend reads water and solid, and the Bray-Curtis heatmap has a Group legend with solid and water](../../images/tutorials/workshop/ep1_bonus_metadata_ordination.jpg){ .ws-shot }
+
+    The labels stay on your account; the colouring stays in this browser. **Alpha Diversity** (rarefaction curves) also takes the groups, the taxon bar charts do not.
 
 ??? note "Bonus · Whose project is it?"
     You read the dashboard of a project. Find out whose it is. On **Dashboards**, find the nf-core/ampliseq dashboard you read and note its **Project**. Open that project from **Projects**. Who owns it? Is it **Public** or **Private**? How many data collections does it hold, and which one has the most links?
@@ -119,12 +142,10 @@ If you have time left. **Analysis**, in the bottom toolbar, keeps selections as 
         ![The four cards of Overview with the three Groundwater samples ticked: Samples 3, Phyla 29, Shannon diversity 5.44, Reads kept 48.3](../../images/tutorials/workshop/ep1_bonus_table.webp){ .ws-shot }
 
 !!! further "Going further"
-    - Why Depictio comes after a pipeline, and how it compares with a report, a spreadsheet and your own code: [Why Depictio](reference.md#why), [How it compares](reference.md#how-it-compares).
-    - The parts of a dashboard: [Anatomy of a dashboard](reference.md#anatomy).
-    - The Guide in detail, with a challenge: [The Guide](reference.md#guide-detail).
-    - What is yours and what is shared when you are a reader: [You are a reader](reference.md#reader).
-    - The pages **Dashboards**, **Projects** and your profile, and four ways to pick samples: [Dashboard tour](reference.md#dashboard-tour).
-    - Metadata mode and comments on a figure are part of Day 2: [Collaborate and export](../workshop-cli/collaborate-and-export.md).
+    - Building and editing dashboards: [Dashboards](../../features/dashboards.md).
+    - How a filter reaches the other data collections: [Cross-DC filtering](../../features/cross-dc-filtering.md).
+    - Selecting points, rows and markers: [Interactive selection](../../features/interactive-selection-filtering.md).
+    - Labelling samples: [Metadata panel](../../features/metadata-panel.md). Comments on a figure: Day 2, [Collaborate and export](../workshop-cli/collaborate-and-export.md).
 
 <div class="ws-next ws-pn" markdown>
 [<span class="ws-k">Previous</span><span class="ws-t">0. Setup</span>](get-started.md){ .ws-prev .ws-ep0 }

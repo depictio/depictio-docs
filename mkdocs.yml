@@ -403,11 +403,7 @@ nav:
             - 1. A project without a template: tutorials/workshop-cli/project-builder.md
             - 2. An nf-core run with its template: tutorials/workshop-cli/nf-core-run.md
             - 3. Work on your dashboard, together: tutorials/workshop-cli/collaborate-and-export.md
-            - Going further:
-              - tutorials/workshop-cli/going-further.md
-              - A project file by hand: tutorials/workshop-cli/first-project.md
-              - A new run: tutorials/workshop-cli/own-tables.md
-              - A dashboard as code: tutorials/workshop-cli/dashboard-as-code.md
+            - Going further: tutorials/workshop-cli/going-further.md
   - Features:
       - Overview: features/README.md
       - Dashboards:

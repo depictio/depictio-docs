@@ -1,4 +1,6 @@
 ---
+search:
+  exclude: true
 glightbox: true
 title: "A new run"
 description: "A fourth weekly run arrives: add its folder and its sample, refresh the viralrecon project with --update-config, and see the new sample in your dashboard."
@@ -60,10 +62,10 @@ $ depictio ingest --project-config-path viralrecon-runs/project.yaml --update-co
 ✓ Ingestion completed successfully! (7/7 steps)
 ```
 
-`--update-config` reads every run again, the new one included, and keeps your dashboard as it is. Open the project: **4 runs**. Open your dashboard and reload it: the card reads 49, and the table has 45 rows, one more than before (44).
+`--update-config` reads every run again, the new one included, and keeps your dashboard as it is. Open the project: **4 runs**. Open your dashboard and reload it: the first card reads 49, the second 45, and the table has 45 rows, one more than before (44).
 
 !!! challenge "Challenge: Hinxton again"
-    In the dashboard, pick the site **Hinxton**. How many samples does the card count, how many rows does the nextclade table list, and how many variants does the scatter draw?
+    In the dashboard, pick the site **Hinxton**. How many samples does the first card count, how many rows does the nextclade table list, and how many variants does the scatter draw?
 
     ??? solution "Solution"
         **16** samples (the 15 of Hinxton, and `SAMPLE_49`), **14** rows in the table (13 of the 15 samples, two having failed Nextclade, and `SAMPLE_49`) and **423** variants (384, and the 39 of `SAMPLE_49`). The MultiQC component does not show `SAMPLE_49`: the new run has no report.

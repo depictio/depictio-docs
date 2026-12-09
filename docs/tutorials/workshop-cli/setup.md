@@ -27,20 +27,20 @@ description: "Install the Depictio CLI, connect it to the workshop server with y
 
 ## :material-laptop: Where to run the CLI { #install-the-cli }
 
-Pick the tab that fits you. All three end with the same folder, `~/depictio-workshop`, and the Depictio CLI **1.24.7**, the version of the workshop server; every command of the lesson is written for it.
+You run the Depictio CLI in a terminal. Three ways to get one are below: use the tab that suits you. Whichever you pick, you end up with the Depictio CLI and the folder `~/depictio-workshop`, where every command of the lesson is run.
 
 === ":material-domain: EMBL: JupyterHub"
 
-    **Recommended, nothing to install.** The **EMBL JupyterHub test instance** has an environment with VS Code in your browser and the Depictio CLI at the version of the workshop server. Its address is in the e-mail before the workshop; sign in with your EMBL account.
+    **Recommended for EMBL users: nothing to install.** The **EMBL JupyterHub test instance** gives you VS Code in your browser with the Depictio CLI already installed. Its address is in the e-mail before the workshop; sign in with your EMBL account.
 
-    1. Under **Server Options**, select **Visual Studio Coding environment**. In its **Settings** list, choose **Visual Studio Code (4.108.1) + Depictio CLI 1.24.7**, then click **Start**.
+    1. Under **Server Options**, select **Visual Studio Coding environment**. In its **Settings** list, choose the entry with the **Depictio CLI** (`latest`), then click **Start**.
 
         ![JupyterHub Server Options: Visual Studio Coding environment selected, and the Depictio CLI choice in its Settings list](../../images/tutorials/workshop-cli/setup_jhub_profile.webp){ .ws-shot }
 
     2. VS Code opens in your browser. Open a terminal: press <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> on Windows and Linux), type `terminal editor`, and choose **Terminal: Create New Terminal in Editor Area**.
     3. Type `depictio` and press Enter: the CLI answers with its logo and its version.
 
-        ![A terminal in VS Code on the JupyterHub: depictio prints its logo and the version 1.24.7](../../images/tutorials/workshop-cli/setup_jhub_terminal.webp){ .ws-shot }
+        ![A terminal in VS Code on the JupyterHub: depictio prints its logo and its version](../../images/tutorials/workshop-cli/setup_jhub_terminal.webp){ .ws-shot }
 
     4. Create the workshop folder and go into it:
 
@@ -207,9 +207,6 @@ A line starting with ✗ names the part that fails: write it in the Zoom chat.
     - The CLI runs at the server's version: ready on the EMBL JupyterHub test instance, or in its own Python environment on your laptop, `~/depictio-workshop/depictio-env`.
     - `~/.depictio/CLI.yaml` is created once in **Account settings → CLI agents**: the server, your token, and the storage the CLI writes to.
     - `depictio config check` tests the file, the server and the storage before anything else.
-
-??? note "Bonus · Usage statistics"
-    The first command you run prints a short notice: the CLI sends anonymous usage data (which command ran, whether it succeeded, the operating system and the versions), never file paths, arguments, project names or credentials. To turn them off, add `export DEPICTIO_TELEMETRY_ENABLED=false` to your shell, or set `DO_NOT_TRACK=1`.
 
 <div class="ws-next ws-pn" markdown>
 [<span class="ws-k">Back to</span><span class="ws-t">Depictio: build and share</span>](index.md){ .ws-prev .ws-ep0 }

@@ -1,7 +1,7 @@
 ---
 glightbox: true
 title: "1. A project without a template"
-description: "Hands-on 1: build a project from a folder of three nf-core/viralrecon runs with the Project Builder, running where the files are, write its project file, ingest it, and build a dashboard of five components."
+description: "Hands-on 1: build a project from a folder of three nf-core/viralrecon runs with the Project Builder, running where the files are, write its project file, ingest it, and build a dashboard of seven components."
 ---
 
 # 1. A project without a template
@@ -25,9 +25,14 @@ description: "Hands-on 1: build a project from a folder of three nf-core/viralre
 
     - Start the **Project Builder** on a folder, and describe its data collections and links.
     - Write the project file, ingest it, and open the project.
-    - Build a dashboard of five components, driven by one filter.
+    - Build a dashboard of seven components, driven by two filters.
 
 You describe a folder **yourself**, with no template: the way you start for a workflow that Depictio does not know yet. The folder holds three weekly runs of nf-core/viralrecon (16 SARS-CoV-2 samples each, 48 in all) and the sample sheet. **The builder runs where your files are: nothing is uploaded until you ingest.** It writes a **project file**, `project.yaml`, next to the data, and `depictio ingest` reads it.
+
+![A project file or a template. Episode 1: your folder, the project.yaml you wrote with the builder, four data collections, a dashboard you build. Episode 2: a run folder, recognised, and a template made of a project, recipes and a dashboard; it gives fifteen data collections and a dashboard of eight tabs.](../../images/tutorials/workshop-cli/diagrams/project-vs-template_light.png#only-light){ .ws-diagram }
+![A project file or a template. Episode 1: your folder, the project.yaml you wrote with the builder, four data collections, a dashboard you build. Episode 2: a run folder, recognised, and a template made of a project, recipes and a dashboard; it gives fifteen data collections and a dashboard of eight tabs.](../../images/tutorials/workshop-cli/diagrams/project-vs-template_dark.png#only-dark){ .ws-diagram }
+
+**A project file** points at one folder: its runs, its data collections, its links. It works for that folder only. **A template** is a project plus dashboards, written for any run of one pipeline version. So the builder gives you a project of your own for any data. A template gives you the same project for every run of that pipeline, with nothing to write. This episode uses the builder; [episode 2](nf-core-run.md) uses a template.
 
 !!! note "About this folder: test data, rearranged for the workshop"
     It comes from the public **full test** of nf-core/viralrecon 2.3 (Illumina amplicon, ARTIC v1, Nextclade 1.10.2), an older version than the 3.0.0 of episode 2. It is **not** a real surveillance series:
@@ -70,36 +75,43 @@ Only the way the page opens depends on where you work:
 
     Codespaces forwards port 8129 and opens `https://<name>-8129.app.github.dev/projects/build` in a browser tab. If it does not, click the address in the terminal, or open the **Ports** tab, find 8129 and click its globe.
 
-<!-- SHOT: pb_vr_1: the builder opened in its browser tab on step 1 (Source & project), with the address printed in the terminal visible beside it -->
-
 ## :material-folder-search-outline: Step 2: the source and the project { #source }
 
-On **Source & project**, **Data root** is the folder you gave on the command line, and **Writes to** is the same folder: the file lands next to the data. Under **Project**, type a **Project name** of your own, such as `yourname-viralrecon-runs` (it must be unique on the server), leave **Public project** off, and click **Data collections →**.
+On **Source & project**, **Data root** is the folder you gave on the command line, and **Writes to** is the same folder: the file lands next to the data. Under **Project**, type a **Project name** of your own, such as `yourname-viralrecon-runs` (it must be unique on the server). The project is private unless you change it under **More options**. Click **Workflow →**.
 
-## :material-folder-multiple-outline: Step 3: the data collections { #collections }
+![Step 1 of the Project Builder, Source and project: the data root viralrecon-runs and the project name yourname-viralrecon-runs](../../images/tutorials/workshop-cli/ep1vr_1_source.jpg){ .ws-shot }
 
-The builder reads the folder and recognises the three run folders as **Sequencing runs**: *3 runs taken in*.
+## :material-folder-multiple-outline: Step 3: the workflow and the data collections { #collections }
 
-1. Under **1. Describe the workflow**, give the **Name** `viralrecon` and the **Engine** Nextflow. Open **More about the workflow** and paste `https://github.com/nf-core/viralrecon`: the description and the logo fill in.
-2. Under **What every run contains**, click **Add all as collections**. Three collections appear at once:
+On **Workflow**, the builder has already read the folder: **Structure** says **Sequencing runs**, and the **Runs regex** takes in the three run folders: *3 runs taken in*.
+
+1. Set **Name** to `viralrecon` (it proposes `main`) and **Engine** to **Nextflow** (it proposes Python).
+2. Open **More about the workflow**, paste `https://github.com/nf-core/viralrecon` in **Repository URL** and click **Fetch**: the description and the logo fill in. Fetch also takes the name and the latest version of the repository: set **Name** back to `viralrecon`, and empty **Workflow version** (these files come from version 2.3).
+3. Click **Data collections →**.
+
+    ![Step Workflow: the name viralrecon, the engine Nextflow, Sequencing runs with 3 runs taken in, and the repository URL](../../images/tutorials/workshop-cli/ep1vr_2_workflow.jpg){ .ws-shot }
+
+4. Under **What every run contains**, click **Add all as collections**. Three collections appear at once:
+
+    ![Step Data collections: the panel What every run contains lists multiqc.parquet, the nextclade files and variants_long_table.csv, with the button Add all as collections](../../images/tutorials/workshop-cli/ep1vr_3_run_contents.jpg){ .ws-shot }
 
     | Collection | Type | Reads |
     |---|---|---|
     | `multiqc` | :depictio-multiqc:{ .dp-multiqc } MultiQC | the 3 reports, one per run |
-    | `variants` | :octicons-table-24:{ .dp-table } Table | the 3 `variants_long_table.csv` files (1,326 variants in all: 483, 318 and 525) |
     | `nextclade` | :octicons-table-24:{ .dp-table } Table | the 44 Nextclade files, one per sample (16, 13 and 15 per run; the 4 failed samples have none): `;` is detected as the separator, and the sample, which is the file name, becomes a `{sample}` wildcard |
+    | `variants_long_table` | :octicons-table-24:{ .dp-table } Table | the 3 `variants_long_table.csv` files (1,326 variants in all: 483, 318 and 525) |
 
     The wildcard matters for the links. Inside a Nextclade file, `seqName` reads `SAMPLE_02 MN908947.3`: the sample *and* the reference, never equal to the sample name. The file name is the sample, so `{sample}` makes a clean column `sample` that a link can match.
 
-3. In the file tree, click `samplesheet.csv`: one file with 48 rows, with the type **Metadata**. Click **Add to viralrecon**.
-4. Click **Review & create →**.
+5. Shorten the third name: click the pencil of `variants_long_table`, set **Tag** to `variants` and click **Save changes**.
+6. In the file tree, click `samplesheet.csv`: one file with 48 rows, with the type **Metadata**. Click **Add to viralrecon**.
+7. Click **Review & create →**.
 
-<!-- SHOT: pb_vr_2: Data collections step: workflow viralrecon, Structure Sequencing runs (3 runs taken in), the panel "What every run contains" with Add all as collections -->
-<!-- SHOT: pb_vr_3: the three collections created by Add all as collections, then samplesheet.csv previewed with Add to viralrecon -->
+    ![The four collections of the workflow viralrecon: multiqc, nextclade, variants and samplesheet](../../images/tutorials/workshop-cli/ep1vr_4_collections.jpg){ .ws-shot }
 
 ## :material-link-variant: Step 4: links, preview, project file { #review }
 
-On **Review & create**, a **link** says which identifiers match between two collections, so that a filter on one narrows the others (nothing is merged). Under **Links**, add three, all from `samplesheet`, column `sample`:
+On **Review & create**, a **link** says which identifiers match between two collections, so that a filter on one narrows the others (nothing is merged). The builder suggests three links, all from `samplesheet`, column `sample`: click each of them.
 
 | To | How it matches | Target column |
 |---|---|---|
@@ -107,10 +119,13 @@ On **Review & create**, a **link** says which identifiers match between two coll
 | `variants` | direct | `SAMPLE` |
 | `nextclade` | direct | `sample` (the wildcard column) |
 
+Under each link, the builder counts the sample names it finds in the target: 48 of 48 for `multiqc`, 44 of 48 for `variants` (the four failed samples have no variants). For `nextclade` it reads fewer, 20 of 48, because this check samples only some of the 44 files; after the ingestion the link matches all 44.
+
+![Review and create: the four collections and the three links from samplesheet.sample, with the number of sample names found in each target](../../images/tutorials/workshop-cli/ep1vr_5_links.jpg){ .ws-shot }
+
 Click **Preview the ingestion**: a dry run that creates nothing. It reads **4/4 collections ready**. Then click **Write project file**: the panel shows the path, `viralrecon-runs/project.yaml`, and the command to run next. Press <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal to stop the builder.
 
-<!-- SHOT: pb_vr_4: Review & create with the three links and the result of Preview the ingestion, 4/4 collections ready -->
-<!-- SHOT: pb_vr_5: the panel after Write project file: the path and the ingest command -->
+![The preview with 4 of 4 collections ready, then the message Project file written and the ingest command](../../images/tutorials/workshop-cli/ep1vr_6_written.jpg){ .ws-shot }
 
 ## :material-database-import-outline: Step 5: ingest the project file { #ingest }
 
@@ -120,10 +135,10 @@ The project is only a file until you ingest it. In the terminal, still in `~/dep
 $ depictio ingest --project-config-path viralrecon-runs/project.yaml
 …
 ✓ Project created on server [[1]]
-✓ Data collection 'samplesheet' processed successfully. [[2]]
 ✓ Data collection 'multiqc' processed successfully. [[2]]
-✓ Data collection 'variants' processed successfully. [[2]]
 ✓ Data collection 'nextclade' processed successfully. [[2]]
+✓ Data collection 'variants' processed successfully. [[2]]
+✓ Data collection 'samplesheet' processed successfully. [[2]]
 • Project: https://…/projects/… [[3]]
 ✓ Ingestion completed successfully! (7/7 steps) [[3]]
 ```
@@ -134,37 +149,39 @@ $ depictio ingest --project-config-path viralrecon-runs/project.yaml
 
 Open the **Project** link: the workflow `viralrecon`, **3 runs**, 4 data collections and the 3 links.
 
-<!-- SHOT: pb_vr_6: the project page after the ingestion: 3 runs, 4 data collections, 3 links -->
+![The project page after the ingestion: one workflow, four data collections and three links](../../images/tutorials/workshop-cli/ep1vr_7_project.jpg){ .ws-shot }
 
-## :material-view-dashboard-outline: Step 6: a dashboard of five components { #dashboard }
+## :material-view-dashboard-outline: Step 6: a dashboard of seven components { #dashboard }
 
 1. On the project page, click **Create a dashboard**, give it a title (`Viralrecon runs`) and click **Create Dashboard**. Open it from the list, then click **Edit**.
-2. For each component below, click **+**, then **Component**, **New component** and its type. Pick the data collection and click **Next Step**, set the options, then click **Create component**. When the five are in, click **Save**.
+2. For each component below, click **+**, then **Component**, **New component** and its type. Pick the data collection and click **Next Step**, set the options, then click **Create component**. When the seven are in, click **Save**.
 
     | Component | Data collection | Options |
     |---|---|---|
-    | :depictio-bx-slider-alt:{ .dp-interactive } **Interactive** (a filter) | `samplesheet` | **Select your column** `site` |
-    | :depictio-formkit-number:{ .dp-card } **Card** | `samplesheet` | **Card title** `Samples`; **Select your column** `sample`; aggregation **Count** |
-    | :octicons-table-24:{ .dp-table } **Table** | `nextclade` | In **Columns visibility**, keep `sample`, `clade`, `qc.overallScore` and `qc.overallStatus` |
+    | :depictio-bx-slider-alt:{ .dp-interactive } **Interactive** (filter 1) | `samplesheet` | **Select your column** `site` |
+    | :depictio-bx-slider-alt:{ .dp-interactive } **Interactive** (filter 2) | `samplesheet` | **Select your column** `ct_value`; **Select your interactive component** `RangeSlider` |
+    | :depictio-formkit-number:{ .dp-card } **Card** (samples in the sheet) | `samplesheet` | **Card title** `Samples`; **Select your column** `sample`; aggregation **Count**; under **Breakdown**, **Multi-metric style** `Top-N bars`, **Breakdown column** `site`, **Top N** 3 |
+    | :depictio-formkit-number:{ .dp-card } **Card** (samples with a result) | `nextclade` | **Card title** `Samples with a Nextclade result`; **Select your column** `sample`; aggregation **Count**; under **Breakdown**, **Multi-metric style** `Top-N bars`, **Breakdown column** `qc.overallStatus`, **Top N** 3 |
+    | :octicons-table-24:{ .dp-table } **Table** (full width) | `nextclade` | In **Columns visibility**, keep `sample`, `clade`, `qc.overallScore` and `qc.overallStatus` |
     | :material-chart-box:{ .dp-figure } **Figure** | `variants` | **Scatter Plot**; **X axis** `POS`; **Y axis** `AF`; **Color by** `EFFECT`; **Hover title** `SAMPLE` |
     | :depictio-multiqc:{ .dp-multiqc } **MultiQC** | `multiqc` | **Module** `fastp`; **Plot** `Filtered Reads` |
 
-3. Without a filter the card reads **48**. In the **Filters** panel on the left, pick a site in **Select on site**: the card, the table, the figure and the MultiQC component all follow.
+3. Place the two filters and the two cards on the top row, the table on a row of its own across the full width, then the figure and the MultiQC plot side by side. Click **Save**.
+4. Without a filter, the first card reads **48** and the second **44**. In the **Filters** panel, pick a site in **Select on site**, or move the **ct_value** range: both cards, the table, the figure and the MultiQC plot follow.
 
-The filter reads a column of `samplesheet`, and each link starts there: that is how it reaches `nextclade`, `variants` and `multiqc`, none of which has a `site` column. Links go one way: a filter on `variants` would not narrow `samplesheet`.
+Each card shows several metrics: the count is the large number, and the **Top-N bars** under it split it by `site` (first card) or by `qc.overallStatus` (second card). Read the two counts together: the first minus the second is the number of samples that failed Nextclade, 4 here.
 
-<!-- SHOT: pb_vr_7: the finished dashboard: the site filter, the Samples card, the nextclade table, the POS/AF scatter, the MultiQC general stats -->
+Both filters read a column of `samplesheet`, and each link starts there: that is how they reach `nextclade`, `variants` and `multiqc`, none of which has a `site` or a `ct_value` column. Links go one way: a filter on `variants` would not narrow `samplesheet`.
+
+![The dashboard Viralrecon runs: the site filter, the Samples card at 48, the nextclade table, the variants scatter plot and the fastp Filtered Reads plot](../../images/tutorials/workshop-cli/ep1vr_8_dashboard.jpg){ .ws-shot }
 
 !!! challenge "Challenge: the samples that failed"
-    Pick **Grenoble**. The **Samples** card reads 18, but the `nextclade` table lists fewer rows: how many Grenoble samples failed Nextclade, and of the others, how many read `bad` in `qc.overallStatus`? How many variants does the figure draw, and which effect is the most frequent? Then pick **Hinxton**: how many samples failed there?
+    Pick **Grenoble**. The first card reads 18, the second fewer: how many Grenoble samples failed Nextclade, and how many of the others read `bad`? How many variants does the figure draw, and which effect is the most frequent? Then pick **Hinxton**: how many samples failed there?
 
     ??? solution "Solution"
-        **Grenoble** has 18 samples and the table lists **17**: **1** sample failed, `SAMPLE_26` (in `run_2026-11-10`): it is in `samplesheet`, so the card counts it, but it has no Nextclade file and no variants. Of the 17 others, **3** read `bad` (`SAMPLE_09`, `SAMPLE_13` and `SAMPLE_19`), 2 `mediocre` and 12 `good`. The figure draws **544** variants, **365** of them `missense_variant`, the most frequent effect. **Hinxton** has 15 samples and the table lists **13**: **2** failed, `SAMPLE_23` and `SAMPLE_39`. (The fourth failed sample, `SAMPLE_22`, is in Heidelberg.)
+        **Grenoble**: 18 samples, 17 in the table, so **1** failed: `SAMPLE_26`. It is in `samplesheet`, so the first card counts it, but it has no Nextclade file and no variants. Of the 17 others, **3** read `bad`, 2 `mediocre` and 12 `good`: the second card shows it. The figure draws **544** variants, **365** of them `missense_variant`. **Hinxton**: 15 samples, 13 in the table, so **2** failed: `SAMPLE_23` and `SAMPLE_39`. (The fourth failed sample, `SAMPLE_22`, is in Heidelberg.)
 
-        <!-- SHOT: pb_vr_8: the dashboard filtered on Grenoble: card 18, the table with 17 rows, 544 points in the scatter -->
-
-!!! callout "Why a project file and not a template?"
-    A **project file** points at **this folder**, with its real paths: it describes one project. A **template** is a project **plus its dashboards**, written once for a pipeline and reusable on any run of it: `depictio ingest <folder>` picks the right one. Episode 2 does that on a full run, with the template that ships with Depictio.
+        ![The dashboard filtered on Grenoble: the card reads 18, the table 17 rows, and the two figures follow](../../images/tutorials/workshop-cli/ep1vr_9_grenoble.jpg){ .ws-shot }
 
 !!! keypoints "Key points"
     - `depictio project-builder <folder>` serves the builder where the files are: nothing leaves your machine until `depictio ingest`.
@@ -172,6 +189,18 @@ The filter reads a column of `samplesheet`, and each link starts there: that is 
     - A **wildcard** (`{sample}`) turns part of a file name into a column, so that a **link** can match it.
     - **Links** go one way: a filter on `samplesheet` narrows the collections its links point to.
     - The builder writes a **project file**; `depictio ingest --project-config-path` creates the project from it.
+
+??? note "Optional · Compare with a ready-made dashboard"
+    Once you have built your own, import ours and compare. [`viralrecon-runs-dashboard.yaml`](viralrecon-runs-dashboard.yaml) describes the same seven components. Download it into `~/depictio-workshop`, then run the commands below. The project ID is the last part of your project's address, `…/projects/<ID>`.
+
+    ```console
+    $ cd ~/depictio-workshop
+    $ curl -L -O https://depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/viralrecon-runs-dashboard.yaml
+    $ depictio dashboard import viralrecon-runs-dashboard.yaml --project <ID>
+    ✓ Dashboard imported successfully!
+    ```
+
+    `import` checks the file, then creates a dashboard titled *Viralrecon runs, reference* in your project, next to yours. It reads your data collections by name (`samplesheet`, `nextclade`, `variants`, `multiqc`), so it needs the names of step 3. A dashboard with the same title is refused unless you add `--overwrite`.
 
 ??? note "Bonus · Read the project file the builder wrote"
     Open `~/depictio-workshop/viralrecon-runs/project.yaml` in the editor. Here it is, shortened (yours may differ in its regular expressions, not in its shape):
@@ -192,21 +221,24 @@ The filter reads a column of `samplesheet`, and each link starts there: that is 
       - data_collection_tag: nextclade [[3]]
         config:
           type: Table
+          metatype: Aggregate
           scan:
             mode: recursive
             scan_parameters:
               regex_config:
-                pattern: ^run_[^/]+/variants/ivar/consensus/bcftools/nextclade/{sample}\.csv$ [[3]]
+                pattern: ^variants/ivar/consensus/bcftools/nextclade/{sample}\.csv$ [[3]]
                 wildcards:
                 - name: sample
-                  wildcard_regex: '[^/]+'
+                  wildcard_regex: '[^/]+?'
           dc_specific_properties:
+            format: csv
             polars_kwargs:
               separator: ; [[3]]
     links:
     - source_dc_tag: samplesheet [[4]]
       source_column: sample
       target_dc_tag: nextclade
+      target_type: table
       link_config:
         resolver: direct [[4]]
         target_field: sample
@@ -216,17 +248,6 @@ The filter reads a column of `samplesheet`, and each link starts there: that is 
     2. **The runs**: each folder under the location whose name matches `runs_regex` is a run.
     3. **A collection**: its tag, the pattern of its files with the `{sample}` wildcard, and the `;` separator.
     4. **A link** from `samplesheet.sample` to the column `sample` of `nextclade`.
-
-    **Exercise.** Which lines make the column `sample` of `nextclade`, and which make the link find it?
-
-    ??? solution "Solution"
-        The `{sample}` in the `pattern`, with its entry under `wildcards`, makes the column. The link names it in `target_field: sample`, and `resolver: direct` compares the values as they are.
-
-??? note "Bonus · A second figure: the allele frequencies"
-    Add a **Figure** on `variants`: **Box Plot**, **X axis** `SAMPLE`, **Y axis** `AF`. Which sample has the lowest median allele frequency?
-
-    ??? solution "Solution"
-        `SAMPLE_01`, with a median of about **0.64**, from only 2 variants; `SAMPLE_13` follows with 0.76 (2 variants too). Every other sample is at 0.94 (`SAMPLE_31`) or 1.0: its variants are fixed. Both `SAMPLE_01` and `SAMPLE_13` read `bad` in the `nextclade` table.
 
 <div class="ws-next ws-pn" markdown>
 [<span class="ws-k">Previous</span><span class="ws-t">0. Setup</span>](setup.md){ .ws-prev .ws-ep0 }

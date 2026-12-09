@@ -7,7 +7,7 @@ glightbox: true
 # 2. Make your own copy and edit it
 
 <div class="ws-strip" markdown>
-[**0** Setup](get-started.md){ .ws-ep0 } [**1** Read](view.md){ .ws-ep1 } [**2** Edit](edit-your-copy.md){ .ws-ep2 .ws-here } [**3** From a run](from-nf-core-run.md){ .ws-ep3 } [**4** Showcases](showcases.md){ .ws-ep6 } [**+** From files](from-a-file.md){ .ws-ep4 }
+[**0** Setup](get-started.md){ .ws-ep0 } [**1** Read](view.md){ .ws-ep1 } [**2** Edit](edit-your-copy.md){ .ws-ep2 .ws-here } [**3** Create](from-nf-core-run.md){ .ws-ep3 } [**4** Showcases](showcases.md){ .ws-ep6 } [**+** From files](from-a-file.md){ .ws-ep4 }
 </div>
 
 <div class="ws-meta ws-ep2" markdown>
@@ -154,55 +154,40 @@ Click **Save** in the bottom toolbar. Every save is kept as a version of your da
     Click **Save** to keep it.
 
 ??? note "Bonus · The same figure as code (Python, optional)"
-    **Goal:** build a richer figure with clicks, then read it as one call of Plotly Express.
+    **Goal:** read the figure of Step 3 as one call of Plotly Express.
 
-    ### :material-chart-scatter-plot: A richer figure
-
-    1. Click **+**, **Component**, **New component** and **Figure**. Pick `ancombc_results`, then **Next Step**.
-    2. Set **X axis** to `lfc`, **Y axis** to `neg_log10_qval` and **Color by** to `contrast`. Stay in **UI Mode**.
-    3. Open **Styling & Layout**. Set **Hover title** to `Phylum`. In **Hover fields**, pick `q_val` and `Kingdom`.
-    4. Open **Advanced Options**. Set **Facet columns by** to `contrast`.
-    5. Open **Scatter Plot Options**. Set **Size by** to `se` (the standard error of the log fold change).
-
-    You get one panel per contrast, and a bigger dot where the estimate is less sure. Point at a dot: the tooltip shows the phylum, then `contrast`, `lfc`, `neg_log10_qval`, `se`, `q_val` and `Kingdom`.
-
-    ![The figure in three panels, one per contrast, with dots sized by se and a tooltip on a dot: the phylum Bdellovibrionota_B and its values](../../images/tutorials/workshop/ep2_bonus_code_result.webp){ .ws-shot }
-
-    ### :material-code-braces: Read it as code
-
-    1. Above the form, click **Code Mode**. Depictio wrote your settings as Python:
+    1. Build the figure of Step 3 again, up to the **Marginal X** setting, but do not click **Create component**. Above the form, click **Code Mode**. Depictio wrote your settings as Python:
 
         ```python
-        fig = px.scatter(df, x="lfc", y="neg_log10_qval", color="contrast",
-                         hover_name="Phylum", hover_data=["q_val", "Kingdom"],
-                         facet_col="contrast", size="se")
+        fig = px.scatter(df, x="observed_features", y="shannon", color="habitat",
+                         hover_name="sample_id", marginal_x="box")
         ```
 
-        ![Code Mode with the figure written as one px.scatter call](../../images/tutorials/workshop/ep2_bonus_code_editor.webp){ .ws-shot }
+    2. Read it. `px.scatter` draws the dots, and `df` is your data collection. **X axis** became `x`, **Y axis** `y`, **Color by** `color`, **Hover title** `hover_name` and **Marginal X** `marginal_x`.
+    3. Click **Execute Code**: the figure is the one you built with clicks.
 
-    2. Read it. `px.scatter` draws the dots, and `df` is your data collection. **Hover title** became `hover_name`, **Hover fields** became `hover_data`, **Facet columns by** became `facet_col` and **Size by** became `size`.
-    3. Click **Execute Code** to run it. Code runs on the server, and only for **editors** of the project. If you are a viewer, you see this message instead, and your UI Mode figure is not affected:
+        ![Code Mode: the figure of Step 3 written as one px.scatter call, and the same figure on the right](../../images/tutorials/workshop/ep2_bonus_code_same.webp){ .ws-shot }
+
+    4. Code runs on the server, and only for **editors** of the project. If you are a viewer, you see this message instead, and your UI Mode figure is not affected:
 
         ![Execute Code as a viewer: Running figure code requires editor rights on this project](../../images/tutorials/workshop/ep2_bonus_code_error.webp){ .ws-shot }
 
     **Good to know:** Depictio writes the code the first time you open **Code Mode** on a figure. Set the options first, then switch. A later change in **UI Mode** does not rewrite code you already have.
 
     !!! challenge "Challenge (optional): two more arguments"
-        Make a new figure with `lfc`, `neg_log10_qval` and `contrast` like above. In **Styling & Layout**, write a **Title** and set an **Opacity** of 0.6, then open **Code Mode**. Which two arguments did Depictio add?
+        Make a new figure with `observed_features`, `shannon` and `habitat`. In **Styling & Layout**, write a **Title** and set an **Opacity** of 0.6, then open **Code Mode**. Which two arguments did Depictio add?
 
         ??? solution "Solution"
             `title` and `opacity`:
 
             ```python
-            fig = px.scatter(df, x="lfc", y="neg_log10_qval", color="contrast",
-                             title="Differential abundance by habitat", opacity=0.6)
+            fig = px.scatter(df, x="observed_features", y="shannon", color="habitat",
+                             title="Diversity by habitat", opacity=0.6)
             ```
 
-            ![Code Mode with title and opacity added to the px.scatter call](../../images/tutorials/workshop/ep2_bonus_code_chal_code.webp){ .ws-shot }
+            The figure has a heading, and the dots are a little see-through:
 
-            The figure has a heading, and the dots are a little see-through where they overlap:
-
-            ![The figure with the title Differential abundance by habitat and see-through dots](../../images/tutorials/workshop/ep2_bonus_code_chal_result.webp){ .ws-shot }
+            ![Code Mode with title and opacity added to the px.scatter call, and the figure with its title](../../images/tutorials/workshop/ep2_bonus_code_chal.webp){ .ws-shot }
 
 <div class="ws-next ws-pn" markdown>
 [<span class="ws-k">Previous</span><span class="ws-t">1. Read a shared dashboard</span>](view.md){ .ws-prev .ws-ep1 }

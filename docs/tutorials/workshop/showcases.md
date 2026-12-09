@@ -7,7 +7,7 @@ glightbox: true
 # 4. Showcases
 
 <div class="ws-strip" markdown>
-[**0** Setup](get-started.md){ .ws-ep0 } [**1** Read](view.md){ .ws-ep1 } [**2** Edit](edit-your-copy.md){ .ws-ep2 } [**3** From a run](from-nf-core-run.md){ .ws-ep3 } [**4** Showcases](showcases.md){ .ws-ep6 .ws-here } [**+** From files](from-a-file.md){ .ws-ep4 }
+[**0** Setup](get-started.md){ .ws-ep0 } [**1** Read](view.md){ .ws-ep1 } [**2** Edit](edit-your-copy.md){ .ws-ep2 } [**3** Create](from-nf-core-run.md){ .ws-ep3 } [**4** Showcases](showcases.md){ .ws-ep6 .ws-here } [**+** From files](from-a-file.md){ .ws-ep4 }
 </div>
 
 <div class="ws-meta ws-ep6" markdown>
@@ -25,7 +25,7 @@ glightbox: true
     - Find a showcase dashboard and explore its tabs.
     - Spot the advanced components: genome browser, 3D structure, map.
 
-In episode 3 you built the dashboard of one pipeline, nf-core/ampliseq, from its template. Depictio has a template for **42 nf-core pipelines**, and the **showcases** server shows what each one gives you: a dashboard per pipeline, built on a test run. The instructor gives a short tour first, then you explore on your own.
+The server **showcases.depictio.embl.org** holds a dashboard for each of the **42 nf-core pipeline templates**, built on a test run. In episode 3 you built the one of nf-core/ampliseq from its template. You are a **reader** again: nothing to build, only to explore. The instructor gives a short tour first, then you explore on your own.
 
 ## :material-view-gallery-outline: Hands-on 4 · Explore a showcase { #showcases }
 

@@ -201,6 +201,9 @@
 .md-typeset .ws-next p { display: grid; grid-template-columns: minmax(11rem, 1fr) minmax(0, 2fr); gap: .8rem; margin: 0; }
 .md-typeset .ws-next.ws-links p { grid-template-columns: 1fr 1fr; }
 .md-typeset .ws-next.ws-links a.ws-go { grid-column: 1 / -1; grid-row: 1; }
+/* A lone next card (no previous page) sits in the right column, where "Next" is on every other page. */
+.md-typeset .ws-next.ws-links a.ws-go:only-child,
+.md-typeset .ws-next a.ws-go:only-child { grid-column: 2; grid-row: 1; }
 .md-typeset .ws-next a {
   position: relative; display: flex; flex-direction: column; justify-content: center; gap: .15rem; min-height: 4.2rem;
   padding: .75rem 1rem .75rem 3.1rem; border-radius: 12px; overflow-wrap: normal; word-break: normal; hyphens: none; text-decoration: none;

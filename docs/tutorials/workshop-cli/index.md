@@ -50,13 +50,13 @@ glightbox: true
 
     <span class="ws-role">Your nf-core/viralrecon dashboard · in the browser</span>
 
-    How do I comment on a figure, go back to a version, share the project, and hand the dashboard over as a file?
+    How do I comment on a figure, go back to a version, share the project, and, optionally, hand the dashboard over as a file?
 
 -   <span class="ws-num">+</span> **[Going further](going-further.md)**
 
     ---
 
-    <span class="ws-role">Optional · A project file by hand, a new run, a dashboard as code</span>
+    <span class="ws-role">Optional · Where to read more in the documentation</span>
 
     What else can the command line do?
 

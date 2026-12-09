@@ -1,4 +1,6 @@
 ---
+search:
+  exclude: true
 glightbox: true
 title: "A dashboard as code"
 description: "Export a Depictio dashboard to YAML, change it, check it with validate, and import it back."

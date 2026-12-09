@@ -1,4 +1,6 @@
 ---
+search:
+  exclude: true
 glightbox: true
 title: "A project file by hand"
 description: "Read and edit the project.yaml the Project Builder wrote for the viralrecon runs, check it with a dry run, and refresh the project with --update-config."

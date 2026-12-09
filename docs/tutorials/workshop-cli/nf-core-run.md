@@ -26,10 +26,7 @@ description: "Turn an nf-core/viralrecon results folder into a Depictio project 
     - Dry-run a run folder: the CLI finds the pipeline and its template.
     - Ingest the run into a project of your own, and open its dashboard.
 
-In episode 1 you described a folder yourself, click by click, and the builder wrote a project file. For a pipeline Depictio knows, a **template** brings the project **and its dashboards**: the CLI recognises the pipeline and its version from the results folder, and no project file is needed. The run here is **nf-core/viralrecon 3.0.0**: SARS-CoV-2 genomes from amplicon reads, three samples.
-
-![A project file or a template. Episode 1: your folder, the project.yaml you wrote with the builder, four data collections, an empty dashboard you build. Episode 2: a run folder, recognised, and a template made of a project, recipes and a dashboard; it gives fifteen data collections and a dashboard of eight tabs.](../../images/tutorials/workshop-cli/diagrams/project-vs-template_light.png#only-light){ .ws-diagram }
-![A project file or a template. Episode 1: your folder, the project.yaml you wrote with the builder, four data collections, an empty dashboard you build. Episode 2: a run folder, recognised, and a template made of a project, recipes and a dashboard; it gives fifteen data collections and a dashboard of eight tabs.](../../images/tutorials/workshop-cli/diagrams/project-vs-template_dark.png#only-dark){ .ws-diagram }
+In episode 1 a project file described one folder, and you built its dashboard. For a pipeline Depictio knows, a **template** brings the project **and its dashboards**, for any run of that pipeline version: the CLI recognises the pipeline and its version from the results folder, and no project file is needed (see the [diagram](project-builder.md)). The run here is **nf-core/viralrecon 3.0.0**: SARS-CoV-2 genomes from amplicon reads, three samples.
 
 Every command runs in `~/depictio-workshop`, with the environment of [Setup](setup.md) active.
 
@@ -54,24 +51,28 @@ Then ask the CLI what it knows about one tool of the run, **Pangolin**, which na
 
 ```console
 $ depictio catalog info pangolin
-Pangolin  (pangolin)
-  Assigns SARS-CoV-2 genomes to global outbreak lineages.
-  homepage:  https://github.com/cov-lineages/pangolin
-  bio.tools: https://bio.tools/pangolin_cov-lineages
-  nf-core:   https://github.com/nf-core/modules/tree/master/modules/nf-core/pangolin/run
+Pangolin (pangolin)  v1.1.1
+Assigns SARS-CoV-2 genomes to global outbreak lineages.
+homepage · bio.tools · nf-core module
+catalog: https://depictio.github.io/depictio-catalog/v1.24.7/#tool=pangolin
 
-  ── pangolin_report
-     Per-sample PANGO lineage report.
-     keyword: run
-     find:    {'filename': '*.pangolin.csv', 'path_glob_alt': []}
-     recipe:  pangolin/pangolin_lineages.py
-     render:  figure
-     render:  table
-     render:  card
-     render:  card
+pangolin_report — Per-sample PANGO lineage report.
+Files        files named *.pangolin.csv
+Built by     recipe pangolin/pangolin_lineages.py
+Columns (8)  sample:String  lineage:String  conflict:Float64  ambiguity_score:Float64
+             scorpio_call:String  scorpio_support:Float64  pangolin_version:String  qc_status:String
+             from the recipe
+Renders (4)
+  figure  bar (count)  "Lineage calls by QC status"  count by lineage, color=qc_status
+  table   ·            "Lineage report"              all columns
+  card    ·            "Lineages found"              nunique(lineage) +count · top_n by lineage
+  card    ·            "Sequences by QC status"      count(qc_status) +nunique · donut by qc_status
+Source   https://github.com/depictio/depictio/blob/v1.24.7/depictio/catalog/pangolin/pangolin_lineages.py
+Preview  depictio catalog preview pangolin_report
+         https://depictio.github.io/depictio-catalog/v1.24.7/#output=pangolin_report
 ```
 
-The catalog says which file of a run Depictio looks for (`*.pangolin.csv`), the script that turns it into a table (`recipe`), and the components it can draw from it (`render`). A template is a set of such outputs, one per tool of the pipeline.
+The catalog says which files of a run Depictio looks for (**Files**: `*.pangolin.csv`), the recipe that turns them into a table and its columns (**Built by**, **Columns**), and what it draws from that table (**Renders**). The **Preview** lines open those components in your browser. A template is a set of such outputs, one per tool of the pipeline.
 
 ## :material-folder-download-outline: Step 2: get the run { #get-the-run }
 
@@ -742,12 +743,6 @@ Open the **Project** link: the pipeline and its version, the run `run_1`, the 15
 Open the **nf-core/viralrecon** dashboard: eight tabs, from the quality of the run to the lineage of each sample. You work on it in episode 3.
 
 ![The nf-core/viralrecon dashboard: the Overview tab, with the run, the six steps of the pipeline and the key figures](../../images/tutorials/workshop-cli/ep2vr_overview.jpg){ .ws-shot }
-
-!!! question "Check your understanding"
-    You ran the same command twice, with and without `--dry-run`. What did the first one change on the server, and what did the second one create?
-
-    ??? solution "Answer"
-        The dry run changed nothing: it checks the same steps and sends nothing. The ingestion created the project `yourname-viralrecon`, wrote its 15 tables to the server's storage, and created its dashboard. Your files stay in `~/depictio-workshop/viralrecon`.
 
 !!! keypoints "Key points"
     - `depictio ingest <folder>` detects the pipeline and its version, and picks the template: no project file to write.
