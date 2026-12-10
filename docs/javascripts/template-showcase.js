@@ -3,6 +3,12 @@
    Illumina and Nanopore, the variantbenchmarking categories) get one button per
    run; a click repoints the iframe and the Open link.
 
+   The version dropdown (template-version.js) can name a dashboard per version
+   with data-showcase on an <option>, as a full URL or a bare dashboard id. The
+   frame, the Open link and the label follow the selected version. A version
+   without one keeps the dashboard on screen and the label says which version
+   that dashboard shows. Pages without data-showcase are left untouched.
+
    navigation.instant is on, so the wiring runs on every page swap through
    document$ rather than once on DOMContentLoaded.
 
@@ -10,6 +16,11 @@
    page's first dashboard screenshot. The probe loads the viewer's favicon: an
    image request needs no CORS, and an error page fails it like a dead host. */
 const PROBE_TIMEOUT_MS = 8000;
+const SHOWCASE_BASE = 'https://showcases.depictio.embl.org/dashboard/';
+const LABEL = 'Live showcase';
+
+// data-showcase is a full URL or a dashboard id.
+const showcaseUrl = (value) => (/^https?:\/\//.test(value) ? value : SHOWCASE_BASE + value);
 
 function probeShowcase(src) {
   return new Promise((resolve) => {
@@ -43,10 +54,51 @@ function showScreenshot(box, frame) {
   box.querySelector('.tpl-showcase-label').textContent = 'Showcase offline, screenshot';
 }
 
+// Keeps the frame, the Open link and the label in step with the version select.
+function followVersion(box, frame, open, select) {
+  const options = Array.from(select.options).filter((opt) => opt.dataset.showcase);
+  if (!options.length) return;
+  const label = box.querySelector('.tpl-showcase-label');
+  const name = (box.querySelector('.tpl-showcase-meta')?.textContent || '')
+    .split(',')[0]
+    .trim()
+    .split('/')
+    .pop();
+  const urlOf = (opt) => showcaseUrl(opt.dataset.showcase);
+
+  // The version whose dashboard is on screen, if the frame shows one of them
+  // (a scenario picked with the run buttons is none).
+  const shownVersion = () => options.find((opt) => urlOf(opt) === frame.src)?.value;
+
+  const update = () => {
+    if (box.classList.contains('is-offline')) return;
+    const opt = select.selectedOptions[0];
+    if (opt?.dataset.showcase) {
+      const src = urlOf(opt);
+      if (frame.src !== src) {
+        frame.src = src;
+        // A pinned dashboard replaces any scenario picked with the run buttons.
+        box.querySelectorAll('.tpl-showcase-run').forEach((b) => b.classList.remove('is-active'));
+      }
+      open.href = src;
+      label.textContent = `${LABEL} \u00b7 ${name} ${opt.value}`;
+    } else {
+      const shown = shownVersion();
+      label.textContent = shown ? `${LABEL} \u00b7 shows ${shown}` : LABEL;
+    }
+  };
+
+  select.addEventListener('change', update);
+  update();
+}
+
 function initTemplateShowcase() {
+  const select = document.querySelector('.tpl-version-select');
   document.querySelectorAll('.tpl-showcase').forEach((box) => {
     const frame = box.querySelector('.tpl-showcase-frame');
     const open = box.querySelector('.tpl-showcase-open');
+    if (select) followVersion(box, frame, open, select);
+    // After followVersion: the probe must use the src in effect now.
     probeShowcase(frame.src).then((ok) => ok || showScreenshot(box, frame));
     box.querySelectorAll('.tpl-showcase-run').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -54,6 +106,10 @@ function initTemplateShowcase() {
         btn.classList.add('is-active');
         frame.src = btn.dataset.src;
         open.href = btn.dataset.src;
+        // The label named a version's dashboard; the scenario is another one.
+        if (!box.classList.contains('is-offline')) {
+          box.querySelector('.tpl-showcase-label').textContent = LABEL;
+        }
       });
     });
   });
