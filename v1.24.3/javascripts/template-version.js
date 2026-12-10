@@ -4,8 +4,14 @@
    and hides the table-of-contents entries belonging to the others, so the
    contents match what is on screen.
 
+   The selected version is carried by the URL as ?version=<value>, read on load
+   and rewritten on every change, so a link shares the version. The value is
+   checked against the dropdown's own options; an unknown one is ignored.
+   template-showcase.js follows the same select for the live dashboard.
+
    navigation.instant is on, so the wiring runs on every page swap through
    document$ rather than once on DOMContentLoaded. */
+const VERSION_PARAM = 'version';
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 // ISO date (YYYY-MM-DD) to "4 Nov 2026", without a Date object so the zone cannot shift the day.
 const formatDate = (iso) => {
@@ -82,7 +88,21 @@ function initTemplateVersionPicker() {
     });
   };
 
-  select.addEventListener('change', apply);
+  // Pre-select the version named by the URL. Runs before template-showcase.js
+  // reads the select (scripts subscribe to document$ in mkdocs.yml order).
+  const wanted = new URLSearchParams(location.search).get(VERSION_PARAM);
+  if (wanted && Array.from(select.options).some((opt) => opt.value === wanted)) {
+    select.value = wanted;
+  }
+
+  select.addEventListener('change', () => {
+    apply();
+    // replaceState, never location.search: no reload and no history entry.
+    // The hash is kept so a table-of-contents anchor survives.
+    const url = new URL(location.href);
+    url.searchParams.set(VERSION_PARAM, select.value);
+    history.replaceState(history.state, '', url);
+  });
   apply();
 }
 
