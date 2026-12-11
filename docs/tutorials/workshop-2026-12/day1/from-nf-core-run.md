@@ -35,16 +35,16 @@ A **run** is one execution of a pipeline. You rebuild the project you read in ep
 2. Give it **your own name**: names are unique on the server.
 3. Click **Add data**. The expand icon **⛶**, at the top right of the dialog, gives it the whole window.
 
-![New project: the name (2) and Add data (3)](../../images/tutorials/workshop/ep3_name.webp){ .ws-shot }
+![New project: the name (2) and Add data (3)](../../../images/tutorials/workshop/ep3_name.webp){ .ws-shot }
 
 ## :material-folder-search-outline: Step 2: point at the run
 
 In **Your data**, use **Read in place**: the run stays in its bucket and nothing is uploaded. Depictio still keeps its own copy of the tables it needs.
 
-The run is in a public S3 bucket, the first line of the diagram below. The other sources are in [Remote data](../../usage/projects/remote-data.md#which-way-to-use).
+The run is in a public S3 bucket, the first line of the diagram below. The other sources are in [Remote data](../../../usage/projects/remote-data.md#which-way-to-use).
 
-![Where can Depictio read from: an S3 bucket (public, allowed by the admin, or private with its keys in the project settings) and a file on the web (one table) are read in place, with nothing to upload, but their tables are still copied into Depictio (the web file is fetched once at ingestion); files on your computer are uploaded, copied into Depictio. Depictio copies the tables (Delta Lake) and the MultiQC data (Parquet) in its own storage, and the dashboards read from there; changes at the source show only when the project is ingested again. Genome-browser files on S3 or the web are the exception: they are read in place, not copied. From the terminal, Day 2, the CLI reads a folder where it is and sends Depictio the tables, which it stores.](../../images/tutorials/workshop/diagrams/read-from_light.png#only-light){ .ws-diagram }
-![Where can Depictio read from: an S3 bucket (public, allowed by the admin, or private with its keys in the project settings) and a file on the web (one table) are read in place, with nothing to upload, but their tables are still copied into Depictio (the web file is fetched once at ingestion); files on your computer are uploaded, copied into Depictio. Depictio copies the tables (Delta Lake) and the MultiQC data (Parquet) in its own storage, and the dashboards read from there; changes at the source show only when the project is ingested again. Genome-browser files on S3 or the web are the exception: they are read in place, not copied. From the terminal, Day 2, the CLI reads a folder where it is and sends Depictio the tables, which it stores.](../../images/tutorials/workshop/diagrams/read-from_dark.png#only-dark){ .ws-diagram }
+![Where can Depictio read from: an S3 bucket (public, allowed by the admin, or private with its keys in the project settings) and a file on the web (one table) are read in place, with nothing to upload, but their tables are still copied into Depictio (the web file is fetched once at ingestion); files on your computer are uploaded, copied into Depictio. Depictio copies the tables (Delta Lake) and the MultiQC data (Parquet) in its own storage, and the dashboards read from there; changes at the source show only when the project is ingested again. Genome-browser files on S3 or the web are the exception: they are read in place, not copied. From the terminal, Day 2, the CLI reads a folder where it is and sends Depictio the tables, which it stores.](../../../images/tutorials/workshop/diagrams/read-from_light.png#only-light){ .ws-diagram }
+![Where can Depictio read from: an S3 bucket (public, allowed by the admin, or private with its keys in the project settings) and a file on the web (one table) are read in place, with nothing to upload, but their tables are still copied into Depictio (the web file is fetched once at ingestion); files on your computer are uploaded, copied into Depictio. Depictio copies the tables (Delta Lake) and the MultiQC data (Parquet) in its own storage, and the dashboards read from there; changes at the source show only when the project is ingested again. Genome-browser files on S3 or the web are the exception: they are read in place, not copied. From the terminal, Day 2, the CLI reads a folder where it is and sends Depictio the tables, which it stores.](../../../images/tutorials/workshop/diagrams/read-from_dark.png#only-dark){ .ws-diagram }
 
 1. Under **Read in place**, open the tab **Folder or bucket** and paste the address of the run, as given, with no `/` at the end:
 
@@ -53,17 +53,17 @@ The run is in a public S3 bucket, the first line of the diagram below. The other
     ```
 
     nf-core runs each release of a pipeline on a test dataset and keeps the results in the public bucket `nf-core-awsmegatests`. This folder is the ampliseq 2.18.0 run.
-2. Look at **How should Depictio read this folder?**. Depictio has found the **Pipeline template**, nf-core/ampliseq 2.18.0, in the `pipeline_info/` folder of the run. Leave **Only the … found** selected: Depictio reads what this run contains. What a template is: [Pipeline templates](../../usage/projects/templates.md).
+2. Look at **How should Depictio read this folder?**. Depictio has found the **Pipeline template**, nf-core/ampliseq 2.18.0, in the `pipeline_info/` folder of the run. Leave **Only the … found** selected: Depictio reads what this run contains. What a template is: [Pipeline templates](../../../usage/projects/templates.md).
 3. Open **More pipeline settings**. The run only holds a basic sample sheet (5 columns). **Metadata file** replaces it with a richer table, that adds the habitat, the sampling date and place and the CTD measurements. Paste its address, a file of the [Depictio repository](https://github.com/depictio/depictio/blob/main/depictio/projects/nf-core/ampliseq/3.1.0/input/Metadata_full.tsv){target=_blank}:
 
     ```text
     https://raw.githubusercontent.com/depictio/depictio/main/depictio/projects/nf-core/ampliseq/3.1.0/input/Metadata_full.tsv
     ```
 
-    The template then groups the samples by its `habitat` column. If you leave **Metadata file** empty, set **Group column** to `habitat`: otherwise Depictio groups by `name` and finds 22 collections instead of 23. The other settings are described in [From a run folder](../../usage/projects/remote-data.md#from-a-run-folder).
+    The template then groups the samples by its `habitat` column. If you leave **Metadata file** empty, set **Group column** to `habitat`: otherwise Depictio groups by `name` and finds 22 collections instead of 23. The other settings are described in [From a run folder](../../../usage/projects/remote-data.md#from-a-run-folder).
 4. Click **Next**. It can take a few seconds: wait for the page to change.
 
-![More pipeline settings: Metadata file set to the address of Metadata_full.tsv; Group column left empty](../../images/tutorials/workshop/ep3_v124_metadatafile.webp){ .ws-shot }
+![More pipeline settings: Metadata file set to the address of Metadata_full.tsv; Group column left empty](../../../images/tutorials/workshop/ep3_v124_metadatafile.webp){ .ws-shot }
 
 ## :material-clipboard-check-outline: Step 3: check, create, open
 
@@ -72,7 +72,7 @@ The run is in a public S3 bucket, the first line of the diagram below. The other
 3. Click **Create Project**. Nothing is created before this click.
 4. The ingestion takes about 30 seconds. When it is done, open your project from **Projects**, then its dashboard: it has 7 tabs.
 
-![What Depictio found: the checks for nf-core/ampliseq 2.18.0, with Exact match (screenshot taken with Group column empty: 22 collections found; with habitat you get 23)](../../images/tutorials/workshop/ep3_v124_checks.webp){ .ws-shot }
+![What Depictio found: the checks for nf-core/ampliseq 2.18.0, with Exact match (screenshot taken with Group column empty: 22 collections found; with habitat you get 23)](../../../images/tutorials/workshop/ep3_v124_checks.webp){ .ws-shot }
 
 !!! question "Check your understanding"
     Which pipeline and version did Depictio find? How many collections? What does the **Tasks** line say?
@@ -92,7 +92,7 @@ Open **Projects** and click the name of your project. The page has a summary at 
 2. Further down the page, open the collapsible section **Cross-DC links**: `metadata` sits in the middle, linked to the other collections. This is why one filter reached every tab in episode 1.
 3. Open **Activity**: the last ingestion, with the template found and the collections it expected.
 
-Each view is described in [Projects](../../usage/projects/guide.md).
+Each view is described in [Projects](../../../usage/projects/guide.md).
 
 !!! challenge "Challenge: what was created?"
     Open your project from **Projects**. How many data collections does it hold, and how many links? How many tabs has its dashboard?
@@ -125,7 +125,7 @@ Each view is described in [Projects](../../usage/projects/guide.md).
     1. Under **Upload**, drop `sampling_sites.tsv` on **Drop files or folders here**. The file is listed as *Table, TSV* with *Geomap: latitude / longitude*: Depictio recognised the two columns as map coordinates.
     2. In step 3, **What Depictio found** also lists **Files you dropped**: one file, one table, `sampling_sites.tsv` with 6 columns.
 
-    ![Your data: the run location under Read in place, sampling_sites.tsv dropped under Upload, Pipeline template selected, Next at the bottom right](../../images/tutorials/workshop/ep3_v124_run_drop.webp){ .ws-shot }
+    ![Your data: the run location under Read in place, sampling_sites.tsv dropped under Upload, Pipeline template selected, Next at the bottom right](../../../images/tutorials/workshop/ep3_v124_run_drop.webp){ .ws-shot }
 
     ### :material-link-variant: Link your table
 
@@ -136,7 +136,7 @@ Each view is described in [Projects](../../usage/projects/guide.md).
     1. Read the first suggestion: `sampling_sites`, column `ID` to `multiqc_data`. *12 of 12 values found* says that every `ID` has a match, and the preview, opened in the screenshot, shows the matched values side by side.
     2. Click **Link** on that line. The other suggestions go to `alpha_diversity_multi_canonical`, `alpha_rarefaction`, `bray_curtis_canonical` and `embedding_pcoa`: add them if you want.
 
-    ![Project created: Link your tables, five suggestions for sampling_sites, each with a Link button, the first one opened with its preview](../../images/tutorials/workshop/ep3_v124_created_links.webp){ .ws-shot }
+    ![Project created: Link your tables, five suggestions for sampling_sites, each with a Link button, the first one opened with its preview](../../../images/tutorials/workshop/ep3_v124_created_links.webp){ .ws-shot }
 
     Depictio suggests at most 5 links per table. It ranks them by the share of values found, then puts MultiQC first, then sorts by name. That is why `metadata` is not in the list. `metadata` is the sample sheet, and it is the data collection that most other links of the template start from, so it is the one to link to. A filter follows links one after the other, up to three: with `sampling_sites` → `metadata`, a filter on `sampling_sites` reaches `metadata`, then every data collection `metadata` links to. Use **Link it yourself**, at the bottom of **Link your tables**: link `sampling_sites` to `metadata` on `ID`. You can also use **Add link** on the project page later.
 
@@ -148,7 +148,7 @@ Each view is described in [Projects](../../usage/projects/guide.md).
         ??? solution "Solution"
             24 data collections: the 23 of the template, plus `sampling_sites` (23 in all for the run), and 25 if you also added `ena_runs` from its URL. 7 tabs. The links are the 19 of the template, plus one for each link you added. The template's links mostly start from the sample metadata (`metadata`), which is why one filter on Habitat reached every tab in episode 1.
 
-            ![The page of a project with the template's 23 data collections plus sampling_sites and ena_runs: 25 data collections, and its dashboard with 7 tabs](../../images/tutorials/workshop/ep3_bonus_project.webp){ .ws-shot }
+            ![The page of a project with the template's 23 data collections plus sampling_sites and ena_runs: 25 data collections, and its dashboard with 7 tabs](../../../images/tutorials/workshop/ep3_bonus_project.webp){ .ws-shot }
 
 ??? note "Bonus · One table from a URL"
     ### :material-web: One table from a URL
@@ -169,7 +169,7 @@ Each view is described in [Projects](../../usage/projects/guide.md).
     4. The server previews the file: *The server can read filereport*. The address has no table extension (`.csv`, `.tsv`, `.parquet`, `.feather`), so pick **Format**: **TSV**. Set **Name** to `ena_runs`.
     5. Click **Add 1 table**. A message confirms *ena_runs was added from its URL.*
 
-    ![Add data, One file URL: the ENA address, a Name, a Format to pick, and the preview of the file](../../images/tutorials/workshop/ep3_v124_url.webp){ .ws-shot }
+    ![Add data, One file URL: the ENA address, a Name, a Format to pick, and the preview of the file](../../../images/tutorials/workshop/ep3_v124_url.webp){ .ws-shot }
 
     `ena_runs` has six columns: `run_accession`, `sample_title`, `collection_date`, `instrument_model`, `read_count` and `base_count`. The address can be an `https://` or an `s3://` file, in CSV, TSV, Parquet or Feather, gzipped or not. The server accepts any public `https://` host by default. It refuses plain `http://` unless its settings allow it.
 
@@ -179,12 +179,12 @@ Each view is described in [Projects](../../usage/projects/guide.md).
         ??? solution "Solution"
             `run_accession` in `ena_runs` holds the same values as `ID` in `sampling_sites` and `metadata`: the ENA run accessions, such as `SRR10070130`. A link needs a column with the same values on both sides, and this is the one. The link goes one way: choose which of the two should be filtered by the other. `ena_runs` has 24 rows, `sampling_sites` 12. The study has 24 runs in ENA, and this run of the pipeline used 12 of them. All 12 `ID` values are among the 24 `run_accession` values. To count the rows yourself, run `curl -s '<the ENA address>' | tail -n +2 | wc -l`: the header line is skipped.
 
-            ![How Depictio checks a link: the values of the column ID of sampling_sites, matched to the other data collection, 12 of 12 found. The column run_accession of ena_runs would be matched the same way](../../images/tutorials/workshop/ep3_v124_created_links.webp){ .ws-shot }
+            ![How Depictio checks a link: the values of the column ID of sampling_sites, matched to the other data collection, 12 of 12 found. The column run_accession of ena_runs would be matched the same way](../../../images/tutorials/workshop/ep3_v124_created_links.webp){ .ws-shot }
 
 !!! further "Going further"
-    - Create and fill a project, from the browser: [Projects](../../usage/projects/guide.md).
-    - Where data can come from: [Remote data](../../usage/projects/remote-data.md).
-    - The data model: project, data collection, link: [Data model](../../features/data-model.md).
+    - Create and fill a project, from the browser: [Projects](../../../usage/projects/guide.md).
+    - Where data can come from: [Remote data](../../../usage/projects/remote-data.md).
+    - The data model: project, data collection, link: [Data model](../../../features/data-model.md).
 
 <div class="ws-next ws-pn" markdown>
 [<span class="ws-k">Previous</span><span class="ws-t">2. Make your own copy and edit it</span>](edit-your-copy.md){ .ws-prev .ws-ep2 }

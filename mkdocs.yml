@@ -223,6 +223,30 @@ plugins:
       redirect_maps:
         depictio-cli/nextflow-trigger.md: workflows/nextflow/trigger.md
         depictio-cli/nextflow-publish.md: workflows/nextflow/subworkflow.md
+        # Hands-on lessons moved under tutorials/workshop-2026-12/ (day1, day2): earlier links keep working.
+        tutorials/workshop/background.md: tutorials/workshop-2026-12/day1/background.md
+        tutorials/workshop/dashboard-parts.md: tutorials/workshop-2026-12/day1/dashboard-parts.md
+        tutorials/workshop/dashboard-tour.md: tutorials/workshop-2026-12/day1/dashboard-tour.md
+        tutorials/workshop/edit-your-copy.md: tutorials/workshop-2026-12/day1/edit-your-copy.md
+        tutorials/workshop/from-a-file.md: tutorials/workshop-2026-12/day1/from-a-file.md
+        tutorials/workshop/from-nf-core-run.md: tutorials/workshop-2026-12/day1/from-nf-core-run.md
+        tutorials/workshop/get-started.md: tutorials/workshop-2026-12/day1/get-started.md
+        tutorials/workshop/index.md: tutorials/workshop-2026-12/day1/index.md
+        tutorials/workshop/pick-samples.md: tutorials/workshop-2026-12/day1/pick-samples.md
+        tutorials/workshop/project-from-run.md: tutorials/workshop-2026-12/day1/project-from-run.md
+        tutorials/workshop/reference.md: tutorials/workshop-2026-12/day1/reference.md
+        tutorials/workshop/showcases.md: tutorials/workshop-2026-12/day1/showcases.md
+        tutorials/workshop/view.md: tutorials/workshop-2026-12/day1/view.md
+        tutorials/workshop/why-depictio.md: tutorials/workshop-2026-12/day1/why-depictio.md
+        tutorials/workshop-cli/collaborate-and-export.md: tutorials/workshop-2026-12/day2/collaborate-and-export.md
+        tutorials/workshop-cli/dashboard-as-code.md: tutorials/workshop-2026-12/day2/dashboard-as-code.md
+        tutorials/workshop-cli/first-project.md: tutorials/workshop-2026-12/day2/first-project.md
+        tutorials/workshop-cli/going-further.md: tutorials/workshop-2026-12/day2/going-further.md
+        tutorials/workshop-cli/index.md: tutorials/workshop-2026-12/day2/index.md
+        tutorials/workshop-cli/nf-core-run.md: tutorials/workshop-2026-12/day2/nf-core-run.md
+        tutorials/workshop-cli/own-tables.md: tutorials/workshop-2026-12/day2/own-tables.md
+        tutorials/workshop-cli/project-builder.md: tutorials/workshop-2026-12/day2/project-builder.md
+        tutorials/workshop-cli/setup.md: tutorials/workshop-2026-12/day2/setup.md
   # Click a screenshot to open it full size. manual: true keeps this opt-in, so
   # a page only gets lightboxes when its front matter says `glightbox: true`
   # (or an image carries `.on-glb`); every other page renders as before. Images
@@ -389,21 +413,21 @@ nav:
       - Hands-on courses:
           - tutorials/courses/index.md
           - Depictio in the browser:
-            - tutorials/workshop/index.md
-            - 0. Setup: tutorials/workshop/get-started.md
-            - 1. Read a shared dashboard: tutorials/workshop/view.md
-            - 2. Make your own copy and edit it: tutorials/workshop/edit-your-copy.md
-            - 3. Create a project from an nf-core run: tutorials/workshop/from-nf-core-run.md
-            - 4. Showcases: tutorials/workshop/showcases.md
-            - Optional · Create a project from files: tutorials/workshop/from-a-file.md
-            - Reference: tutorials/workshop/reference.md
+            - tutorials/workshop-2026-12/day1/index.md
+            - 0. Setup: tutorials/workshop-2026-12/day1/get-started.md
+            - 1. Read a shared dashboard: tutorials/workshop-2026-12/day1/view.md
+            - 2. Make your own copy and edit it: tutorials/workshop-2026-12/day1/edit-your-copy.md
+            - 3. Create a project from an nf-core run: tutorials/workshop-2026-12/day1/from-nf-core-run.md
+            - 4. Showcases: tutorials/workshop-2026-12/day1/showcases.md
+            - Optional · Create a project from files: tutorials/workshop-2026-12/day1/from-a-file.md
+            - Reference: tutorials/workshop-2026-12/day1/reference.md
           - "Depictio: build and share":
-            - tutorials/workshop-cli/index.md
-            - 0. Setup: tutorials/workshop-cli/setup.md
-            - 1. A project without a template: tutorials/workshop-cli/project-builder.md
-            - 2. An nf-core run with its template: tutorials/workshop-cli/nf-core-run.md
-            - 3. Work on your dashboard, together: tutorials/workshop-cli/collaborate-and-export.md
-            - Going further: tutorials/workshop-cli/going-further.md
+            - tutorials/workshop-2026-12/day2/index.md
+            - 0. Setup: tutorials/workshop-2026-12/day2/setup.md
+            - 1. A project without a template: tutorials/workshop-2026-12/day2/project-builder.md
+            - 2. An nf-core run with its template: tutorials/workshop-2026-12/day2/nf-core-run.md
+            - 3. Work on your dashboard, together: tutorials/workshop-2026-12/day2/collaborate-and-export.md
+            - Going further: tutorials/workshop-2026-12/day2/going-further.md
   - Features:
       - Overview: features/README.md
       - Dashboards:

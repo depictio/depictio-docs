@@ -29,11 +29,11 @@ Pick the tab that suits you. You end up with the Depictio CLI and the folder `~/
     1. **Sign in.** Open the link from the e-mail you received and sign in with your EMBL account.
     2. **Pick and start.** Choose **Visual Studio Coding environment**. In its **Settings**, choose **+ Depictio CLI**, then click **Start**.
 
-        ![JupyterHub Server Options with the Depictio CLI choice](../../images/tutorials/workshop-cli/setup_jhub_profile.webp){ .ws-shot }
+        ![JupyterHub Server Options with the Depictio CLI choice](../../../images/tutorials/workshop-cli/setup_jhub_profile.webp){ .ws-shot }
 
     3. **Open a terminal.** Press <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> on Windows and Linux), type `terminal editor`, then choose **Create New Terminal in Editor Area**. This terminal is **remote**: it runs on the hub, not on your computer. Type `depictio`: the CLI prints its logo and version.
 
-        ![A VS Code terminal on the JupyterHub: depictio prints its logo and version](../../images/tutorials/workshop-cli/setup_jhub_terminal.webp){ .ws-shot }
+        ![A VS Code terminal on the JupyterHub: depictio prints its logo and version](../../../images/tutorials/workshop-cli/setup_jhub_terminal.webp){ .ws-shot }
 
     4. **Your folder.** Create the workshop folder and go into it:
 
@@ -89,7 +89,7 @@ Pick the tab that suits you. You end up with the Depictio CLI and the folder `~/
         uv pip install "depictio[multiqc,builder]==1.24.10"
         ```
 
-    `[multiqc]` adds ![MultiQC](../../images/tutorials/workshop/multiqc-icon.svg){ .ws-logo .ws-logo-mono .off-glb } MultiQC, which reads the reports of episodes 1 and 2. `[builder]` adds the Project Builder server of episode 1. The environment takes about 1.2 GB.
+    `[multiqc]` adds ![MultiQC](../../../images/tutorials/workshop/multiqc-icon.svg){ .ws-logo .ws-logo-mono .off-glb } MultiQC, which reads the reports of episodes 1 and 2. `[builder]` adds the Project Builder server of episode 1. The environment takes about 1.2 GB.
 
     Check the install:
 
@@ -120,18 +120,18 @@ The CLI reads one file, `~/.depictio/CLI.yaml`. You create it once on the server
 2. Click your profile badge at the top right (1): **Account settings** opens.
 3. Open **CLI agents** (2), then click **Add configuration** (3).
 
-    ![Account settings: profile badge (1), CLI agents (2), Add configuration (3)](../../images/tutorials/workshop-cli/setup_cliagents.webp){ .ws-shot }
+    ![Account settings: profile badge (1), CLI agents (2), Add configuration (3)](../../../images/tutorials/workshop-cli/setup_cliagents.webp){ .ws-shot }
 
 4. Give the configuration a **Name**, such as *hub*, then **Create** (4).
 
-    ![New CLI configuration: a name, then Create (4)](../../images/tutorials/workshop-cli/setup_new.webp){ .ws-shot }
+    ![New CLI configuration: a name, then Create (4)](../../../images/tutorials/workshop-cli/setup_new.webp){ .ws-shot }
 
 5. The window shows the configuration **only once**. Before you click **Done** (6), save it:
 
     - **Download** (5) saves `CLI.yaml` on your computer, usually in `~/Downloads`.
     - **Copy** puts its content in your clipboard.
 
-    ![Configuration created: Download (5) and Done (6)](../../images/tutorials/workshop-cli/setup_created.webp){ .ws-shot }
+    ![Configuration created: Download (5) and Done (6)](../../../images/tutorials/workshop-cli/setup_created.webp){ .ws-shot }
 
 6. Put the file where the CLI runs, as `~/.depictio/CLI.yaml`:
 

@@ -14,7 +14,7 @@ description: "Two Depictio lessons in episodes, with challenges and solutions: D
 
 <div class="grid cards ws-episodes ws-courses" markdown>
 
--   <span class="ws-num">:material-web:</span> **[Depictio in the browser](../workshop/index.md)**
+-   <span class="ws-num">:material-web:</span> **[Depictio in the browser](../workshop-2026-12/day1/index.md)**
 
     ---
 
@@ -26,7 +26,7 @@ description: "Two Depictio lessons in episodes, with challenges and solutions: D
     :material-web: A browser<br>
     :material-server-outline: No server? Run one in the [workshop Codespace](https://codespaces.new/depictio/depictio?devcontainer_path=.devcontainer/workshop/devcontainer.json&quickstart=1)
 
--   <span class="ws-num">:material-hammer-wrench:</span> **[Depictio: build and share](../workshop-cli/index.md)**
+-   <span class="ws-num">:material-hammer-wrench:</span> **[Depictio: build and share](../workshop-2026-12/day2/index.md)**
 
     ---
 
@@ -41,6 +41,6 @@ description: "Two Depictio lessons in episodes, with challenges and solutions: D
 </div>
 
 <div class="ws-next ws-pair" markdown>
-[<span class="ws-k">Start course 1</span><span class="ws-t">Depictio in the browser</span>](../workshop/index.md){ .ws-go .ws-ep1 }
-[<span class="ws-k">Start course 2</span><span class="ws-t">Depictio: build and share</span>](../workshop-cli/index.md){ .ws-go .ws-ep4 }
+[<span class="ws-k">Start course 1</span><span class="ws-t">Depictio in the browser</span>](../workshop-2026-12/day1/index.md){ .ws-go .ws-ep1 }
+[<span class="ws-k">Start course 2</span><span class="ws-t">Depictio: build and share</span>](../workshop-2026-12/day2/index.md){ .ws-go .ws-ep4 }
 </div>

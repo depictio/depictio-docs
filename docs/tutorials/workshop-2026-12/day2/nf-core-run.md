@@ -11,7 +11,7 @@ description: "Turn an nf-core/viralrecon results folder into a Depictio project 
 </div>
 
 <div class="ws-meta ws-ep2" markdown>
-<span class="ws-chip" markdown="span">:material-console: **Creator, from the terminal**</span> <span class="ws-chip" markdown="span">![nf-core](../../images/pipeline-templates/nf-core/ampliseq/nf-core.png){ .ws-logo .off-glb } **nf-core/viralrecon 3.0.0**</span> <span class="ws-chip" markdown="span">:material-timer-outline: **Hands-on 2 · 10 min**</span>
+<span class="ws-chip" markdown="span">:material-console: **Creator, from the terminal**</span> <span class="ws-chip" markdown="span">![nf-core](../../../images/pipeline-templates/nf-core/ampliseq/nf-core.png){ .ws-logo .off-glb } **nf-core/viralrecon 3.0.0**</span> <span class="ws-chip" markdown="span">:material-timer-outline: **Hands-on 2 · 10 min**</span>
 </div>
 
 !!! overview "Overview"
@@ -71,7 +71,7 @@ Download [`viralrecon.zip`](viralrecon.zip) (1.2 MB) and unzip it:
 ```bash
 cd ~/depictio-workshop
 curl -L -o viralrecon.zip \
-  https://depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/viralrecon.zip
+  https://depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day2/viralrecon.zip
 unzip viralrecon.zip
 ls viralrecon/run_1
 ```
@@ -729,11 +729,11 @@ Showing 9 of 9 rows, 10 of 102 columns [[3]]
 
 Open the **Project** link: you see the pipeline and its version, the run `run_1`, 15 data collections and the dashboard.
 
-![Your project: nf-core/viralrecon 3.0.0, run_1, 15 data collections and the dashboard](../../images/tutorials/workshop-cli/ep2vr_project.jpg){ .ws-shot }
+![Your project: nf-core/viralrecon 3.0.0, run_1, 15 data collections and the dashboard](../../../images/tutorials/workshop-cli/ep2vr_project.jpg){ .ws-shot }
 
 Open the **nf-core/viralrecon** dashboard: eight tabs, from the quality of the run to the lineage of each sample. You work on it in episode 3.
 
-![The nf-core/viralrecon dashboard, Overview tab](../../images/tutorials/workshop-cli/ep2vr_overview.jpg){ .ws-shot }
+![The nf-core/viralrecon dashboard, Overview tab](../../../images/tutorials/workshop-cli/ep2vr_overview.jpg){ .ws-shot }
 
 !!! keypoints "Key points"
     - `depictio ingest <folder>` detects the pipeline and picks its template: no project file to write.

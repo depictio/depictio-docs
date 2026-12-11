@@ -32,7 +32,7 @@ Open the **Sample QC** tab and find **Genome covered per sample, at 1x and at 10
 2. **Annotate.** As owner or editor of the project, hover the figure and click **Annotate**, then **Note**, then the bar of the sample you mean. Type a label, for example `Lowest breadth at 10x`, and click **Save**. Click **Leave annotate mode**.
 3. **Reply, resolve, show.** Others can reply in the thread. A **resolved** thread leaves the list. **Visible to viewers** shows your notes to readers.
 
-![The bar chart with its note on SAMPLE2_PE, and the Comments panel](../../images/tutorials/workshop-cli/ep3vr_2_comment.jpg){ .ws-shot }
+![The bar chart with its note on SAMPLE2_PE, and the Comments panel](../../../images/tutorials/workshop-cli/ep3vr_2_comment.jpg){ .ws-shot }
 
 Annotate a bar chart: on a figure with a log axis, the note is saved but not drawn.
 
@@ -67,7 +67,7 @@ Every save records a version of the dashboard, and each component keeps its own 
 3. Click **Save** in the dock. Your dashboard now has a new version.
 4. Open the **Component actions** menu again and click **History**. Use the left arrow to go to the previous version, then switch on **Compare**: the previous version is on the left, **Current** on the right. The card, the bar colours and the threshold line differ.
 
-![Component history in Compare mode: previous version on the left, current on the right](../../images/tutorials/workshop-cli/ep3vr_3_history.jpg){ .ws-shot }
+![Component history in Compare mode: previous version on the left, current on the right](../../../images/tutorials/workshop-cli/ep3vr_3_history.jpg){ .ws-shot }
 
 **Restore this component** brings the old one back, and leaves the rest of the dashboard as it is. **Bookmark** a version to find it again.
 
@@ -81,7 +81,7 @@ The project decides who sees its dashboards. Go back to your project and click *
 
 **Everyone with access** now lists you and your group. Last, open the project of someone in your group, then its dashboard. In view mode, leave a **comment** and a **Note** on a bar: as **Editor** of their project, you can do both.
 
-![The Permissions page: Private project, the group tea as Editor, and Everyone with access](../../images/tutorials/workshop-cli/ep3vr_4_share.jpg){ .ws-shot }
+![The Permissions page: Private project, the group tea as Editor, and Everyone with access](../../../images/tutorials/workshop-cli/ep3vr_4_share.jpg){ .ws-shot }
 
 ## :material-file-export-outline: Step 4 (optional): export it for offline use { #export }
 
@@ -104,9 +104,9 @@ The project decides who sees its dashboards. Go back to your project and click *
     !!! info "On a public dashboard, Export starts with files that are ready"
         A public project, such as those on [showcases](https://showcases.depictio.embl.org), can keep its files already built: **Export** opens on **Ready to download**, with the default view and no filters. Your own filters are under **Your own view**. Your project is private since step 3, so you see the cards directly.
 
-        ![Settings, Export on a public dashboard: Ready to download, then Your own view](../../images/tutorials/workshop-cli/ep3vr_5_ready.jpg){ .ws-shot }
+        ![Settings, Export on a public dashboard: Ready to download, then Your own view](../../../images/tutorials/workshop-cli/ep3vr_5_ready.jpg){ .ws-shot }
 
-    ![Dashboard settings, Export: the three choices](../../images/tutorials/workshop-cli/ep3vr_5_export.jpg){ .ws-shot }
+    ![Dashboard settings, Export: the three choices](../../../images/tutorials/workshop-cli/ep3vr_5_export.jpg){ .ws-shot }
 
 2. A dialog lists what the file will carry. **Live** tiles are redrawn in the browser, **Frozen** tiles ship as a picture of the current view, and **Omitted** tiles are left out.
 3. Click **Export**. Building the file takes about a minute; it weighs about 70 MB.
@@ -117,7 +117,7 @@ The project decides who sees its dashboards. Go back to your project and click *
 2. Open the `.html` file from your disk.
 3. On the **Sample QC** tab, open **Filters** and pick a **Sample ID**: the cards follow. Tabs and tables work too.
 
-![The exported file opened from disk: SAMPLE2_PE picked in the filter panel](../../images/tutorials/workshop-cli/ep3vr_5_offline.jpg){ .ws-shot }
+![The exported file opened from disk: SAMPLE2_PE picked in the filter panel](../../../images/tutorials/workshop-cli/ep3vr_5_offline.jpg){ .ws-shot }
 
 <small>Known limit (1.24.7): in a file built on your own view, a few code figures (for example *Median depth against genome covered at 10x* and *Breadth of coverage per sample*) can show a `pyarrow` error instead of a plot. They draw normally on the server.</small>
 

@@ -35,14 +35,14 @@ The shared dashboard almost suits you. You cannot change it, since others use it
 1. On **Dashboards**, open the **⋮** menu of **nf-core/ampliseq** and click **Duplicate**. The copy is made at once: **nf-core/ampliseq (copy)**.
 2. Rename it with your first name. On the copy whose **Owner** is your e-mail, open **⋮**, then **Edit**. In **Dashboard Title**, write for example `nf-core/ampliseq Ana`, then **Save Changes**. Everyone who opens the project sees your copy in the list, read-only: with a name, you find yours.
 
-![The Dashboard actions menu of a dashboard: Open, Duplicate and Export JSON](../../images/tutorials/workshop/ep1_basics_dash_actions.webp){ .ws-shot }
+![The Dashboard actions menu of a dashboard: Open, Duplicate and Export JSON](../../../images/tutorials/workshop/ep1_basics_dash_actions.webp){ .ws-shot }
 
 ## :material-pencil-outline: Step 2: open it in Edit mode
 
 Open your copy and click **Edit**, the pencil icon in the bottom toolbar. Then open the tab **Alpha Diversity** in the left panel. Scroll down to the section **Group comparison**: it has one figure, *Shannon diversity per group*. You add a figure that puts two indices side by side: the number of ASVs and Shannon, one dot per sample.
 
-![On Dashboards, the ⋮ menu of the shared dashboard, Duplicate; the copy is yours: open it and click the pencil to edit](../../images/tutorials/workshop/diagrams/your-copy_light.png#only-light){ .ws-diagram }
-![On Dashboards, the ⋮ menu of the shared dashboard, Duplicate; the copy is yours: open it and click the pencil to edit](../../images/tutorials/workshop/diagrams/your-copy_dark.png#only-dark){ .ws-diagram }
+![On Dashboards, the ⋮ menu of the shared dashboard, Duplicate; the copy is yours: open it and click the pencil to edit](../../../images/tutorials/workshop/diagrams/your-copy_light.png#only-light){ .ws-diagram }
+![On Dashboards, the ⋮ menu of the shared dashboard, Duplicate; the copy is yours: open it and click the pencil to edit](../../../images/tutorials/workshop/diagrams/your-copy_dark.png#only-dark){ .ws-diagram }
 
 ## :material-chart-scatter-plot: Step 3: add a figure { #add-a-figure }
 
@@ -56,7 +56,7 @@ Time left? Open **Scatter Plot Options** and set **Marginal X** to `box`: above 
 
 Prefer code? Edit your figure and switch to **Code Mode**: Depictio wrote the same figure as one line of Python, `px.scatter(df, x="observed_features", y="shannon", color="habitat", hover_name="sample_id", marginal_x="box")`. See the Bonus at the end.
 
-![The figure builder: Scatter Plot, X observed_features, Y shannon, Color by habitat, Hover title sample_id; the preview shows three dots per habitat and, above, one box per habitat (Marginal X, optional)](../../images/tutorials/workshop/hands_figure.webp){ .ws-shot }
+![The figure builder: Scatter Plot, X observed_features, Y shannon, Color by habitat, Hover title sample_id; the preview shows three dots per habitat and, above, one box per habitat (Marginal X, optional)](../../../images/tutorials/workshop/hands_figure.webp){ .ws-shot }
 
 ## :material-flask-outline: Step 4: add an advanced figure { #add-an-advanced-figure }
 
@@ -67,11 +67,11 @@ A **figure** is yours to draw: you pick the type and the columns. An **advanced 
 3. Under **Recommended for this data collection** you see **Differential-abundance bars (tool)**, **Volcano plot**, **Parallel coordinates** and **Scatter (X/Y)**. **Other visualisations** has 45 more kinds. Click **Volcano plot**.
 4. Under **Column bindings**, the three required roles are already filled: `feature_id` is `id`, `effect_size` is `lfc` and `significance` is `q_val`. The optional roles are `label`, `category`, `p_value` and `avg_log_intensity`: leave them empty. Click **Create component**.
 
-![The Advanced viz step: the four recommended kinds for ancombc_results, Volcano plot among them](../../images/tutorials/workshop/ep2_bonus_advviz_kinds.webp){ .ws-shot }
+![The Advanced viz step: the four recommended kinds for ancombc_results, Volcano plot among them](../../../images/tutorials/workshop/ep2_bonus_advviz_kinds.webp){ .ws-shot }
 
 The volcano plot counts the taxa that go up (UP: 54), go down (DN: 43) or do not change (NS: 80), and draws the labels of the strongest ones. On the dashboard, the **Controls** panel on its right sets the thresholds: **p / padj** (0.05) and **|effect|** (1). Move one and the counts follow.
 
-![The volcano plot on the dashboard: 177 rows, UP 54, DN 43, NS 80, the labelled taxa and the Controls panel with the thresholds](../../images/tutorials/workshop/ep2_bonus_advviz_volcano.webp){ .ws-shot }
+![The volcano plot on the dashboard: 177 rows, UP 54, DN 43, NS 80, the labelled taxa and the Controls panel with the thresholds](../../../images/tutorials/workshop/ep2_bonus_advviz_volcano.webp){ .ws-shot }
 
 ## :material-content-save-outline: Step 5: save
 
@@ -113,19 +113,19 @@ Click **Save** in the bottom toolbar. Every save is kept as a version of your da
     3. Open **Columns visibility** and untick `depictio_run_id`.
     4. Click **Create component**.
 
-    ![The Table builder: display options and columns visibility on the left, the read_tracking table on the right](../../images/tutorials/workshop/ep2_bonus_table.webp){ .ws-shot }
+    ![The Table builder: display options and columns visibility on the left, the read_tracking table on the right](../../../images/tutorials/workshop/ep2_bonus_table.webp){ .ws-shot }
 
-    ### :material-chart-line: 2. Two kinds of ![MultiQC](../../images/tutorials/workshop/multiqc-icon.svg){ .ws-logo .ws-logo-mono .off-glb } MultiQC component
+    ### :material-chart-line: 2. Two kinds of ![MultiQC](../../../images/tutorials/workshop/multiqc-icon.svg){ .ws-logo .ws-logo-mono .off-glb } MultiQC component
 
     Click **MultiQC**, pick the data collection `multiqc_data`, then **Next Step**. The **Module** list has **General Stats Table**, `cutadapt`, `fastqc`, `nf-core-ampliseq-methods-description` and `nf-core-ampliseq-summary`.
 
     1. **A summary of all samples.** In **Module**, pick **General Stats Table**. There is no plot to choose: the tile shows *General Statistics*, one row per metric (trimmed bases, duplicates, GC, number of reads...) with one dot per sample. Click **Create component**.
 
-        ![The MultiQC builder with the module General Stats Table and its General Statistics preview](../../images/tutorials/workshop/ep2_bonus_multiqc_general.webp){ .ws-shot }
+        ![The MultiQC builder with the module General Stats Table and its General Statistics preview](../../../images/tutorials/workshop/ep2_bonus_multiqc_general.webp){ .ws-shot }
 
     2. **One plot of one module.** Add a second **MultiQC** component. In **Module**, pick `fastqc`. Then in **Plot**, pick **Per Sequence GC Content**, and in **Dataset**, pick **Percentages**. One line per sample: the GC share of the reads. Click **Create component**.
 
-        ![The MultiQC builder with fastqc, Per Sequence GC Content and Percentages, and the plot](../../images/tutorials/workshop/ep2_bonus_multiqc_gc.webp){ .ws-shot }
+        ![The MultiQC builder with fastqc, Per Sequence GC Content and Percentages, and the plot](../../../images/tutorials/workshop/ep2_bonus_multiqc_gc.webp){ .ws-shot }
 
     The **Plot** list of `fastqc` has eleven plots, for example **Sequence Quality Histograms**, **Adapter Content** and **Status Checks**.
 
@@ -139,7 +139,7 @@ Click **Save** in the bottom toolbar. Every save is kept as a version of your da
     4. Open **Display**. For **Style**, click **Accent**. In **Caption**, write `over the 12 samples`. In **Decimals**, write `1`.
     5. Click **Create component**.
 
-    ![The Card builder: the title, the column, Median, the vertical list and the Accent style, and the card on the right with 61.5 and its median, min and max](../../images/tutorials/workshop/ep2_bonus_card.webp){ .ws-shot }
+    ![The Card builder: the title, the column, Median, the vertical list and the Accent style, and the card on the right with 61.5 and its median, min and max](../../../images/tutorials/workshop/ep2_bonus_card.webp){ .ws-shot }
 
     The big number shows 61.5 because of **Decimals**; the list keeps its own digits. Other choices you can try:
 
@@ -157,7 +157,7 @@ Click **Save** in the bottom toolbar. Every save is kept as a version of your da
     3. **Scatter Plot Options** › **Size by**: `faith_pd`, the phylogenetic diversity. Bigger dots, more distinct lineages.
     4. **Scatter Plot Options** › **Marginal Y**: `rug`, one tick per sample along the Shannon axis. **Marginal X** also offers `histogram`, `rug` and `violin`.
 
-    ![The figure with axis labels, one colour per habitat, dots sized by faith_pd, boxes above, and the tooltip of SRR10070150: Sediment, 1207 ASVs, Shannon 9.42](../../images/tutorials/workshop/ep2_bonus_marginals.webp){ .ws-shot }
+    ![The figure with axis labels, one colour per habitat, dots sized by faith_pd, boxes above, and the tooltip of SRR10070150: Sediment, 1207 ASVs, Shannon 9.42](../../../images/tutorials/workshop/ep2_bonus_marginals.webp){ .ws-shot }
 
     Click **Save** to keep it.
 
@@ -174,11 +174,11 @@ Click **Save** in the bottom toolbar. Every save is kept as a version of your da
     2. Read it. `px.scatter` draws the dots, and `df` is your data collection. **X axis** became `x`, **Y axis** `y`, **Color by** `color`, **Hover title** `hover_name` and **Marginal X** `marginal_x`.
     3. Click **Execute Code**: the figure is the one you built with clicks.
 
-        ![Code Mode: the figure of Step 3 written as one px.scatter call, and the same figure on the right](../../images/tutorials/workshop/ep2_bonus_code_same.webp){ .ws-shot }
+        ![Code Mode: the figure of Step 3 written as one px.scatter call, and the same figure on the right](../../../images/tutorials/workshop/ep2_bonus_code_same.webp){ .ws-shot }
 
     4. Code runs on the server, and only for **editors** of the project. If you are a viewer, you see this message instead, and your UI Mode figure is not affected:
 
-        ![Execute Code as a viewer: Running figure code requires editor rights on this project](../../images/tutorials/workshop/ep2_bonus_code_error.webp){ .ws-shot }
+        ![Execute Code as a viewer: Running figure code requires editor rights on this project](../../../images/tutorials/workshop/ep2_bonus_code_error.webp){ .ws-shot }
 
     **Good to know:** Depictio writes the code the first time you open **Code Mode** on a figure. Set the options first, then switch. A later change in **UI Mode** does not rewrite code you already have.
 
@@ -195,7 +195,7 @@ Click **Save** in the bottom toolbar. Every save is kept as a version of your da
 
             The figure has a heading, and the dots are a little see-through:
 
-            ![Code Mode with title and opacity added to the px.scatter call, and the figure with its title](../../images/tutorials/workshop/ep2_bonus_code_chal.webp){ .ws-shot }
+            ![Code Mode with title and opacity added to the px.scatter call, and the figure with its title](../../../images/tutorials/workshop/ep2_bonus_code_chal.webp){ .ws-shot }
 
 <div class="ws-next ws-pn" markdown>
 [<span class="ws-k">Previous</span><span class="ws-t">1. Read a shared dashboard</span>](view.md){ .ws-prev .ws-ep1 }

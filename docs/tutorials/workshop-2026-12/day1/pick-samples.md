@@ -15,10 +15,10 @@ glightbox: true
 
 On this dashboard you pick samples in four ways: the **Filters** panel, rows of a table, points of a figure, markers of a map. The four used here read the sample metadata; the links carry the samples you picked to the other data collections, so every component that reads them follows.
 
-![Four ways to pick samples: the Filters panel, rows of Sample sheet, points of a scatter plot, markers of Sampling sites, all on the metadata; the links carry the 3 picked samples to the other data collections. A pinned filter reaches every tab, a selection its own tab](../../images/tutorials/workshop/diagrams/filter-flow_light.png#only-light){ .ws-diagram }
-![Four ways to pick samples: the Filters panel, rows of Sample sheet, points of a scatter plot, markers of Sampling sites, all on the metadata; the links carry the 3 picked samples to the other data collections. A pinned filter reaches every tab, a selection its own tab](../../images/tutorials/workshop/diagrams/filter-flow_dark.png#only-dark){ .ws-diagram }
+![Four ways to pick samples: the Filters panel, rows of Sample sheet, points of a scatter plot, markers of Sampling sites, all on the metadata; the links carry the 3 picked samples to the other data collections. A pinned filter reaches every tab, a selection its own tab](../../../images/tutorials/workshop/diagrams/filter-flow_light.png#only-light){ .ws-diagram }
+![Four ways to pick samples: the Filters panel, rows of Sample sheet, points of a scatter plot, markers of Sampling sites, all on the metadata; the links carry the 3 picked samples to the other data collections. A pinned filter reaches every tab, a selection its own tab](../../../images/tutorials/workshop/diagrams/filter-flow_dark.png#only-dark){ .ws-diagram }
 
-How links carry a filter: [Cross-DC filtering](../../features/cross-dc-filtering.md).
+How links carry a filter: [Cross-DC filtering](../../../features/cross-dc-filtering.md).
 
 ## :material-filter-variant: From the Filters panel { #filter-more }
 
@@ -81,4 +81,4 @@ The exercise of this section, the least diverse habitat, is a Bonus at the end o
 !!! callout "How to read a tile"
     The **(i)** next to a tile's title says how to read it and where its data comes from.
 
-![The Community & Diversity tab of the nf-core/ampliseq dashboard](../../images/tutorials/workshop/app_community.webp){ .ws-shot }
+![The Community & Diversity tab of the nf-core/ampliseq dashboard](../../../images/tutorials/workshop/app_community.webp){ .ws-shot }
