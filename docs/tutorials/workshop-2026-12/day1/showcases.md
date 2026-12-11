@@ -37,9 +37,9 @@ The server **showcases.depictio.embl.org** holds a dashboard for each of the **4
 4. In each tab, scroll down and play: hover a point, click a row of a table, open the **Filters** panel and try one filter, as in episode 1.
 5. In the Zoom chat, paste a screenshot of the component you liked most, and say which pipeline it comes from.
 
-![The Dashboards page in the Thumbnails view, searched for viralrecon: three cards, the middle one is the project viralrecon-3.0.0-test with 8 tabs](../../images/tutorials/workshop/showcases_search.jpg){ .ws-shot }
+![The Dashboards page in the Thumbnails view, searched for viralrecon: three cards, the middle one is the project viralrecon-3.0.0-test with 8 tabs](../../../images/tutorials/workshop/showcases_search.jpg){ .ws-shot }
 
-![The Overview tab of the viralrecon dashboard: the left panel lists the 8 tabs, from MultiQC and Sample QC to Variants, Gene, Sample and Lineage & Clustering](../../images/tutorials/workshop/showcases_viralrecon.jpg){ .ws-shot }
+![The Overview tab of the viralrecon dashboard: the left panel lists the 8 tabs, from MultiQC and Sample QC to Variants, Gene, Sample and Lineage & Clustering](../../../images/tutorials/workshop/showcases_viralrecon.jpg){ .ws-shot }
 
 !!! challenge "Challenge: what did you notice?"
     Some components do more than a bar chart or a table. Which ones did you find? In which pipeline and which tab?
@@ -49,9 +49,9 @@ The server **showcases.depictio.embl.org** holds a dashboard for each of the **4
 
         | | |
         |---|---|
-        | ![The Variants tab of viralrecon: the allele frequency along the genome, and a genome browser with gene, primer, clade and per-sample variant tracks](../../images/tutorials/workshop/showcases_genomebrowser.jpg){ .ws-shot } | ![The Structure tab of proteinfold: a 3D structure coloured by pLDDT, next to the sequence with its pLDDT lane and the pLDDT profile of each engine](../../images/tutorials/workshop/showcases_3d.jpg){ .ws-shot } |
+        | ![The Variants tab of viralrecon: the allele frequency along the genome, and a genome browser with gene, primer, clade and per-sample variant tracks](../../../images/tutorials/workshop/showcases_genomebrowser.jpg){ .ws-shot } | ![The Structure tab of proteinfold: a 3D structure coloured by pLDDT, next to the sequence with its pLDDT lane and the pLDDT profile of each engine](../../../images/tutorials/workshop/showcases_3d.jpg){ .ws-shot } |
         | **Genome browser.** nf-core/viralrecon, tab **Variants**: click a dot of the plot, or a row of the table, and the browser opens that position, with the primers and the variants of each sample. | **3D structure.** nf-core/proteinfold, tab **Structure**: click a row of the table and the structure opens in 3D, coloured by confidence. |
-        | ![The Sampling Campaign tab of nf-core/ampliseq (copy): a map of the sampling sites coloured by habitat, next to the visit order](../../images/tutorials/workshop/showcases_map.jpg){ .ws-shot } | ![The Structural variants tab of oncoanalyser: a chord diagram of the rearrangements between chromosomes](../../images/tutorials/workshop/showcases_chord.jpg){ .ws-shot } |
+        | ![The Sampling Campaign tab of nf-core/ampliseq (copy): a map of the sampling sites coloured by habitat, next to the visit order](../../../images/tutorials/workshop/showcases_map.jpg){ .ws-shot } | ![The Structural variants tab of oncoanalyser: a chord diagram of the rearrangements between chromosomes](../../../images/tutorials/workshop/showcases_chord.jpg){ .ws-shot } |
         | **Map.** nf-core/ampliseq (copy), tab **Sampling Campaign**: one marker per sample, and a click on a marker filters the dashboard to that sample. | **Chord diagram.** nf-core/oncoanalyser, tab **Structural variants**: each line joins the two ends of a rearrangement. |
 
         More of them, by pipeline and tab:
@@ -69,7 +69,7 @@ The server **showcases.depictio.embl.org** holds a dashboard for each of the **4
 
         The server also has a dashboard called **Advanced Visualisations**: a gallery of 29 figure types, one per tab, such as Volcano, Manhattan, Oncoplot, ComplexHeatmap, UpSet and Coverage track.
 
-        ![The Oncoplot tab of the Advanced Visualisations dashboard: a matrix of genes against samples, coloured by mutation class](../../images/tutorials/workshop/showcases_oncoplot.jpg){ .ws-shot }
+        ![The Oncoplot tab of the Advanced Visualisations dashboard: a matrix of genes against samples, coloured by mutation class](../../../images/tutorials/workshop/showcases_oncoplot.jpg){ .ws-shot }
 
         We did not find a network graph on the showcases.
 

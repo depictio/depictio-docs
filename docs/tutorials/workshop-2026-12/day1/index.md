@@ -7,9 +7,9 @@ glightbox: true
 
 # :material-web: Depictio in the browser
 
-<p class="ws-lead">A <a href="../courses/">hands-on course</a>, done in the browser on a Depictio server. Four episodes make the timed session of Day 1 (15 December): read a shared dashboard, edit your own copy, create a project from an nf-core run, and browse the showcases. Two more episodes, creating a project from files and following a new run, are optional: do them after the workshop, on the same server while it runs.</p>
+<p class="ws-lead">A <a href="../../courses/">hands-on course</a>, done in the browser on a Depictio server. Four episodes make the timed session of Day 1 (15 December): read a shared dashboard, edit your own copy, create a project from an nf-core run, and browse the showcases. Two more episodes, creating a project from files and following a new run, are optional: do them after the workshop, on the same server while it runs.</p>
 
-<figure markdown="span" class="ws-media"><video autoplay controls muted loop playsinline poster="../../images/tutorials/workshop/filter.webp" src="../../images/tutorials/workshop/filter.mp4"></video></figure>
+<figure markdown="span" class="ws-media"><video autoplay controls muted loop playsinline poster="../../../images/tutorials/workshop/filter.webp" src="../../../images/tutorials/workshop/filter.mp4"></video></figure>
 
 <div class="ws-meta" markdown>
 <span class="ws-chip" markdown="span">:material-account-school-outline: **No Depictio experience needed**</span> <span class="ws-chip" markdown="span">:material-web: **A browser, nothing to install**</span> <span class="ws-chip" markdown="span">:material-code-tags: **No programming; one optional Python exercise**</span>
@@ -102,7 +102,7 @@ After the setup, the episodes take you through three roles, one after the other.
 
 <div class="grid cards ws-data" markdown>
 
--   ![nf-core](../../images/pipeline-templates/nf-core/ampliseq/nf-core.png){ .ws-logo .off-glb } **nf-core/ampliseq 2.18.0**
+-   ![nf-core](../../../images/pipeline-templates/nf-core/ampliseq/nf-core.png){ .ws-logo .off-glb } **nf-core/ampliseq 2.18.0**
 
     ---
 

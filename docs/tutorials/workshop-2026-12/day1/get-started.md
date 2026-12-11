@@ -51,8 +51,8 @@ Everything happens in the browser: there is nothing to install.
 
 A **project** holds **data collections**; **links** connect them; a **dashboard** shows them, through its **components**.
 
-![The ampliseq project: the metadata linked to the other data collections, and the dashboard whose components read them](../../images/tutorials/workshop/diagrams/four-words_light.png#only-light){ .ws-diagram }
-![The ampliseq project: the metadata linked to the other data collections, and the dashboard whose components read them](../../images/tutorials/workshop/diagrams/four-words_dark.png#only-dark){ .ws-diagram }
+![The ampliseq project: the metadata linked to the other data collections, and the dashboard whose components read them](../../../images/tutorials/workshop/diagrams/four-words_light.png#only-light){ .ws-diagram }
+![The ampliseq project: the metadata linked to the other data collections, and the dashboard whose components read them](../../../images/tutorials/workshop/diagrams/four-words_dark.png#only-dark){ .ws-diagram }
 
 | Word | Meaning | In nf-core/ampliseq |
 |---|---|---|
@@ -61,7 +61,7 @@ A **project** holds **data collections**; **links** connect them; a **dashboard*
 | :material-link-variant:{ .ws-ic .ws-ic-link } **Link** | Says which identifiers match between two data collections, so that a filter on one narrows the other. The identifiers do not need the same column name, nor even a column: a MultiQC report is matched on its sample names | From `metadata` to the others: to the `sample_id` column of the diversity tables, to the sample names of `multiqc_data` |
 | :material-view-dashboard:{ .ws-ic .ws-ic-dash } **Dashboard** | A set of **components** that read the project's data collections: figures, tables, cards, MultiQC plots, maps, and the filters that drive the others | The *nf-core/ampliseq* dashboard: seven tabs, from quality to differential abundance |
 
-More words in the [Reference](reference.md); the full picture in [Data model](../../features/data-model.md).
+More words in the [Reference](reference.md); the full picture in [Data model](../../../features/data-model.md).
 
 !!! keypoints "Key points"
     - A project holds data collections: tables, MultiQC reports, images, trees…, not only tables.

@@ -47,7 +47,7 @@ Download the two files:
 3. Click **Next**. **What Depictio found** reads *2 files: 2 tables*.
 4. Click **Create project with 2 tables**. The dialog stays open on *Link your tables · 2 possible links found*. You do not need a link here: the join of the next step does more. Click **Open project**: the project page opens.
 
-![The two files dropped under Upload (2), then Next (3)](../../images/tutorials/workshop/ep4_upload.webp){ .ws-shot }
+![The two files dropped under Upload (2), then Next (3)](../../../images/tutorials/workshop/ep4_upload.webp){ .ws-shot }
 
 Each file became a **data collection**, here two tables. Each stays as it is: nothing ties them yet.
 
@@ -66,7 +66,7 @@ A figure reads one data collection. To colour the measurements by species, the m
 4. Read the **Preview**: *demographic_data: 223 rows · physical_features: 223 rows → joined: 223 rows · 9 columns*, then the first rows.
 5. Click **Create join**. A notification confirms *Join created*, *joined_penguins: 223 rows*.
 
-![Create table join: Left table demographic_data, Right table physical_features, Join column individual_id, Join type Left, and the Preview: 223 rows · 9 columns](../../images/tutorials/workshop/ep3_addjoin.webp){ .ws-shot }
+![Create table join: Left table demographic_data, Right table physical_features, Join column individual_id, Join type Left, and the Preview: 223 rows · 9 columns](../../../images/tutorials/workshop/ep3_addjoin.webp){ .ws-shot }
 
 The project now has three data collections. `joined_penguins` carries a **joined** badge; its tooltip reads *Join of demographic_data and physical_features*. Under **Cross-DC links**, the **Joins** list shows the join: its name, the tables (*demographic_data ⋈ physical_features*), the columns, the type, the rows and the result table, with a delete button.
 
@@ -76,10 +76,10 @@ The project now has three data collections. `joined_penguins` carries a **joined
     - A **link**, as on the dashboard of [episode 1](view.md), copies nothing: it carries a filter from one data collection to another, in one direction. Depictio offered two when you created the project; here a join does more.
     - A **join** makes a new table from both. The two tables stay as they are, and the joined table is rebuilt whenever one of them changes.
     - A figure reads one data collection: figures that need columns of both tables read the joined table.
-    - A join can also be written in the project's YAML (`joins:` in `project.yaml`) for the command-line client. See [Data model: joining and linking](../../features/data-model.md#joining-and-linking) and the CLI's [`data join`](../../depictio-cli/usage.md#data-join).
+    - A join can also be written in the project's YAML (`joins:` in `project.yaml`) for the command-line client. See [Data model: joining and linking](../../../features/data-model.md#joining-and-linking) and the CLI's [`data join`](../../../depictio-cli/usage.md#data-join).
 
-    ![A join merges demographic_data and physical_features into a third table, one row per penguin with every column](../../images/tutorials/workshop/diagrams/penguin-join_light.png#only-light){ .ws-diagram }
-    ![A join merges demographic_data and physical_features into a third table, one row per penguin with every column](../../images/tutorials/workshop/diagrams/penguin-join_dark.png#only-dark){ .ws-diagram }
+    ![A join merges demographic_data and physical_features into a third table, one row per penguin with every column](../../../images/tutorials/workshop/diagrams/penguin-join_light.png#only-light){ .ws-diagram }
+    ![A join merges demographic_data and physical_features into a third table, one row per penguin with every column](../../../images/tutorials/workshop/diagrams/penguin-join_dark.png#only-dark){ .ws-diagram }
 
 ## :material-chart-scatter-plot: Filter and plot
 
@@ -104,7 +104,7 @@ So far, only you see this project. Sharing is set per **project**: whoever you s
 3. Open **Dashboards**: the list now shows the dashboards of the projects your group shared. Open one and leave a comment on a figure, as in [episode 1](view.md#groups).
 4. One volunteer per group: at the top of **Permissions**, switch **Private** to **Public**, then **Make Public**.
 
-![The Permissions page of a project: Private at the top, the owner under Members, the group Tea lovers as Viewer under Groups, and Everyone with access listing the owner and the other member of the group](../../images/tutorials/workshop/ep4_share.webp){ .ws-shot }
+![The Permissions page of a project: Private at the top, the owner under Members, the group Tea lovers as Viewer under Groups, and Everyone with access listing the owner and the other member of the group](../../../images/tutorials/workshop/ep4_share.webp){ .ws-shot }
 
 !!! challenge "Challenge A.2: who sees what?"
     Before step 4, can someone from the other group open your dashboard? After a volunteer switches their project to **Public**, who sees it?

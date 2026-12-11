@@ -21,8 +21,8 @@ description: "Hands-on 1: build a project from a folder of three nf-core/viralre
 
 You describe a folder **yourself**, with no template: this is how you start with a workflow Depictio does not know yet. The folder holds three weekly runs of nf-core/viralrecon (16 SARS-CoV-2 samples each, 48 in all) and the sample sheet. **The builder runs where your files are: nothing is uploaded until you ingest.** It writes a **project file**, `project.yaml`, next to the data, and `depictio ingest` reads it.
 
-![A project file or a template. Episode 1: your folder, the project.yaml you wrote with the builder, four data collections, a dashboard you build. Episode 2: a run folder, recognised, and a template made of a project, recipes and a dashboard; it gives fifteen data collections and a dashboard of eight tabs.](../../images/tutorials/workshop-cli/diagrams/project-vs-template_light.png#only-light){ .ws-diagram }
-![A project file or a template. Episode 1: your folder, the project.yaml you wrote with the builder, four data collections, a dashboard you build. Episode 2: a run folder, recognised, and a template made of a project, recipes and a dashboard; it gives fifteen data collections and a dashboard of eight tabs.](../../images/tutorials/workshop-cli/diagrams/project-vs-template_dark.png#only-dark){ .ws-diagram }
+![A project file or a template. Episode 1: your folder, the project.yaml you wrote with the builder, four data collections, a dashboard you build. Episode 2: a run folder, recognised, and a template made of a project, recipes and a dashboard; it gives fifteen data collections and a dashboard of eight tabs.](../../../images/tutorials/workshop-cli/diagrams/project-vs-template_light.png#only-light){ .ws-diagram }
+![A project file or a template. Episode 1: your folder, the project.yaml you wrote with the builder, four data collections, a dashboard you build. Episode 2: a run folder, recognised, and a template made of a project, recipes and a dashboard; it gives fifteen data collections and a dashboard of eight tabs.](../../../images/tutorials/workshop-cli/diagrams/project-vs-template_dark.png#only-dark){ .ws-diagram }
 
 A **project file** describes one folder. A **template** is a project plus dashboards, written for any run of one pipeline version, so there is nothing to write. This episode uses the builder; [episode 2](nf-core-run.md) uses a template.
 
@@ -80,7 +80,7 @@ In the builder, you name your project, then go through four steps, detailed belo
 
 On **Source & project**, the data root is your folder, and the project file will be written next to the data. Type a **Project name** of your own, unique on the server, such as `yourname-viralrecon-runs`. The project is private by default. Click **Workflow →**.
 
-![Source and project: data root viralrecon-runs and a project name](../../images/tutorials/workshop-cli/ep1vr_1_source.jpg){ .ws-shot }
+![Source and project: data root viralrecon-runs and a project name](../../../images/tutorials/workshop-cli/ep1vr_1_source.jpg){ .ws-shot }
 
 ## :material-folder-multiple-outline: Step 3: the workflow and the data collections { #collections }
 
@@ -90,11 +90,11 @@ On **Workflow**, the builder has already read the folder: the structure is **Seq
 2. Open **More about the workflow**, paste `https://github.com/nf-core/viralrecon` in **Repository URL** and click **Fetch**. Fetch also overwrites the name and the version: set **Name** back to `viralrecon` and empty **Workflow version**.
 3. Click **Data collections →**.
 
-    ![Workflow step: name, engine, 3 runs and repository URL](../../images/tutorials/workshop-cli/ep1vr_2_workflow.jpg){ .ws-shot }
+    ![Workflow step: name, engine, 3 runs and repository URL](../../../images/tutorials/workshop-cli/ep1vr_2_workflow.jpg){ .ws-shot }
 
 4. Under **What every run contains**, click **Add all as collections**. Three collections appear:
 
-    ![Data collections step: What every run contains, with Add all as collections](../../images/tutorials/workshop-cli/ep1vr_3_run_contents.jpg){ .ws-shot }
+    ![Data collections step: What every run contains, with Add all as collections](../../../images/tutorials/workshop-cli/ep1vr_3_run_contents.jpg){ .ws-shot }
 
     | Collection | Type | Reads |
     |---|---|---|
@@ -108,7 +108,7 @@ On **Workflow**, the builder has already read the folder: the structure is **Seq
 6. In the file tree, click `samplesheet.csv` (type **Metadata**) and click **Add to viralrecon**.
 7. Click **Review & create →**.
 
-    ![The four collections: multiqc, nextclade, variants and samplesheet](../../images/tutorials/workshop-cli/ep1vr_4_collections.jpg){ .ws-shot }
+    ![The four collections: multiqc, nextclade, variants and samplesheet](../../../images/tutorials/workshop-cli/ep1vr_4_collections.jpg){ .ws-shot }
 
 ## :material-link-variant: Step 4: links, preview, project file { #review }
 
@@ -120,11 +120,11 @@ On **Review & create**, a **link** says which identifiers match between two coll
 | `variants` | direct | `SAMPLE` |
 | `nextclade` | direct | `sample` (the wildcard column) |
 
-![Review and create: the three links from samplesheet.sample](../../images/tutorials/workshop-cli/ep1vr_5_links.jpg){ .ws-shot }
+![Review and create: the three links from samplesheet.sample](../../../images/tutorials/workshop-cli/ep1vr_5_links.jpg){ .ws-shot }
 
 Click **Preview the ingestion**, a dry run that should read **4/4 collections ready**. Then click **Write project file**: the panel shows `viralrecon-runs/project.yaml` and the command to run next. You can now stop the builder with <kbd>Ctrl</kbd>+<kbd>C</kbd>, or leave it and use a second terminal.
 
-![Preview with 4 of 4 collections ready, then Project file written](../../images/tutorials/workshop-cli/ep1vr_6_written.jpg){ .ws-shot }
+![Preview with 4 of 4 collections ready, then Project file written](../../../images/tutorials/workshop-cli/ep1vr_6_written.jpg){ .ws-shot }
 
 ## :material-database-import-outline: Step 5: ingest the project file { #ingest }
 
@@ -149,7 +149,7 @@ $ depictio ingest --project-config-path viralrecon-runs/project.yaml
 
 Open the **Project** link: you see the workflow, its 3 runs, 4 data collections and 3 links.
 
-![The project page: one workflow, four data collections, three links](../../images/tutorials/workshop-cli/ep1vr_7_project.jpg){ .ws-shot }
+![The project page: one workflow, four data collections, three links](../../../images/tutorials/workshop-cli/ep1vr_7_project.jpg){ .ws-shot }
 
 ## :material-view-dashboard-outline: Step 6: a dashboard { #dashboard }
 
@@ -175,7 +175,7 @@ Build a dashboard of your own. The table below suggests components: use some, al
 
 The filters read a column of `samplesheet`, and the links start there: that is how they reach `nextclade`, `variants` and `multiqc`. Links go one way: a filter on `variants` would not narrow `samplesheet`.
 
-![An example dashboard: site filter, Samples card, nextclade table, variants scatter plot and fastp plot](../../images/tutorials/workshop-cli/ep1vr_8_dashboard.jpg){ .ws-shot }
+![An example dashboard: site filter, Samples card, nextclade table, variants scatter plot and fastp plot](../../../images/tutorials/workshop-cli/ep1vr_8_dashboard.jpg){ .ws-shot }
 
 !!! challenge "Challenge: the samples that failed"
     With the suggested dashboard, pick **Grenoble**. The first card reads 18, the second fewer: how many Grenoble samples failed Nextclade? Then pick **Hinxton**: how many failed there?
@@ -183,7 +183,7 @@ The filters read a column of `samplesheet`, and the links start there: that is h
     ??? solution "Solution"
         **Grenoble**: 18 samples, 17 in the table, so **1** failed (`SAMPLE_26`): it is in `samplesheet` but has no Nextclade file and no variants. **Hinxton**: 15 and 13, so **2** failed (`SAMPLE_23` and `SAMPLE_39`). The fourth, `SAMPLE_22`, is in Heidelberg.
 
-        ![The dashboard filtered on Grenoble: the card reads 18, the table 17 rows](../../images/tutorials/workshop-cli/ep1vr_9_grenoble.jpg){ .ws-shot }
+        ![The dashboard filtered on Grenoble: the card reads 18, the table 17 rows](../../../images/tutorials/workshop-cli/ep1vr_9_grenoble.jpg){ .ws-shot }
 
 !!! keypoints "Key points"
     - `depictio project-builder <folder>` runs where the files are: nothing leaves your machine until `depictio ingest`.
@@ -195,7 +195,7 @@ The filters read a column of `samplesheet`, and the links start there: that is h
 
     ```console
     $ cd ~/depictio-workshop
-    $ curl -L -O https://depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/viralrecon-runs-dashboard.yaml
+    $ curl -L -O https://depictio.github.io/depictio-docs/latest/tutorials/workshop-2026-12/day2/viralrecon-runs-dashboard.yaml
     $ depictio dashboard import viralrecon-runs-dashboard.yaml --project <ID>
     ✓ Dashboard imported successfully!
     ```

@@ -7,10 +7,10 @@ glightbox: true
 
 # :material-hammer-wrench: Depictio: build and share
 
-<p class="ws-lead">The second <a href="../courses/">hands-on course</a>. Where <a href="../workshop/">Depictio in the browser</a> stays in the browser, here you build projects with the Depictio command line: first without a template, in the Project Builder, then with the template of an nf-core pipeline. Then you work on the dashboard together. Everything is nf-core/viralrecon and runs on the EMBL JupyterHub. Day 2 is on 16 December.</p>
+<p class="ws-lead">The second <a href="../../courses/">hands-on course</a>. Where <a href="../day1/">Depictio in the browser</a> stays in the browser, here you build projects with the Depictio command line: first without a template, in the Project Builder, then with the template of an nf-core pipeline. Then you work on the dashboard together. Everything is nf-core/viralrecon and runs on the EMBL JupyterHub. Day 2 is on 16 December.</p>
 
-![The CLI runs where the files are (a laptop, a server or cluster, the end of a Nextflow run, a scheduled job), reads the folder, writes the tables to the server's storage and records the project; the browser shows the dashboard](../../images/tutorials/workshop-cli/diagrams/cli-flow_light.png#only-light){ .ws-diagram }
-![The CLI runs where the files are (a laptop, a server or cluster, the end of a Nextflow run, a scheduled job), reads the folder, writes the tables to the server's storage and records the project; the browser shows the dashboard](../../images/tutorials/workshop-cli/diagrams/cli-flow_dark.png#only-dark){ .ws-diagram }
+![The CLI runs where the files are (a laptop, a server or cluster, the end of a Nextflow run, a scheduled job), reads the folder, writes the tables to the server's storage and records the project; the browser shows the dashboard](../../../images/tutorials/workshop-cli/diagrams/cli-flow_light.png#only-light){ .ws-diagram }
+![The CLI runs where the files are (a laptop, a server or cluster, the end of a Nextflow run, a scheduled job), reads the folder, writes the tables to the server's storage and records the project; the browser shows the dashboard](../../../images/tutorials/workshop-cli/diagrams/cli-flow_dark.png#only-dark){ .ws-diagram }
 
 <div class="ws-meta" markdown>
 <span class="ws-chip" markdown="span">:material-console: **Some terminal practice**</span> <span class="ws-chip" markdown="span">:material-domain: **EMBL JupyterHub, nothing to install**</span> <span class="ws-chip" markdown="span">:material-account-group-outline: **EMBL only**</span>
@@ -83,7 +83,7 @@ Nothing to install on the EMBL JupyterHub: open it before the day and check [Set
 
 <div class="grid cards ws-data" markdown>
 
--   ![nf-core](../../images/pipeline-templates/nf-core/ampliseq/nf-core.png){ .ws-logo .off-glb } **viralrecon-runs: 3 runs**
+-   ![nf-core](../../../images/pipeline-templates/nf-core/ampliseq/nf-core.png){ .ws-logo .off-glb } **viralrecon-runs: 3 runs**
 
     ---
 
@@ -91,7 +91,7 @@ Nothing to install on the EMBL JupyterHub: open it before the day and check [Set
 
     Episode 1 and Going further · [nf-core/viralrecon](https://nf-co.re/viralrecon/2.3)
 
--   ![nf-core](../../images/pipeline-templates/nf-core/ampliseq/nf-core.png){ .ws-logo .off-glb } **viralrecon.zip: a full run**
+-   ![nf-core](../../../images/pipeline-templates/nf-core/ampliseq/nf-core.png){ .ws-logo .off-glb } **viralrecon.zip: a full run**
 
     ---
 
@@ -119,7 +119,7 @@ Nothing to install on the EMBL JupyterHub: open it before the day and check [Set
     ---
 
     - Running commands in a terminal: `cd`, `ls`, `unzip`, pasting a command and reading what it prints.
-    - The words of the browser course: project, data collection, link, run, dashboard (see the [Reference](../workshop/reference.md)).
+    - The words of the browser course: project, data collection, link, run, dashboard (see the [Reference](../day1/reference.md)).
     - No coding: you run commands, you never write a script.
 
 </div>
