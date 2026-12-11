@@ -3,8 +3,8 @@
     "version": "v1.24.3",
     "title": "v1.24.3",
     "aliases": [
-      "stable",
-      "latest"
+      "latest",
+      "stable"
     ]
   },
   {
@@ -480,56 +480,6 @@
   {
     "version": "v0.3.1",
     "title": "v0.3.1",
-    "aliases": []
-  },
-  {
-    "version": "v0.3.0",
-    "title": "v0.3.0",
-    "aliases": []
-  },
-  {
-    "version": "v0.2.1",
-    "title": "v0.2.1",
-    "aliases": []
-  },
-  {
-    "version": "v0.2.0",
-    "title": "v0.2.0",
-    "aliases": []
-  },
-  {
-    "version": "v0.1.1",
-    "title": "v0.1.1",
-    "aliases": []
-  },
-  {
-    "version": "v0.1.0",
-    "title": "v0.1.0",
-    "aliases": []
-  },
-  {
-    "version": "v0.0.6",
-    "title": "v0.0.6",
-    "aliases": []
-  },
-  {
-    "version": "v0.0.5",
-    "title": "v0.0.5",
-    "aliases": []
-  },
-  {
-    "version": "v0.0.4",
-    "title": "v0.0.4",
-    "aliases": []
-  },
-  {
-    "version": "v0.0.3",
-    "title": "v0.0.3",
-    "aliases": []
-  },
-  {
-    "version": "v0.0.1",
-    "title": "v0.0.1",
     "aliases": []
   }
 ]
