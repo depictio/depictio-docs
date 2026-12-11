@@ -13,9 +13,11 @@
    document$ rather than once on DOMContentLoaded.
 
    When the showcase server cannot be reached, the frame gives way to the
-   page's first dashboard screenshot. The probe loads the viewer's favicon: an
-   image request needs no CORS, and an error page fails it like a dead host. */
-const PROBE_TIMEOUT_MS = 8000;
+   page's first dashboard screenshot. The probe fetches the viewer's 1 KB index
+   page in no-cors mode: any HTTP answer resolves (opaque), a dead host rejects.
+   It used to load the 320 KB favicon, which could miss the timeout on a slow
+   link and flip a live showcase to the screenshot. */
+const PROBE_TIMEOUT_MS = 12000;
 const SHOWCASE_BASE = 'https://showcases.depictio.embl.org/dashboard/';
 const LABEL = 'Live showcase';
 
@@ -23,17 +25,11 @@ const LABEL = 'Live showcase';
 const showcaseUrl = (value) => (/^https?:\/\//.test(value) ? value : SHOWCASE_BASE + value);
 
 function probeShowcase(src) {
-  return new Promise((resolve) => {
-    const img = new Image();
-    const done = (ok) => {
-      clearTimeout(timer);
-      resolve(ok);
-    };
-    const timer = setTimeout(() => done(false), PROBE_TIMEOUT_MS);
-    img.onload = () => done(true);
-    img.onerror = () => done(false);
-    img.src = new URL('/dashboard/favicon.svg', src).href;
-  });
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), PROBE_TIMEOUT_MS);
+  return fetch(new URL('/dashboard/', src).href, { mode: 'no-cors', cache: 'no-store', signal: ctrl.signal })
+    .then(() => true, () => false)
+    .finally(() => clearTimeout(timer));
 }
 
 function showScreenshot(box, frame) {
