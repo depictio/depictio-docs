@@ -25,7 +25,7 @@ glightbox: true
 There are two ways to bring the data in:
 
 - **Read in place**: the run stays in its bucket and nothing is uploaded from your computer. Depictio still copies the tables it builds from it into its own storage (the dashboards read that copy), not the run's other files. This is what you do for the run.
-- **Upload**: the files are copied into Depictio, and each becomes a data collection. This is what you do for `sampling_sites.tsv`.
+- **Upload**: the files are copied into Depictio, and each becomes a data collection. You do this in the optional [Create a project from files](from-a-file.md).
 
 You can use both in the same step.
 

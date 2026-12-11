@@ -169,6 +169,7 @@ Build a dashboard of your own. The table below suggests components: use some, al
     | :octicons-table-24:{ .dp-table } **Table** (full width) | `nextclade` | In **Columns visibility**, keep `sample`, `clade`, `qc.overallScore` and `qc.overallStatus` |
     | :material-chart-box:{ .dp-figure } **Figure** | `variants` | **Scatter Plot**; **X axis** `POS`; **Y axis** `AF`; **Color by** `EFFECT`; **Hover title** `SAMPLE` |
     | :depictio-multiqc:{ .dp-multiqc } **MultiQC** | `multiqc` | **Module** `fastp`; **Plot** `Filtered Reads` |
+    | :material-flask-outline:{ .dp-advanced-viz } **Advanced viz** | `variants` | **Lollipop plot**; **Column bindings** `feature_id` = `GENE`, `position` = `POS`, `category` = `EFFECT`; optional `effect` = `AF` (stem height) |
 
 3. Arrange the components as you like, then click **Save**.
 4. Try the filters: pick a site, or move the **ct_value** range. Everything linked follows. With the suggested components, the two cards read **48** and **44** without a filter; the difference is the 4 samples that failed Nextclade.

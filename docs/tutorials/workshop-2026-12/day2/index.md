@@ -109,7 +109,7 @@ Nothing to install on the EMBL JupyterHub: open it before the day and check [Set
 
     ---
 
-    - **EMBL**: nothing to install. The CLI (1.24.10) and the Project Builder are ready on the EMBL JupyterHub test instance ([Setup](setup.md#install-the-cli)); its address comes by e-mail.
+    - **EMBL**: nothing to install. The CLI (1.24.11) and the Project Builder are ready on the EMBL JupyterHub test instance ([Setup](setup.md#install-the-cli)); its address comes by e-mail.
     - Without an EMBL account, use the workshop [GitHub Codespace](setup.md#install-the-cli). Your own laptop also works ([Setup](setup.md#install-the-cli)).
     - A network that reaches the workshop server **and** its storage: [Setup](setup.md) checks both. Try it before the day.
     - The workshop server link (in the Zoom chat) and a personal account.

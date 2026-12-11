@@ -98,7 +98,7 @@ After the setup, the episodes take you through three roles, one after the other.
 | :material-pencil-outline: **Designer** | 2 | Change a dashboard, in your own copy; never the data |
 | :material-plus-box-outline: **Creator** | 3, then the two optional ones | Bring data in, from a pipeline run or from files; share the project; add new data and follow what changed |
 
-## Two datasets
+## Dataset
 
 <div class="grid cards ws-data" markdown>
 
@@ -109,14 +109,6 @@ After the setup, the episodes take you through three roles, one after the other.
     16S amplicon sequencing, the AWS megatest run: 12 samples from soil, sediment and water. In Depictio: 23 data collections and a dashboard of seven tabs.
 
     Episodes 1, 2, 3 and 4 · [nf-core/ampliseq](https://nf-co.re/ampliseq/2.18.0)
-
--   :material-penguin: **Palmer Penguins**
-
-    ---
-
-    Penguins from three islands in Antarctica. Two tables, a census and the measurements, joined on `individual_id` into a third: 223 penguins from the 2007 and 2008 seasons in the optional episode on files, then 119 more from 2009 in the optional episode on a new run, 342 in all.
-
-    Optional episodes · [palmerpenguins](https://allisonhorst.github.io/palmerpenguins/), CC0
 
 </div>
 
