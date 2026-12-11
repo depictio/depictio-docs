@@ -539,13 +539,13 @@ workflows:
 
             # Where the track files are. A track uri is one of:
             #   - a relative path: uploaded to Depictio's S3 at ingestion
-            #   - s3://bucket/key or https://host/path: read in place
+            #   - s3://bucket/key or https://host/path: read in place by the browser (not copied)
             tracks_base_path:
               null # Optional: local folder relative uris resolve against
               # (default: the manifest's folder)
             remote_base_uri:
               null # Optional: s3:// or https:// prefix relative uris are read
-              # in place under, instead of being uploaded
+              # in place under (not copied), instead of being uploaded
             direct_access:
               false # Optional: let the browser fetch https:// tracks itself
               # (the host must send CORS and Range headers)

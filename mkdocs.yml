@@ -397,19 +397,13 @@ nav:
             - 4. Showcases: tutorials/workshop/showcases.md
             - Optional · Create a project from files: tutorials/workshop/from-a-file.md
             - Reference: tutorials/workshop/reference.md
-            - Instructor notes: tutorials/workshop/facilitators.md
-          - Depictio from the command line:
+          - "Depictio: build and share":
             - tutorials/workshop-cli/index.md
             - 0. Setup: tutorials/workshop-cli/setup.md
-            - 1. Your own tables, no template: tutorials/workshop-cli/project-builder.md
-            - 2. An nf-core run from the terminal: tutorials/workshop-cli/nf-core-run.md
+            - 1. A project without a template: tutorials/workshop-cli/project-builder.md
+            - 2. An nf-core run with its template: tutorials/workshop-cli/nf-core-run.md
             - 3. Work on your dashboard, together: tutorials/workshop-cli/collaborate-and-export.md
-            - Going further:
-              - tutorials/workshop-cli/going-further.md
-              - A project file by hand: tutorials/workshop-cli/first-project.md
-              - A new season: tutorials/workshop-cli/own-tables.md
-              - A dashboard as code: tutorials/workshop-cli/dashboard-as-code.md
-            - Instructor notes: tutorials/workshop-cli/facilitators.md
+            - Going further: tutorials/workshop-cli/going-further.md
   - Features:
       - Overview: features/README.md
       - Dashboards:

@@ -7,7 +7,7 @@ glightbox: true
 # 0. Setup
 
 <div class="ws-strip" markdown>
-[**0** Setup](get-started.md){ .ws-ep0 .ws-here } [**1** Read](view.md){ .ws-ep1 } [**2** Edit](edit-your-copy.md){ .ws-ep2 } [**3** From a run](from-nf-core-run.md){ .ws-ep3 } [**4** Showcases](showcases.md){ .ws-ep6 } [**+** From files](from-a-file.md){ .ws-ep4 }
+[**0** Setup](get-started.md){ .ws-ep0 .ws-here } [**1** Read](view.md){ .ws-ep1 } [**2** Edit](edit-your-copy.md){ .ws-ep2 } [**3** Create](from-nf-core-run.md){ .ws-ep3 } [**4** Showcases](showcases.md){ .ws-ep6 } [**+** From files](from-a-file.md){ .ws-ep4 }
 </div>
 
 <div class="ws-meta ws-ep0" markdown>
@@ -68,6 +68,7 @@ More words in the [Reference](reference.md); the full picture in [Data model](..
     - A link matches the identifiers of two data collections, so a filter on one narrows the other.
     - A dashboard is made of components that read the data collections.
 
-<div class="ws-next" markdown>
+<div class="ws-next ws-pn" markdown>
+[<span class="ws-k">Back to</span><span class="ws-t">Depictio in the browser</span>](index.md){ .ws-prev .ws-ep0 }
 [<span class="ws-k">Next episode</span><span class="ws-t">1. Read a shared dashboard</span>](view.md){ .ws-go .ws-ep1 }
 </div>

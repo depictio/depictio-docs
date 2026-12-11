@@ -7,7 +7,7 @@ glightbox: true
 # 4. Showcases
 
 <div class="ws-strip" markdown>
-[**0** Setup](get-started.md){ .ws-ep0 } [**1** Read](view.md){ .ws-ep1 } [**2** Edit](edit-your-copy.md){ .ws-ep2 } [**3** From a run](from-nf-core-run.md){ .ws-ep3 } [**4** Showcases](showcases.md){ .ws-ep6 .ws-here } [**+** From files](from-a-file.md){ .ws-ep4 }
+[**0** Setup](get-started.md){ .ws-ep0 } [**1** Read](view.md){ .ws-ep1 } [**2** Edit](edit-your-copy.md){ .ws-ep2 } [**3** Create](from-nf-core-run.md){ .ws-ep3 } [**4** Showcases](showcases.md){ .ws-ep6 .ws-here } [**+** From files](from-a-file.md){ .ws-ep4 }
 </div>
 
 <div class="ws-meta ws-ep6" markdown>
@@ -25,7 +25,7 @@ glightbox: true
     - Find a showcase dashboard and explore its tabs.
     - Spot the advanced components: genome browser, 3D structure, map.
 
-In episode 3 you built the dashboard of one pipeline, nf-core/ampliseq, from its template. Depictio has a template for **42 nf-core pipelines**, and the **showcases** server shows what each one gives you: a dashboard per pipeline, built on a test run. The instructor gives a short tour first, then you explore on your own.
+The server **showcases.depictio.embl.org** holds a dashboard for each of the **42 nf-core pipeline templates**, built on a test run. In episode 3 you built the one of nf-core/ampliseq from its template. You are a **reader** again: nothing to build, only to explore. The instructor gives a short tour first, then you explore on your own.
 
 ## :material-view-gallery-outline: Hands-on 4 · Explore a showcase { #showcases }
 
@@ -35,7 +35,7 @@ In episode 3 you built the dashboard of one pipeline, nf-core/ampliseq, from its
 2. In the search box, type the name of your pipeline, or `viralrecon`. For viralrecon, open the card of the project **viralrecon-3.0.0-test** (8 tabs).
 3. Read the **Overview** tab first: it says what each tab answers. Then open any tab from the left panel. They follow the steps of the pipeline, from quality to results.
 4. In each tab, scroll down and play: hover a point, click a row of a table, open the **Filters** panel and try one filter, as in episode 1.
-5. Look for what you have not seen in the earlier episodes, and post one in the Zoom chat: the tab and the title of the component.
+5. In the Zoom chat, paste a screenshot of the component you liked most, and say which pipeline it comes from.
 
 ![The Dashboards page in the Thumbnails view, searched for viralrecon: three cards, the middle one is the project viralrecon-3.0.0-test with 8 tabs](../../images/tutorials/workshop/showcases_search.jpg){ .ws-shot }
 
@@ -59,7 +59,7 @@ In episode 3 you built the dashboard of one pipeline, nf-core/ampliseq, from its
         | Component | Pipeline · tab |
         |---|---|
         | Genome browser | viralrecon · Variants. sarek, atacseq, chipseq, cutandrun, drop · Locus. rnavar · Genome. rnaseq · Gene Explorer. oncoanalyser · Small variants |
-        | 3D | proteinfold · Structure, Predicted error. viralrecon · Lineage & Clustering (the PCA: see the Bonus) |
+        | 3D | proteinfold · Structure, Predicted error. viralrecon · Lineage & Clustering (the PCA has a 3D view) |
         | Map | ampliseq (copy) · Sampling Campaign |
         | Phylogenetic tree | ampliseq · Phylogeny |
         | Sankey diagram | viralrecon · Lineage & Clustering. mag · Taxonomy |
@@ -78,14 +78,7 @@ In episode 3 you built the dashboard of one pipeline, nf-core/ampliseq, from its
     - A dashboard comes from a template: the same interface (tabs, filters, search), filled with the data of one pipeline.
     - Beyond charts and tables, a dashboard can hold a genome browser, a 3D structure or a map, and they follow the filters like any other card.
 
-??? note "Bonus · Make a plot 3D"
-    In the **Lineage & Clustering** tab of viralrecon, scroll down to **Samples by shared mutations (PCA)**. In its controls, at the right, switch **View** from **2D** to **3D**. Then drag the plot.
-
-    ??? solution "Solution"
-        The same samples are now placed on three axes, PC1, PC2 and PC3, and you can rotate them.
-
-        ![The PCA of viralrecon in 3D: three samples on the axes PC1, PC2 and PC3, with the View control set to 3D](../../images/tutorials/workshop/showcases_pca3d.jpg){ .ws-shot }
-
-<div class="ws-next" markdown>
+<div class="ws-next ws-pn" markdown>
+[<span class="ws-k">Previous</span><span class="ws-t">3. Create a project from an nf-core run</span>](from-nf-core-run.md){ .ws-prev .ws-ep3 }
 [<span class="ws-k">Optional</span><span class="ws-t">Create a project from files</span>](from-a-file.md){ .ws-go .ws-ep4 }
 </div>

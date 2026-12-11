@@ -1,38 +1,30 @@
 ---
 glightbox: true
-title: "2. An nf-core run from the terminal"
+title: "2. An nf-core run with its template"
 description: "Turn an nf-core/viralrecon results folder into a Depictio project with no project file: two warm-up commands, a dry run, then the ingestion, and the dashboard the template built."
 ---
 
-# 2. An nf-core run from the terminal
+# 2. An nf-core run with its template
 
 <div class="ws-strip" markdown>
-[**0** Setup](setup.md){ .ws-ep0 } [**1** Your tables](project-builder.md){ .ws-ep1 } [**2** nf-core run](nf-core-run.md){ .ws-ep2 .ws-here } [**3** Together](collaborate-and-export.md){ .ws-ep3 } [**+** Going further](going-further.md){ .ws-ep4 }
+[**0** Setup](setup.md){ .ws-ep0 } [**1** No template](project-builder.md){ .ws-ep1 } [**2** nf-core run](nf-core-run.md){ .ws-ep2 .ws-here } [**3** Together](collaborate-and-export.md){ .ws-ep3 } [**+** Going further](going-further.md){ .ws-ep4 }
 </div>
 
 <div class="ws-meta ws-ep2" markdown>
-<span class="ws-chip" markdown="span">:material-console: **Creator, from the terminal**</span> <span class="ws-chip" markdown="span">![nf-core](../../images/pipeline-templates/nf-core/ampliseq/nf-core.png){ .ws-logo .off-glb } **nf-core/viralrecon 3.0.0**</span> <span class="ws-chip" markdown="span">:material-timer-outline: **Hands-on 2 · 15 min**</span>
+<span class="ws-chip" markdown="span">:material-console: **Creator, from the terminal**</span> <span class="ws-chip" markdown="span">![nf-core](../../images/pipeline-templates/nf-core/ampliseq/nf-core.png){ .ws-logo .off-glb } **nf-core/viralrecon 3.0.0**</span> <span class="ws-chip" markdown="span">:material-timer-outline: **Hands-on 2 · 10 min**</span>
 </div>
 
 !!! overview "Overview"
-    **Questions**
-
-    - Do I have to write a project file for an nf-core run?
-    - How do I check what will happen before anything is sent?
-
-    **Objectives**
-
-    - Run two small commands: check the connection, ask the catalog about a tool.
     - Dry-run a run folder: the CLI finds the pipeline and its template.
     - Ingest the run into a project of your own, and open its dashboard.
 
-In episode 1 you described your own tables in the Project Builder. For a pipeline Depictio knows, a **template** does it for you: the CLI recognises the pipeline and its version from the results folder, and brings the data collections and the dashboard with it. The run here is **nf-core/viralrecon 3.0.0**: SARS-CoV-2 genomes from amplicon reads, three samples.
+For a pipeline Depictio knows, a **template** brings the project **and its dashboards**: the CLI recognises the pipeline and its version from the results folder, so there is no project file to write (see the [diagram](project-builder.md)). The run here is **nf-core/viralrecon 3.0.0**, with three SARS-CoV-2 samples.
 
-Every command runs in `~/depictio-workshop`, with the environment of [Setup](setup.md) active.
+Every command runs in `~/depictio-workshop`.
 
 ## :material-console-line: Hands-on 2 · Step 1: two warm-up commands { #warm-up }
 
-First, the connection: the same check as in Setup.
+First, the connection check from Setup:
 
 ```console
 $ depictio config check
@@ -47,36 +39,39 @@ $ depictio config check
 ✓ S3 storage configuration is valid
 ```
 
-Then ask the CLI what it knows about one tool of the run, **Pangolin**, which names the lineage of each genome:
+Then ask the catalog what Depictio reads in the outputs of a tool, here **Pangolin**, which names the lineage of each genome:
 
-```console
-$ depictio catalog info pangolin
-Pangolin  (pangolin)
-  Assigns SARS-CoV-2 genomes to global outbreak lineages.
-  homepage:  https://github.com/cov-lineages/pangolin
-  bio.tools: https://bio.tools/pangolin_cov-lineages
-  nf-core:   https://github.com/nf-core/modules/tree/master/modules/nf-core/pangolin/run
+<div class="highlight dp-ansi"><pre><code><span class="a-p">$</span> depictio catalog info <span class="a-hi">pangolin</span>
+<span class="a-b a-mag">Pangolin</span> <span class="a-b">(</span><span class="a-cyan">pangolin</span><span class="a-b">)</span>  <span class="a-dim">v1.</span><span class="a-b a-dim a-cyan">1.1</span>
+Assigns SARS-CoV-<span class="a-b a-cyan">2</span> genomes to global outbreak lineages.
+homepage · bio.tools · nf-core module
+<span class="a-dim">catalog:</span> <span class="a-u a-url">https://depictio.github.io/depictio-catalog/v1.24.7/#</span><span class="a-u a-url">tool</span><span class="a-u a-url">=</span><span class="a-u a-url">pangolin</span>
 
-  ── pangolin_report
-     Per-sample PANGO lineage report.
-     keyword: run
-     find:    {'filename': '*.pangolin.csv', 'path_glob_alt': []}
-     recipe:  pangolin/pangolin_lineages.py
-     render:  figure
-     render:  table
-     render:  card
-     render:  card
-```
+<span class="a-b">pangolin_report</span> — Per-sample PANGO lineage report.
+<span class="a-dim">Files      </span><span class="a-dim">  </span>files named *.pangolin.csv
+<span class="a-dim">Built by   </span><span class="a-dim">  </span>recipe <span class="a-cyan">pangolin/pangolin_lineages.py</span>
+<span class="a-dim">Columns (8)</span><span class="a-dim">  </span>sample<span class="a-dim">:String</span>  lineage<span class="a-dim">:String</span>  conflict<span class="a-dim">:Float64</span>  ambiguity_score<span class="a-dim">:Float64</span>
+<span class="a-dim">             </span>scorpio_call<span class="a-dim">:String</span>  scorpio_support<span class="a-dim">:Float64</span>  pangolin_version<span class="a-dim">:String</span>  qc_status<span class="a-dim">:String</span>
+<span class="a-dim">             </span><span class="a-dim">from the recipe</span>
+<span class="a-dim">Renders </span><span class="a-b a-dim">(</span><span class="a-b a-dim a-cyan">4</span><span class="a-b a-dim">)</span>
+  <span class="a-cyan">figure</span><span class="a-cyan"> </span><span class="a-green"> </span><span class="a-green">bar (count)</span><span class="a-green"> </span> "Lineage calls by QC status" <span class="a-dim"> </span><span class="a-dim">count by lineage, color=qc_status             </span>
+  <span class="a-cyan">table </span><span class="a-cyan"> </span><span class="a-green"> </span><span class="a-green">·          </span><span class="a-green"> </span> "Lineage report"             <span class="a-dim"> </span><span class="a-dim">all columns                                   </span>
+  <span class="a-cyan">card  </span><span class="a-cyan"> </span><span class="a-green"> </span><span class="a-green">·          </span><span class="a-green"> </span> "Lineages found"             <span class="a-dim"> </span><span class="a-dim">nunique(lineage) +count · top_n by lineage    </span>
+  <span class="a-cyan">card  </span><span class="a-cyan"> </span><span class="a-green"> </span><span class="a-green">·          </span><span class="a-green"> </span> "Sequences by QC status"     <span class="a-dim"> </span><span class="a-dim">count(qc_status) +nunique · donut by qc_status</span>
+<span class="a-dim">Source</span>   <span class="a-u a-url">https://github.com/depictio/depictio/blob/v1.24.7/depictio/catalog/pangolin/pangolin_lineages.py</span>
+<span class="a-dim">Preview</span>  depictio catalog preview pangolin_report
+         <span class="a-u a-url">https://depictio.github.io/depictio-catalog/v1.24.7/#</span><span class="a-u a-url">output</span><span class="a-u a-url">=</span><span class="a-u a-url">pangolin_report</span></code></pre></div>
 
-The catalog says which file of a run Depictio looks for (`*.pangolin.csv`), the script that turns it into a table (`recipe`), and the components it can draw from it (`render`). A template is a set of such outputs, one per tool of the pipeline.
+The catalog gives the files Depictio looks for (**Files**), the recipe and columns of the resulting table, and what Depictio draws from it (**Renders**). A template is a set of such outputs, one per tool of the pipeline.
 
 ## :material-folder-download-outline: Step 2: get the run { #get-the-run }
 
-Download [`viralrecon.zip`](viralrecon.zip) (1.3 MB): your browser saves it in `~/Downloads`. Move it to the workshop folder and unzip it there:
+Download [`viralrecon.zip`](viralrecon.zip) (1.2 MB) and unzip it:
 
 ```bash
-mv ~/Downloads/viralrecon.zip ~/depictio-workshop/
 cd ~/depictio-workshop
+curl -L -o viralrecon.zip \
+  https://depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/viralrecon.zip
 unzip viralrecon.zip
 ls viralrecon/run_1
 ```
@@ -85,13 +80,14 @@ ls viralrecon/run_1
 multiqc  pipeline_info  variants
 ```
 
-`viralrecon/` holds one run folder, `run_1/`: the part of the pipeline's results that the template reads.
+`viralrecon/run_1/` holds the part of the pipeline's results that the template reads.
+
+!!! note "Why two different zips?"
+    `viralrecon-runs.zip` of episode 1 has no `pipeline_info` folder, so no template matches and you used the Project Builder. `viralrecon.zip` (one complete nf-core/viralrecon 3.0.0 run) keeps its `pipeline_info`, which is how the CLI finds the template.
 
 ## :material-clipboard-check-outline: Step 3: the dry run { #dry-run }
 
-You write no project file: the template of nf-core/viralrecon 3.0.0 is one, written once for every run of that version. Always pass `--project` with a name of your own, here `yourname-viralrecon`: without it, the template's default name is used, the same for everyone.
-
-`--dry-run` checks every step and **sends nothing**. The full output, scroll inside the block:
+No project file is needed. **Always add `--project`** with a name of your own, here `yourname-viralrecon`: otherwise everyone gets the template's default name. `--dry-run` checks every step and **sends nothing**:
 
 <div class="ws-scroll" markdown>
 
@@ -192,21 +188,21 @@ $ depictio ingest viralrecon/ --project yourname-viralrecon --dry-run
 
 </div>
 
-1. **The pipeline**: the CLI read `pipeline_info/`, found nf-core/viralrecon 3.0.0, and picked the template of that version.
-2. **The template variables**: blanks the run fills in. This run has no groups of samples to compare: `GROUP_COL` reads `__no_group__`, and there is nothing to set.
-3. **The data collections**: one line per table of the template, with the files it found. A `scan` reads a file as it is; a `recipe` computes a table from files of the run (the `pangolin_lineages` line is the Pangolin output of step 1).
-4. **The verdict**: 15 tables will be written, none empty, none missing.
-5. **The eight steps** the ingestion will run, each saying what it *would* do.
+1. **Pipeline found.** The CLI read `pipeline_info/` and picked the template of that version.
+2. **Variables.** Blanks the run fills in. This run has no groups, so there is nothing to set.
+3. **One line per table**, with the files found. A `scan` reads a file as it is; a `recipe` computes a table from the run's files.
+4. **The verdict.** 15 tables will be written, none empty or missing.
+5. **Nothing sent.** The same 8 steps as the ingestion, only checked.
 
 !!! challenge "Challenge 2.1: one line, three files"
-    In the dry run, find the table made from the Pangolin files. How many files does it read, and why that number?
+    In the dry run, find the table made from the Pangolin files. How many files does it read, and why?
 
     ??? solution "Solution"
-        `pangolin_lineages`, a `recipe`, reads **3** files: one `*.pangolin.csv` per sample, the file `depictio catalog info pangolin` named in step 1. The recipe stacks them into one table of three rows, one lineage per sample.
+        `pangolin_lineages` reads **3** files: one `*.pangolin.csv` per sample. The recipe stacks them into one table, one lineage per sample.
 
 ## :material-database-import-outline: Step 4: ingest, then open the dashboard { #ingest }
 
-The same command without `--dry-run`. `--rich-tables` prints what each step does: the files scanned, a preview of each table and its statistics. It takes about 30 seconds. The full output, scroll inside the block:
+The same command without `--dry-run`. `--rich-tables` also prints a preview and statistics of each table. It takes about 30 seconds.
 
 <div class="ws-scroll" markdown>
 
@@ -726,42 +722,37 @@ Showing 9 of 9 rows, 10 of 102 columns [[3]]
 
 </div>
 
-1. **Check and create**: the template, the server, the storage, then the project is created on the server.
-2. **Scan**: the files of `run_1` that the template reads as they are, counted per table.
-3. **Process**: each table is computed and written to the server's storage. `--rich-tables` shows the MultiQC summary, then a preview and the statistics of each table.
+1. **Check and create**: template, server and storage are checked, then the project is created.
+2. **Scan**: the files of `run_1` that the template reads as they are.
+3. **Process**: each table is computed and written to the server's storage.
 4. **The dashboard**: the template's dashboard is created, and the CLI prints the addresses of the project and the dashboard.
 
-Open the **Project** link: the pipeline and its version, the run `run_1`, the 15 data collections, and the dashboard.
+Open the **Project** link: you see the pipeline and its version, the run `run_1`, 15 data collections and the dashboard.
 
-![Your project: nf-core/viralrecon 3.0.0, the run run_1, 15 data collections, and the nf-core/viralrecon dashboard](../../images/tutorials/workshop-cli/ep2vr_project.jpg){ .ws-shot }
+![Your project: nf-core/viralrecon 3.0.0, run_1, 15 data collections and the dashboard](../../images/tutorials/workshop-cli/ep2vr_project.jpg){ .ws-shot }
 
 Open the **nf-core/viralrecon** dashboard: eight tabs, from the quality of the run to the lineage of each sample. You work on it in episode 3.
 
-![The nf-core/viralrecon dashboard: the Overview tab, with the run, the six steps of the pipeline and the key figures](../../images/tutorials/workshop-cli/ep2vr_overview.jpg){ .ws-shot }
-
-!!! question "Check your understanding"
-    You ran the same command twice, with and without `--dry-run`. What did the first one change on the server, and what did the second one create?
-
-    ??? solution "Answer"
-        The dry run changed nothing: it checks the same steps and sends nothing. The ingestion created the project `yourname-viralrecon`, wrote its 15 tables to the server's storage, and created its dashboard. Your files stay in `~/depictio-workshop/viralrecon`.
+![The nf-core/viralrecon dashboard, Overview tab](../../images/tutorials/workshop-cli/ep2vr_overview.jpg){ .ws-shot }
 
 !!! keypoints "Key points"
-    - `depictio ingest <folder>` detects the pipeline and its version, and picks the template: no project file to write.
-    - `--dry-run` shows what each data collection finds, without sending anything: read it first.
-    - `--project` names the project: always pass it. `--rich-tables` shows what each step does.
+    - `depictio ingest <folder>` detects the pipeline and picks its template: no project file to write.
+    - `--dry-run` shows what will be ingested without sending anything: read it first.
+    - Always pass `--project` to name the project.
 
 ??? note "Bonus · What is in the run"
-    The zip holds the part of a viralrecon run that the template reads, from a run of the pipeline's `test` profile: three SARS-CoV-2 samples, two paired-end and one single-end.
+    The zip holds the part of a viralrecon `test` run that the template reads: three SARS-CoV-2 samples.
 
     | In `viralrecon/run_1/` | What the pipeline wrote | What Depictio makes of it |
     |---|---|---|
-    | `pipeline_info/` | the run's parameters and the versions of its tools | which pipeline and which version this is |
+    | `pipeline_info/` | the run's parameters and tool versions | which pipeline and version this is |
     | `multiqc/` | the MultiQC data and the summary of the variant calls | the MultiQC tab, the run summary table |
-    | `variants/bowtie2/` | the aligned reads (BAM, 12 % of the reads to keep the zip small) and the depth along the genome (mosdepth) | the coverage tables, and the reads in the genome browser |
-    | `variants/ivar/` | the variants (VCF), their long table, the consensus genomes with their Pangolin lineage and Nextclade clade | the variant tables, the lineage and clade tables, the variants in the genome browser |
+    | `variants/bowtie2/` | the aligned reads (BAM, subsampled) and the depth along the genome (mosdepth) | the coverage tables and the genome browser |
+    | `variants/ivar/` | the variants (VCF), consensus genomes, Pangolin lineages and Nextclade clades | the variant, lineage and clade tables |
 
     Ask the catalog about the other tools: `depictio catalog info nextclade`, `depictio catalog info mosdepth`.
 
-<div class="ws-next" markdown>
+<div class="ws-next ws-pn" markdown>
+[<span class="ws-k">Previous</span><span class="ws-t">1. A project without a template</span>](project-builder.md){ .ws-prev .ws-ep1 }
 [<span class="ws-k">Then</span><span class="ws-t">3. Work on your dashboard, together</span>](collaborate-and-export.md){ .ws-go .ws-ep3 }
 </div>
