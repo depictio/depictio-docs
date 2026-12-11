@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Hands-on 1: open the Guide, filter a dashboard on a habitat, read the filtered values and check the run in MultiQC, then compare two groups of samples. Two Bonus exercises and a Going further list follow.">
+        <meta name="description" content="Hands-on 1: open the Guide, filter a dashboard on a habitat, read the filtered values and check the run in MultiQC, then compare two groups of samples. A Going further list follows.">
       
       
       
@@ -8068,6 +8068,14 @@
 <div class="ws-meta ws-ep1">
 <p><span class="ws-chip" markdown="span"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4m0-6a2 2 0 1 1 0 4c-1.11 0-2-.89-2-2s.9-2 2-2m-.73 14H2v-3c0-2.67 5.33-4 8-4 1.04 0 2.5.21 3.86.61-.86.34-1.66.81-2.36 1.39-.5-.06-1-.1-1.5-.1-2.97 0-6.1 1.46-6.1 2.1v1.1h5.32c-.02.05-.05.1-.08.15l-.29.75.29.75c.04.08.09.16.13.25M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5"></path></svg></span> <strong>Reader</strong></span> <span class="ws-chip" markdown="span"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.59 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4m6 14c0 .5-2.13 2-6 2s-6-1.5-6-2v-2.23c1.61.78 3.72 1.23 6 1.23s4.39-.45 6-1.23zm0-4.55c-1.3.95-3.58 1.55-6 1.55s-4.7-.6-6-1.55V9.64c1.47.83 3.61 1.36 6 1.36s4.53-.53 6-1.36zM12 9C8.13 9 6 7.5 6 7s2.13-2 6-2 6 1.5 6 2-2.13 2-6 2"></path></svg></span> <strong>nf-core/ampliseq</strong></span> <span class="ws-chip" markdown="span"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20a7 7 0 0 1-7-7 7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7m7.03-12.61 1.42-1.42c-.45-.51-.9-.97-1.41-1.41L17.62 6c-1.55-1.26-3.5-2-5.62-2a9 9 0 0 0-9 9 9 9 0 0 0 9 9c5 0 9-4.03 9-9 0-2.12-.74-4.07-1.97-5.61M11 14h2V8h-2m4-7H9v2h6z"></path></svg></span> <strong>Hands-on 1 · 10 min</strong></span> <span class="ws-chip" markdown="span"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.36 6 .4 2H18v6h-3.36l-.4-2H7V6zM14 4H5v17h2v-7h5.6l.4 2h7V6h-5.6"></path></svg></span> <strong>After episode 0</strong></span></p>
 </div>
+<div class="admonition callout">
+<p class="admonition-title">You are a reader</p>
+<ul>
+<li>You open a dashboard shared with you, or a public one, as a collaborator, a PI, a reviewer or a public visitor would after it is published.</li>
+<li>nf-core/ampliseq ran on 12 samples from 4 habitats, and the dashboard is shared with you.</li>
+<li>You change nothing in the project: filters and groups stay with you.</li>
+</ul>
+</div>
 <div class="admonition overview">
 <p class="admonition-title">Overview</p>
 <p><strong>Questions</strong></p>
@@ -8079,12 +8087,11 @@
 <p><strong>Objectives</strong></p>
 <ul>
 <li>Open the Guide of a dashboard and use its <strong>Show me</strong> buttons.</li>
-<li>Filter the dashboard on a habitat.</li>
 <li>Read the filtered values, and find a MultiQC value with the dashboard search.</li>
 <li>Optional: save two groups in <strong>Analysis</strong> mode and compare them.</li>
 </ul>
 </div>
-<p>Open <strong>nf-core/ampliseq</strong> from <strong>Dashboards</strong>. You are a <strong>reader</strong>: you cannot change the dashboard or its data, and what you do changes only your own view.</p>
+<p>Open <strong>nf-core/ampliseq</strong> from <strong>Dashboards</strong>.</p>
 <h2 id="guide"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.5c-1.35-.85-3.8-1.5-5.5-1.5-1.65 0-3.35.3-4.75 1.05-.1.05-.15.05-.25.05-.25 0-.5-.25-.5-.5V6c.6-.45 1.25-.75 2-1 1.11-.35 2.33-.5 3.5-.5 1.95 0 4.05.4 5.5 1.5 1.45-1.1 3.55-1.5 5.5-1.5 1.17 0 2.39.15 3.5.5.75.25 1.4.55 2 1v14.6c0 .25-.25.5-.5.5-.1 0-.15 0-.25-.05-1.4-.75-3.1-1.05-4.75-1.05-1.7 0-4.15.65-5.5 1.5M12 8v11.5c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5V7c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5m1 3.5c1.11-.68 2.6-1 4.5-1 .91 0 1.76.09 2.5.28V9.23c-.87-.15-1.71-.23-2.5-.23q-2.655 0-4.5.84zm4.5.17c-1.71 0-3.21.26-4.5.79v1.69c1.11-.65 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24v-1.5c-.87-.16-1.71-.23-2.5-.23m2.5 2.9c-.87-.16-1.71-.24-2.5-.24-1.83 0-3.33.27-4.5.8v1.69c1.11-.66 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24z"></path></svg></span> Hands-on 1 · Step 1: open the Guide<a class="headerlink" href="#guide" title="Permanent link">¶</a></h2>
 <p>Every dashboard comes with a <strong>Guide</strong>: one page that explains how to move around it, filter it and read its components. We do this step together, live.</p>
 <ol>
@@ -8096,7 +8103,7 @@
 <h2 id="filter"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 13h12v-2H6M3 6v2h18V6M10 18h4v-2h-4z"></path></svg></span> Step 2: filter the samples<a class="headerlink" href="#filter" title="Permanent link">¶</a></h2>
 <ol>
 <li>Click <strong>Filters</strong> in the left sidebar. The panel is the same on every tab: <strong>Sample filters</strong>, <strong>Campaign design</strong> (date, site) and <strong>Environment</strong> (collapsed: click to open).</li>
-<li>Set <strong>Habitat</strong> to <em>Soil</em>. Open the tabs one after the other: the filter comes with you.</li>
+<li>Set <strong>Habitat</strong> to <em>Soil</em>. Open the tabs one after the other: the filter comes with you. To reset, click the red eraser in the panel header.</li>
 </ol>
 <p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../images/tutorials/workshop/app_community.webp" data-desc-position="bottom"><img alt="The Overview tab of the nf-core/ampliseq dashboard, with the Filters panel on the left" class="ws-shot" src="../../../../images/tutorials/workshop/app_community.webp"></a></p>
 <h2 id="values"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 18h2v-2h-2zm1-16A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-14a4 4 0 0 0-4 4h2a2 2 0 0 1 2-2 2 2 0 0 1 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5a4 4 0 0 0-4-4"></path></svg></span> Step 3: ask the values<a class="headerlink" href="#values" title="Permanent link">¶</a></h2>
@@ -8123,6 +8130,14 @@
 <p>Only <em>Soil</em>: 3 samples (SRR10102392, SRR10102393, SRR10102394) and 26 phyla, as with <strong>Habitat</strong> = <em>Soil</em>. Filters add up: a sample must pass all of them.</p>
 </details>
 </div>
+<div class="admonition question">
+<p class="admonition-title">Check your understanding</p>
+<p>You set a filter on <strong>Habitat</strong>, a column of the metadata. Why did the <strong>Phyla</strong> card, which reads the taxonomy, change too?</p>
+<details class="solution">
+<summary>Answer</summary>
+<p>The metadata is linked to the other data collections, so the filter reaches them. <strong>Sample filters</strong> carries a pin <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2z"></path></svg></span>, so its filters reach every tab. A box selection on a figure (Step 4) acts on its own tab only.</p>
+</details>
+</div>
 <h2 class="ws-analysis" id="groups"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 2h2v18h18v2H2zm7 8a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3m4-8a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3m5 10a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3"></path></svg></span> Step 4 (optional): Analysis mode, two groups, then Compare<a class="headerlink" href="#groups" title="Permanent link">¶</a></h2>
 <p>If you have time left. <strong>Analysis</strong> (bottom toolbar) keeps selections as named groups and compares them; groups stay in your browser. Clear all filters first. Use <strong>Water</strong> (<em>Riverwater</em>, <em>Groundwater</em>) and <strong>Solid</strong> (<em>Sediment</em>, <em>Soil</em>), so your results match the challenge.</p>
 <ol>
@@ -8132,14 +8147,6 @@
 <li>Turn on <strong>Compare groups in cards</strong>, then open <strong>Alpha Diversity</strong>: each card shows one value per group beside <strong>All</strong>.</li>
 </ol>
 <p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../images/tutorials/workshop/hands_groups.webp" data-desc-position="bottom"><img alt="Two saved groups, Water and Solid, colour the PCoA and the distance matrix" class="ws-shot" src="../../../../images/tutorials/workshop/hands_groups.webp"></a></p>
-<div class="admonition question">
-<p class="admonition-title">Check your understanding</p>
-<p>You filtered on <strong>Habitat</strong>, a column of the sample metadata, yet the <strong>Phyla</strong> card, which reads the taxonomy, changed. Why? Which of your two actions, the filter or a selection on a figure, reached the other tabs?</p>
-<details class="solution">
-<summary>Answer</summary>
-<p>The metadata is linked to the other data collections: the link carries the picked samples to every component that reads them. <strong>Sample filters</strong> carries a pin <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2z"></path></svg></span>, so its filters reach every tab. A selection, such as a box on the PCoA, acts on its own tab only.</p>
-</details>
-</div>
 <div class="admonition challenge">
 <p class="admonition-title">Challenge: compare two groups</p>
 <p>With your groups <strong>Water</strong> and <strong>Solid</strong>, read the <strong>Shannon</strong> and <strong>Observed ASVs</strong> cards of <strong>Alpha Diversity</strong>. Which group is the more diverse, and by how much?</p>
@@ -8158,53 +8165,13 @@
 <li>As a reader, the dashboard and its data are read only. Others see your view only through a view link.</li>
 </ul>
 </div>
-<details class="note">
-<summary>Bonus · Label samples in Metadata mode, on the ampliseq dashboard</summary>
-<p>Label the 12 samples, then colour the ampliseq figures by your labels. Labels are yours alone.</p>
-<ol>
-<li>On the <strong>nf-core/ampliseq</strong> dashboard, click <strong>Metadata</strong> in the dock at the bottom: the table <code>metadata</code>, one row per sample (key: <code>sample</code>).</li>
-<li>Download <a href="../my_group.tsv">my_group.tsv</a> (<code>water</code> for the six <em>Riverwater</em> and <em>Groundwater</em> samples, <code>solid</code> for the six others) and drop it on the panel, as <strong>As labels</strong>, then <strong>Apply</strong>. A teal column <code>my_group</code> appears, with its 12 labels. To label by hand, use the green <strong>+</strong>, then double-click a cell.</li>
-<li>In the header of <code>my_group</code>, click the chart icon: the <strong>Analysis</strong> button reads <strong>2 groups</strong>.</li>
-<li>Click <strong>Analysis</strong>, then <strong>Color figures by</strong> › <strong>My groups</strong>, and pick <code>my_group</code> as <strong>Label column</strong>: <code>solid</code> and <code>water</code>, 6 samples each.</li>
-<li>Open <strong>Ordination &amp; Clustering</strong>: the PCoA and the heatmap are coloured by your two groups.</li>
-</ol>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../images/tutorials/workshop/ep1_bonus_metadata.jpg" data-desc-position="bottom"><img alt="The Metadata panel: the table metadata with the new column my_group, water on six rows and solid on six rows" class="ws-shot" src="../../../../images/tutorials/workshop/ep1_bonus_metadata.jpg"></a></p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../images/tutorials/workshop/ep1_bonus_metadata_analysis.jpg" data-desc-position="bottom"><img alt="The Analysis panel: Color figures by My groups, label column my_group, two groups solid and water with 6 samples each" class="ws-shot" src="../../../../images/tutorials/workshop/ep1_bonus_metadata_analysis.jpg"></a></p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../images/tutorials/workshop/ep1_bonus_metadata_ordination.jpg" data-desc-position="bottom"><img alt="Ordination and Clustering: the PCoA legend reads water and solid, and the Bray-Curtis heatmap has a Group legend with solid and water" class="ws-shot" src="../../../../images/tutorials/workshop/ep1_bonus_metadata_ordination.jpg"></a></p>
-<p>The labels stay on your account; the colouring stays in this browser. <strong>Alpha Diversity</strong> (rarefaction curves) also takes the groups, the taxon bar charts do not.</p>
-</details>
-<details class="note">
-<summary>Bonus · Whose project is it?</summary>
-<p>You read the dashboard of a project. Find out whose it is. On <strong>Dashboards</strong>, find the nf-core/ampliseq dashboard you read and note its <strong>Project</strong>. Open that project from <strong>Projects</strong>. Who owns it? Is it <strong>Public</strong> or <strong>Private</strong>? How many data collections does it hold, and which one has the most links?</p>
-<details class="solution">
-<summary>Solution</summary>
-<p>The project is <em>ampliseq-demo</em>. Its owner is the instructor's account, it is <strong>Public</strong>, and it holds 23 data collections, the ones of the nf-core/ampliseq template. <code>metadata</code> has the most links, 15. This is why you can open the dashboard and read its data without owning either.</p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../images/tutorials/workshop/ep1_reader_projects.webp" data-desc-position="bottom"><img alt="The Projects page: one row per project, with ampliseq-demo, its contents, Public, the pipeline and its owner" class="ws-shot" src="../../../../images/tutorials/workshop/ep1_reader_projects.webp"></a></p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../images/tutorials/workshop/ep1_basics_project_links.webp" data-desc-position="bottom"><img alt="The Cross-DC links map of ampliseq-demo: metadata in the middle, linked to 15 data collections" class="ws-shot" src="../../../../images/tutorials/workshop/ep1_basics_project_links.webp"></a></p>
-</details>
-</details>
-<details class="note">
-<summary>Bonus · Pick samples from a table</summary>
-<p>Here you pick samples in a table instead of a filter, and watch the cards follow.</p>
-<ol>
-<li>Open the <strong>Overview</strong> tab. At the bottom, expand the collapsed <strong>Sample sheet</strong> section.</li>
-<li>Tick the three samples of the habitat <em>Groundwater</em>.</li>
-<li>Read the cards at the top: <strong>Samples</strong>, <strong>Phyla</strong>, <strong>Shannon diversity</strong>, <strong>Reads kept (%)</strong>. Each reads a different data collection. <strong>Clear selection</strong>, in the table's action row, drops the selection.</li>
-</ol>
-<p>What does the <strong>Shannon diversity</strong> card show, before and after?</p>
-<details class="solution">
-<summary>Solution</summary>
-<p>About 7.7 before (the card shows the median of the twelve samples), and about 5.4 after: groundwater is the least diverse habitat of the run. The <strong>Samples</strong> card counts 3 and the <strong>Phyla</strong> card falls to 29.</p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../images/tutorials/workshop/ep1_bonus_table.webp" data-desc-position="bottom"><img alt="The four cards of Overview with the three Groundwater samples ticked: Samples 3, Phyla 29, Shannon diversity 5.44, Reads kept 48.3" class="ws-shot" src="../../../../images/tutorials/workshop/ep1_bonus_table.webp"></a></p>
-</details>
-</details>
 <div class="admonition further">
 <p class="admonition-title">Going further</p>
 <ul>
 <li>Building and editing dashboards: <a href="../../../../features/dashboards/">Dashboards</a>.</li>
 <li>How a filter reaches the other data collections: <a href="../../../../features/cross-dc-filtering/">Cross-DC filtering</a>.</li>
 <li>Selecting points, rows and markers: <a href="../../../../features/interactive-selection-filtering/">Interactive selection</a>.</li>
-<li>Labelling samples: <a href="../../../../features/metadata-panel/">Metadata panel</a>. Comments on a figure: Day 2, <a href="../../day2/collaborate-and-export/">Collaborate and export</a>.</li>
+<li>Comments on a figure: Day 2, <a href="../../day2/collaborate-and-export/">Collaborate and export</a>.</li>
 </ul>
 </div>
 <div class="ws-next ws-pn">

@@ -55,3 +55,16 @@ components:
     selected_module: fastp
     selected_plot: Filtered Reads
     layout: {x: 4, y: 11, w: 4, h: 5}
+  - component_type: advanced_viz
+    workflow_tag: viralrecon
+    data_collection_tag: variants
+    title: "Calls on each gene (lollipop)"
+    viz_kind: lollipop
+    config:
+      viz_kind: lollipop
+      feature_id_col: GENE
+      position_col: POS
+      category_col: EFFECT
+      effect_col: AF
+      max_subplot_genes: 6
+    layout: {x: 0, y: 16, w: 8, h: 6}

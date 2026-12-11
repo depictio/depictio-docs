@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Hands-on 2: duplicate the shared nf-core/ampliseq dashboard, edit your copy, add a figure and an advanced figure (a volcano plot), and save. More component types and figures as code are in Bonus blocks.">
+        <meta name="description" content="Hands-on 2: duplicate the shared nf-core/ampliseq dashboard, edit your copy, add a figure and an advanced visualisation (a volcano plot), and save. More component types and figures as code are in Bonus blocks.">
       
       
       
@@ -3547,10 +3547,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#add-an-advanced-figure" class="md-nav__link">
+  <a href="#add-an-advanced-visualisation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 4: add an advanced figure
+        Step 4: add an advanced visualisation
       
     </span>
   </a>
@@ -8081,10 +8081,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#add-an-advanced-figure" class="md-nav__link">
+  <a href="#add-an-advanced-visualisation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 4: add an advanced figure
+        Step 4: add an advanced visualisation
       
     </span>
   </a>
@@ -8168,23 +8168,31 @@
 <div class="ws-meta ws-ep2">
 <p><span class="ws-chip" markdown="span"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"></path></svg></span> <strong>Designer</strong></span> <span class="ws-chip" markdown="span"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.59 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4m6 14c0 .5-2.13 2-6 2s-6-1.5-6-2v-2.23c1.61.78 3.72 1.23 6 1.23s4.39-.45 6-1.23zm0-4.55c-1.3.95-3.58 1.55-6 1.55s-4.7-.6-6-1.55V9.64c1.47.83 3.61 1.36 6 1.36s4.53-.53 6-1.36zM12 9C8.13 9 6 7.5 6 7s2.13-2 6-2 6 1.5 6 2-2.13 2-6 2"></path></svg></span> <strong>Your copy of nf-core/ampliseq</strong></span> <span class="ws-chip" markdown="span"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20a7 7 0 0 1-7-7 7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7m7.03-12.61 1.42-1.42c-.45-.51-.9-.97-1.41-1.41L17.62 6c-1.55-1.26-3.5-2-5.62-2a9 9 0 0 0-9 9 9 9 0 0 0 9 9c5 0 9-4.03 9-9 0-2.12-.74-4.07-1.97-5.61M11 14h2V8h-2m4-7H9v2h6z"></path></svg></span> <strong>Hands-on 2 · 10 min</strong></span> <span class="ws-chip" markdown="span"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.36 6 .4 2H18v6h-3.36l-.4-2H7V6zM14 4H5v17h2v-7h5.6l.4 2h7V6h-5.6"></path></svg></span> <strong>After episode 1</strong></span></p>
 </div>
+<div class="admonition callout">
+<p class="admonition-title">You are a designer</p>
+<ul>
+<li>You build and edit dashboards on a project's data.</li>
+<li>The shared dashboard is close to what you need, but one figure is missing.</li>
+<li>You change a dashboard, never the data.</li>
+</ul>
+</div>
 <div class="admonition overview">
 <p class="admonition-title">Overview</p>
 <p><strong>Questions</strong></p>
 <ul>
 <li>Can I change a dashboard someone shared with me?</li>
 <li>How do I add a figure, and keep it?</li>
-<li>What is an advanced figure, and how is it different from a figure?</li>
+<li>What is an advanced visualisation, and how is it different from a figure?</li>
 </ul>
 <p><strong>Objectives</strong></p>
 <ul>
 <li>Duplicate a dashboard into a copy of your own.</li>
 <li>Open your copy in <strong>Edit</strong> mode and add a figure.</li>
-<li>Add an advanced figure: a volcano plot, with its own controls.</li>
+<li>Add an advanced visualisation: a volcano plot, with its own controls.</li>
 <li>Save it.</li>
 </ul>
 </div>
-<p>The shared dashboard almost suits you. You cannot change it, since others use it as it is. You make a <strong>copy</strong>: the copy belongs to you, and you are its <strong>owner</strong>. As a <strong>designer</strong>, you change the dashboard, never the data.</p>
+<p>The shared dashboard almost suits you. You cannot change it, since others use it as it is. You make a <strong>copy</strong>: the copy belongs to you, and you are its <strong>owner</strong>.</p>
 <h2 id="make-your-copy"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12z"></path></svg></span> Hands-on 2 · Step 1: make your copy<a class="headerlink" href="#make-your-copy" title="Permanent link">¶</a></h2>
 <ol>
 <li>On <strong>Dashboards</strong>, open the <strong>⋮</strong> menu of <strong>nf-core/ampliseq</strong> and click <strong>Duplicate</strong>. The copy is made at once: <strong>nf-core/ampliseq (copy)</strong>.</li>
@@ -8201,13 +8209,13 @@
 <li>Pick the data collection <strong>alpha_diversity_multi_canonical</strong>, then <strong>Next Step</strong>. It has one row per sample: its habitat and four diversity indices, among them <code>observed_features</code>, the number of ASVs found in the sample, and <code>shannon</code>.</li>
 <li>Keep <strong>Scatter Plot</strong>. Set <strong>X axis</strong> to <code>observed_features</code>, <strong>Y axis</strong> to <code>shannon</code> and <strong>Color by</strong> to <code>habitat</code>.</li>
 <li>Open <strong>Styling &amp; Layout</strong> and set <strong>Hover title</strong> to <code>sample_id</code>: pointing at a dot will name the sample.</li>
+<li>Open <strong>Scatter Plot Options</strong> and set <strong>Marginal X</strong> to <code>box</code>: above the plot, one small box per habitat sums up its ASVs.</li>
 <li>Open <strong>Placement</strong> and pick the <strong>Section</strong> <code>Group comparison</code>. Then click <strong>Create component</strong>: the figure lands in that section, under <em>Shannon diversity per group</em>.</li>
 </ol>
-<p>Time left? Open <strong>Scatter Plot Options</strong> and set <strong>Marginal X</strong> to <code>box</code>: above the plot, one small box per habitat sums up its ASVs.</p>
 <p>Prefer code? Edit your figure and switch to <strong>Code Mode</strong>: Depictio wrote the same figure as one line of Python, <code>px.scatter(df, x="observed_features", y="shannon", color="habitat", hover_name="sample_id", marginal_x="box")</code>. See the Bonus at the end.</p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../images/tutorials/workshop/hands_figure.webp" data-desc-position="bottom"><img alt="The figure builder: Scatter Plot, X observed_features, Y shannon, Color by habitat, Hover title sample_id; the preview shows three dots per habitat and, above, one box per habitat (Marginal X, optional)" class="ws-shot" src="../../../../images/tutorials/workshop/hands_figure.webp"></a></p>
-<h2 id="add-an-advanced-figure"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1c0-.21-.07-.41-.18-.57L13 8.35V4h-2v4.35L5.18 18.43c-.11.16-.18.36-.18.57m1 3a3 3 0 0 1-3-3c0-.6.18-1.16.5-1.63L9 7.81V6a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1v1.81l5.5 9.56c.32.47.5 1.03.5 1.63a3 3 0 0 1-3 3zm7-6 1.34-1.34L16.27 18H7.73l2.66-4.61zm-.5-4a.5.5 0 0 1 .5.5.5.5 0 0 1-.5.5.5.5 0 0 1-.5-.5.5.5 0 0 1 .5-.5"></path></svg></span> Step 4: add an advanced figure<a class="headerlink" href="#add-an-advanced-figure" title="Permanent link">¶</a></h2>
-<p>A <strong>figure</strong> is yours to draw: you pick the type and the columns. An <strong>advanced figure</strong> is a ready-made analysis plot for a type of result, such as a volcano plot: you say which column plays which role, and Depictio draws it, with <strong>controls</strong> of its own. Depictio ranks the kinds by how well they fit your data collection.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../images/tutorials/workshop/hands_figure.webp" data-desc-position="bottom"><img alt="The figure builder: Scatter Plot, X observed_features, Y shannon, Color by habitat, Hover title sample_id; the preview shows three dots per habitat and, above, one box per habitat (Marginal X)" class="ws-shot" src="../../../../images/tutorials/workshop/hands_figure.webp"></a></p>
+<h2 id="add-an-advanced-visualisation"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1c0-.21-.07-.41-.18-.57L13 8.35V4h-2v4.35L5.18 18.43c-.11.16-.18.36-.18.57m1 3a3 3 0 0 1-3-3c0-.6.18-1.16.5-1.63L9 7.81V6a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1v1.81l5.5 9.56c.32.47.5 1.03.5 1.63a3 3 0 0 1-3 3zm7-6 1.34-1.34L16.27 18H7.73l2.66-4.61zm-.5-4a.5.5 0 0 1 .5.5.5.5 0 0 1-.5.5.5.5 0 0 1-.5-.5.5.5 0 0 1 .5-.5"></path></svg></span> Step 4: add an advanced visualisation<a class="headerlink" href="#add-an-advanced-visualisation" title="Permanent link">¶</a></h2>
+<p>A <strong>figure</strong> is yours to draw: you pick the type and the columns. An <strong>advanced visualisation</strong> is a ready-made analysis plot for a type of result, such as a volcano plot: you say which column plays which role, and Depictio draws it, with <strong>controls</strong> of its own. Depictio ranks the kinds by how well they fit your data collection.</p>
 <ol>
 <li>In the left panel, open the tab <strong>Differential Abundance</strong>. Click <strong>+</strong> in the bottom toolbar, then <strong>Component</strong>, <strong>New component</strong> and <strong>Advanced viz</strong>.</li>
 <li>Pick the data collection <strong>ancombc_results</strong>, then <strong>Next Step</strong>. It has one row per taxon and contrast: the log fold change <code>lfc</code> and the q-value <code>q_val</code> of ANCOM-BC.</li>
@@ -8229,10 +8237,10 @@
 </div>
 <div class="admonition challenge">
 <p class="admonition-title">Challenge: read your figure</p>
-<p>Point at the dot at the top right: which sample is it, and from which habitat? Which habitat has the most ASVs and the highest Shannon, and which the fewest? Do the two indices agree?</p>
+<p>On your scatter plot of Step 3, point at the dot at the top right: which sample is it, and from which habitat? Which habitat has the highest values on both axes, which the lowest?</p>
 <details class="solution">
 <summary>Solution</summary>
-<p>The top-right dot is <strong>SRR10070150</strong>, a Sediment sample: 1,207 ASVs and a Shannon of 9.42. Sediment is highest on both axes, Groundwater lowest on both (about 260 ASVs, Shannon below 6); Riverwater and Soil sit between. The two indices agree here, but they do not measure the same thing: <code>observed_features</code> counts the ASVs, Shannon also weighs how evenly the reads spread over them.</p>
+<p>The top-right dot is <strong>SRR10070150</strong>, a Sediment sample (1,207 ASVs, Shannon 9.42). Sediment is highest on both axes, Groundwater lowest.</p>
 </details>
 </div>
 <div class="admonition challenge">
@@ -8248,7 +8256,7 @@
 <ul>
 <li>Duplicate a shared dashboard to change it: the copy is yours, the original stays as it was.</li>
 <li>A figure is a data collection plus a few choices (x, y, colour); Code mode gives the same in Python.</li>
-<li>An advanced figure is a ready-made analysis plot (volcano, heatmap, Manhattan...): you bind columns to roles, and its controls set thresholds on the dashboard.</li>
+<li>An advanced visualisation is a ready-made analysis plot (volcano, heatmap, Manhattan...): you bind columns to roles, and its controls set thresholds on the dashboard.</li>
 <li>Annotations, versions and <strong>Export</strong> (a dashboard as one HTML file that opens without a server) are on Day 2.</li>
 </ul>
 </div>
@@ -8313,7 +8321,7 @@
 <p><strong>Goal:</strong> read the figure of Step 3 as one call of Plotly Express.</p>
 <ol>
 <li>
-<p>Build the figure of Step 3 again, up to the optional <strong>Marginal X</strong> setting, but do not click <strong>Create component</strong>. Above the form, click <strong>Code Mode</strong>. Depictio wrote your settings as Python:</p>
+<p>Build the figure of Step 3 again, up to the <strong>Marginal X</strong> setting, but do not click <strong>Create component</strong>. Above the form, click <strong>Code Mode</strong>. Depictio wrote your settings as Python:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">fig</span> <span class="o">=</span> <span class="n">px</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">"observed_features"</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">"shannon"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"habitat"</span><span class="p">,</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>                 <span class="n">hover_name</span><span class="o">=</span><span class="s2">"sample_id"</span><span class="p">,</span> <span class="n">marginal_x</span><span class="o">=</span><span class="s2">"box"</span><span class="p">)</span>
 </code></pre></div>
@@ -8331,19 +8339,6 @@
 </li>
 </ol>
 <p><strong>Good to know:</strong> Depictio writes the code the first time you open <strong>Code Mode</strong> on a figure. Set the options first, then switch. A later change in <strong>UI Mode</strong> does not rewrite code you already have.</p>
-<div class="admonition challenge">
-<p class="admonition-title">Challenge (optional): two more arguments</p>
-<p>Make a new figure with <code>observed_features</code>, <code>shannon</code> and <code>habitat</code>. In <strong>Styling &amp; Layout</strong>, write a <strong>Title</strong> and set an <strong>Opacity</strong> of 0.6, then open <strong>Code Mode</strong>. Which two arguments did Depictio add?</p>
-<details class="solution">
-<summary>Solution</summary>
-<p><code>title</code> and <code>opacity</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">fig</span> <span class="o">=</span> <span class="n">px</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">"observed_features"</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">"shannon"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"habitat"</span><span class="p">,</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>                 <span class="n">title</span><span class="o">=</span><span class="s2">"Diversity by habitat"</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
-</code></pre></div>
-<p>The figure has a heading, and the dots are a little see-through:</p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../images/tutorials/workshop/ep2_bonus_code_chal.webp" data-desc-position="bottom"><img alt="Code Mode with title and opacity added to the px.scatter call, and the figure with its title" class="ws-shot" src="../../../../images/tutorials/workshop/ep2_bonus_code_chal.webp"></a></p>
-</details>
-</div>
 </details>
 <div class="ws-next ws-pn">
 <p><a class="ws-prev ws-ep1" href="../view/"><span class="ws-k">Previous</span><span class="ws-t">1. Read a shared dashboard</span></a>

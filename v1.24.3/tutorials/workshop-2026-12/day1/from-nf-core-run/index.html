@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Hands-on 3: create a project from an nf-core/ampliseq run on S3 in three steps (name it, point at the run, check and create), then open its dashboard. Two Bonus exercises (your own sample table, one table from a URL) and a Going further list follow.">
+        <meta name="description" content="Hands-on 3: create a project from an nf-core/ampliseq run on S3 in three steps (name it, point at the run, check and create), then open its dashboard. A Going further list follows.">
       
       
       
@@ -3582,34 +3582,6 @@
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Step 4 (optional): tour your project page">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#link-your-table" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Link your table
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#one-table-from-a-url" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        One table from a URL
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -8067,34 +8039,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Step 4 (optional): tour your project page">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#link-your-table" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Link your table
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#one-table-from-a-url" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        One table from a URL
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
     </ul>
@@ -8124,6 +8068,14 @@
 <div class="ws-meta ws-ep3">
 <p><span class="ws-chip" markdown="span"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19V5H5v14zm0-16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-8 4h2v4h4v2h-4v4h-2v-4H7v-2h4z"></path></svg></span> <strong>Creator</strong></span> <span class="ws-chip" markdown="span"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.59 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4m6 14c0 .5-2.13 2-6 2s-6-1.5-6-2v-2.23c1.61.78 3.72 1.23 6 1.23s4.39-.45 6-1.23zm0-4.55c-1.3.95-3.58 1.55-6 1.55s-4.7-.6-6-1.55V9.64c1.47.83 3.61 1.36 6 1.36s4.53-.53 6-1.36zM12 9C8.13 9 6 7.5 6 7s2.13-2 6-2 6 1.5 6 2-2.13 2-6 2"></path></svg></span> <strong>nf-core/ampliseq run on S3</strong></span> <span class="ws-chip" markdown="span"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20a7 7 0 0 1-7-7 7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7m7.03-12.61 1.42-1.42c-.45-.51-.9-.97-1.41-1.41L17.62 6c-1.55-1.26-3.5-2-5.62-2a9 9 0 0 0-9 9 9 9 0 0 0 9 9c5 0 9-4.03 9-9 0-2.12-.74-4.07-1.97-5.61M11 14h2V8h-2m4-7H9v2h6z"></path></svg></span> <strong>Hands-on 3 · 10 min</strong></span> <span class="ws-chip" markdown="span"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.36 6 .4 2H18v6h-3.36l-.4-2H7V6zM14 4H5v17h2v-7h5.6l.4 2h7V6h-5.6"></path></svg></span> <strong>After episode 0</strong></span></p>
 </div>
+<div class="admonition callout">
+<p class="admonition-title">You are a creator</p>
+<ul>
+<li>You load the data, share the project and add new runs.</li>
+<li>You have the results folder of an nf-core/ampliseq run.</li>
+<li>You create the project, and its dashboard comes with it: the pipeline template builds it.</li>
+</ul>
+</div>
 <div class="admonition overview">
 <p class="admonition-title">Overview</p>
 <p><strong>Questions</strong></p>
@@ -8137,8 +8089,7 @@
 <li>Check what the template finds, create the project and open its dashboard.</li>
 </ul>
 </div>
-<p>The shared dashboard has a project behind it. Now you hold the other side: the results of an nf-core/ampliseq run, in one folder on S3. You are a <strong>creator</strong>: you create the project, and its dashboard comes with it. You do not build the dashboard: the template of the pipeline does.</p>
-<p>A <strong>run</strong> is one execution of a pipeline. You rebuild the project you read in episode 1, from its run.</p>
+<p>The shared dashboard has a project behind it. Now you build that project yourself, from the run it came from. A <strong>run</strong> is one execution of a pipeline.</p>
 <h2 id="name-the-project"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"></path></svg></span> Hands-on 3 · Step 1: name the project<a class="headerlink" href="#name-the-project" title="Permanent link">¶</a></h2>
 <ol>
 <li>Open <strong>Projects</strong>, then <strong>New project</strong>.</li>
@@ -8147,33 +8098,47 @@
 </ol>
 <p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../images/tutorials/workshop/ep3_name.webp" data-desc-position="bottom"><img alt="New project: the name (2) and Add data (3)" class="ws-shot" src="../../../../images/tutorials/workshop/ep3_name.webp"></a></p>
 <h2 id="step-2-point-at-the-run"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.5 12c2.5 0 4.5 2 4.5 4.5 0 .88-.25 1.71-.69 2.4l3.08 3.1L22 23.39l-3.12-3.07c-.69.43-1.51.68-2.38.68-2.5 0-4.5-2-4.5-4.5s2-4.5 4.5-4.5m0 2a2.5 2.5 0 0 0-2.5 2.5 2.5 2.5 0 0 0 2.5 2.5 2.5 2.5 0 0 0 2.5-2.5 2.5 2.5 0 0 0-2.5-2.5M19 8H3v10h7.17c.17.72.46 1.39.83 2H3a2 2 0 0 1-2-2V6c0-1.11.89-2 2-2h6l2 2h8a2 2 0 0 1 2 2v3.81c-.58-.55-1.25-1-2-1.31z"></path></svg></span> Step 2: point at the run<a class="headerlink" href="#step-2-point-at-the-run" title="Permanent link">¶</a></h2>
-<p>In <strong>Your data</strong>, use <strong>Read in place</strong>: the run stays in its bucket and nothing is uploaded. Depictio still keeps its own copy of the tables it needs.</p>
-<p>The run is in a public S3 bucket, the first line of the diagram below. The other sources are in <a href="../../../../usage/projects/remote-data/#which-way-to-use">Remote data</a>.</p>
+<p>In <strong>Your data</strong>, use <strong>Read in place</strong>: the run stays in its public S3 bucket and nothing is uploaded. Depictio still keeps its own copy of the tables it needs.</p>
 <p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../images/tutorials/workshop/diagrams/read-from_light.png#only-light" data-desc-position="bottom" data-gallery="light"><img alt="Where can Depictio read from: an S3 bucket (public, allowed by the admin, or private with its keys in the project settings) and a file on the web (one table) are read in place, with nothing to upload, but their tables are still copied into Depictio (the web file is fetched once at ingestion); files on your computer are uploaded, copied into Depictio. Depictio copies the tables (Delta Lake) and the MultiQC data (Parquet) in its own storage, and the dashboards read from there; changes at the source show only when the project is ingested again. Genome-browser files on S3 or the web are the exception: they are read in place, not copied. From the terminal, Day 2, the CLI reads a folder where it is and sends Depictio the tables, which it stores." class="ws-diagram" src="../../../../images/tutorials/workshop/diagrams/read-from_light.png#only-light"></a>
 <a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../images/tutorials/workshop/diagrams/read-from_dark.png#only-dark" data-desc-position="bottom" data-gallery="dark"><img alt="Where can Depictio read from: an S3 bucket (public, allowed by the admin, or private with its keys in the project settings) and a file on the web (one table) are read in place, with nothing to upload, but their tables are still copied into Depictio (the web file is fetched once at ingestion); files on your computer are uploaded, copied into Depictio. Depictio copies the tables (Delta Lake) and the MultiQC data (Parquet) in its own storage, and the dashboards read from there; changes at the source show only when the project is ingested again. Genome-browser files on S3 or the web are the exception: they are read in place, not copied. From the terminal, Day 2, the CLI reads a folder where it is and sends Depictio the tables, which it stores." class="ws-diagram" src="../../../../images/tutorials/workshop/diagrams/read-from_dark.png#only-dark"></a></p>
+<p>Fill in the dialog in this order:</p>
 <ol>
 <li>
-<p>Under <strong>Read in place</strong>, open the tab <strong>Folder or bucket</strong> and paste the address of the run, as given, with no <code>/</code> at the end:</p>
+<p>In the tab <strong>Folder or bucket</strong>, paste the <strong>S3 address</strong> of the run, with no <code>/</code> at the end:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>s3://nf-core-awsmegatests/ampliseq/results-2723d4c298d48321594920d0324697e14d73ee94
 </code></pre></div>
-<p>nf-core runs each release of a pipeline on a test dataset and keeps the results in the public bucket <code>nf-core-awsmegatests</code>. This folder is the ampliseq 2.18.0 run.
-2. Look at <strong>How should Depictio read this folder?</strong>. Depictio has found the <strong>Pipeline template</strong>, nf-core/ampliseq 2.18.0, in the <code>pipeline_info/</code> folder of the run. Leave <strong>Only the … found</strong> selected: Depictio reads what this run contains. What a template is: <a href="../../../../usage/projects/templates/">Pipeline templates</a>.
-3. Open <strong>More pipeline settings</strong>. The run only holds a basic sample sheet (5 columns). <strong>Metadata file</strong> replaces it with a richer table, that adds the habitat, the sampling date and place and the CTD measurements. Paste its address, a file of the <a href="https://github.com/depictio/depictio/blob/main/depictio/projects/nf-core/ampliseq/3.1.0/input/Metadata_full.tsv" target="_blank">Depictio repository</a>:</p>
+<p>Depictio finds the <strong>Pipeline template</strong> nf-core/ampliseq 2.18.0 in <code>pipeline_info/</code>: leave <strong>Only the … found</strong> selected.</p>
+</li>
+<li>
+<p>Open <strong>More pipeline settings</strong>. Two fields to fill:</p>
+<ul>
+<li>
+<p><strong>Metadata file</strong>: paste this web address. The file adds the habitat, the date, the place and the CTD measurements of each sample.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>https://raw.githubusercontent.com/depictio/depictio/main/depictio/projects/nf-core/ampliseq/3.1.0/input/Metadata_full.tsv
 </code></pre></div>
-<p>The template then groups the samples by its <code>habitat</code> column. If you leave <strong>Metadata file</strong> empty, set <strong>Group column</strong> to <code>habitat</code>: otherwise Depictio groups by <code>name</code> and finds 22 collections instead of 23. The other settings are described in <a href="../../../../usage/projects/remote-data/#from-a-run-folder">From a run folder</a>.
-4. Click <strong>Next</strong>. It can take a few seconds: wait for the page to change.</p>
+</li>
+<li>
+<p><strong>Group column</strong>: write <code>habitat</code>.</p>
+</li>
+</ul>
 </li>
 </ol>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../images/tutorials/workshop/ep3_v124_metadatafile.webp" data-desc-position="bottom"><img alt="More pipeline settings: Metadata file set to the address of Metadata_full.tsv; Group column left empty" class="ws-shot" src="../../../../images/tutorials/workshop/ep3_v124_metadatafile.webp"></a></p>
+<p>Click <strong>Next</strong>. It can take a few seconds: wait for the page to change.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../images/tutorials/workshop/ep3_v124_metadatafile.webp" data-desc-position="bottom"><img alt="More pipeline settings: Metadata file set to the address of Metadata_full.tsv" class="ws-shot" src="../../../../images/tutorials/workshop/ep3_v124_metadatafile.webp"></a></p>
+<p>More settings: <a href="../../../../usage/projects/templates/">Pipeline templates</a> and <a href="../../../../usage/projects/remote-data/#from-a-run-folder">From a run folder</a>. The other sources of data are in <a href="../../../../usage/projects/remote-data/#which-way-to-use">Remote data</a>.</p>
 <h2 id="step-3-check-create-open"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-7 0a1 1 0 0 1 1 1 1 1 0 0 1-1 1 1 1 0 0 1-1-1 1 1 0 0 1 1-1M7 7h10V5h2v14H5V5h2zm.5 6.5L9 12l2 2 4.5-4.5L17 11l-6 6z"></path></svg></span> Step 3: check, create, open<a class="headerlink" href="#step-3-check-create-open" title="Permanent link">¶</a></h2>
 <ol>
-<li><strong>What Depictio found</strong> lists the checks. Read three: the badge <strong>Exact match</strong> says the template was written for this version, <strong>TASKS</strong> reads 207 tasks, and <strong>COLLECTIONS</strong> reads 23 ready.</li>
+<li>The page <strong>What Depictio found</strong> checks the run before anything is created. Find three lines:<ul>
+<li><strong>Exact match</strong>: Depictio knows this version of the pipeline (nf-core/ampliseq 2.18.0).</li>
+<li><strong>COLLECTIONS</strong>: <strong>23 ready</strong>, the tables that will become data collections.</li>
+<li><strong>TASKS</strong>: <strong>207</strong>, the steps the pipeline ran, all completed.</li>
+</ul>
+</li>
 <li>Click <strong>Next</strong>. The last step says how many data collections will be ingested, in the background.</li>
 <li>Click <strong>Create Project</strong>. Nothing is created before this click.</li>
 <li>The ingestion takes about 30 seconds. When it is done, open your project from <strong>Projects</strong>, then its dashboard: it has 7 tabs.</li>
 </ol>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../images/tutorials/workshop/ep3_v124_checks.webp" data-desc-position="bottom"><img alt="What Depictio found: the checks for nf-core/ampliseq 2.18.0, with Exact match (screenshot taken with Group column empty: 22 collections found; with habitat you get 23)" class="ws-shot" src="../../../../images/tutorials/workshop/ep3_v124_checks.webp"></a></p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../images/tutorials/workshop/ep3_v124_checks.webp" data-desc-position="bottom"><img alt="What Depictio found: the checks for nf-core/ampliseq 2.18.0, with Exact match" class="ws-shot" src="../../../../images/tutorials/workshop/ep3_v124_checks.webp"></a></p>
 <div class="admonition question">
 <p class="admonition-title">Check your understanding</p>
 <p>Which pipeline and version did Depictio find? How many collections? What does the <strong>Tasks</strong> line say?</p>
@@ -8216,7 +8181,7 @@
 <p>Open your project from <strong>Projects</strong>. How many data collections does it hold, and how many links? How many tabs has its dashboard?</p>
 <details class="solution">
 <summary>Solution</summary>
-<p>23 data collections, the ones of the template, and 7 tabs. The links are the 19 of the template. They mostly start from the sample metadata (<code>metadata</code>), which is why one filter on Habitat reached every tab in episode 1. If you also did the Bonus with your own table, add <code>sampling_sites</code> and one link for each link you made.</p>
+<p>23 data collections (the template's), 7 tabs and 19 links, mostly from <code>metadata</code>: this is why one filter on Habitat reached every tab in episode 1.</p>
 </details>
 </div>
 <div class="admonition challenge">
@@ -8240,69 +8205,6 @@
 <li>Nothing is created before you confirm.</li>
 </ul>
 </div>
-<details class="note">
-<summary>Bonus · Your own sample table, linked to the run</summary>
-<p>Add a table of your own to the project: where and when each sample was taken.</p>
-<p>Download <a href="../sampling_sites.tsv">sampling_sites.tsv</a>. It has one row per sample of the run, 12 in all, taken from the public records of the study in the European Nucleotide Archive (ENA). Its columns are <code>ID</code>, <code>site</code>, <code>collection_date</code>, <code>latitude</code>, <code>longitude</code> and <code>read_count</code>. The samples come from four sites near Tübingen.</p>
-<p>In step 2, before you click <strong>Next</strong>:</p>
-<ol>
-<li>Under <strong>Upload</strong>, drop <code>sampling_sites.tsv</code> on <strong>Drop files or folders here</strong>. The file is listed as <em>Table, TSV</em> with <em>Geomap: latitude / longitude</em>: Depictio recognised the two columns as map coordinates.</li>
-<li>In step 3, <strong>What Depictio found</strong> also lists <strong>Files you dropped</strong>: one file, one table, <code>sampling_sites.tsv</code> with 6 columns.</li>
-</ol>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../images/tutorials/workshop/ep3_v124_run_drop.webp" data-desc-position="bottom"><img alt="Your data: the run location under Read in place, sampling_sites.tsv dropped under Upload, Pipeline template selected, Next at the bottom right" class="ws-shot" src="../../../../images/tutorials/workshop/ep3_v124_run_drop.webp"></a></p>
-<h3 id="link-your-table"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.59 13.41c.41.39.41 1.03 0 1.42-.39.39-1.03.39-1.42 0a5.003 5.003 0 0 1 0-7.07l3.54-3.54a5.003 5.003 0 0 1 7.07 0 5.003 5.003 0 0 1 0 7.07l-1.49 1.49c.01-.82-.12-1.64-.4-2.42l.47-.48a2.98 2.98 0 0 0 0-4.24 2.98 2.98 0 0 0-4.24 0l-3.53 3.53a2.98 2.98 0 0 0 0 4.24m2.82-4.24c.39-.39 1.03-.39 1.42 0a5.003 5.003 0 0 1 0 7.07l-3.54 3.54a5.003 5.003 0 0 1-7.07 0 5.003 5.003 0 0 1 0-7.07l1.49-1.49c-.01.82.12 1.64.4 2.43l-.47.47a2.98 2.98 0 0 0 0 4.24 2.98 2.98 0 0 0 4.24 0l3.53-3.53a2.98 2.98 0 0 0 0-4.24.973.973 0 0 1 0-1.42"></path></svg></span> Link your table<a class="headerlink" href="#link-your-table" title="Permanent link">¶</a></h3>
-<p>Depictio reads the files in the background. When it is done, the dialog <strong>Project created</strong> reports what it ingested: the run folder (23 data collections) and the file you dropped (1 of 1 file added). Below them is <strong>Link your tables</strong>, with <em>5 possible links found</em>.</p>
-<p>A <strong>link</strong> lets a filter on one data collection narrow another. It goes one way, from a source to a target. Here the source is <code>sampling_sites</code> and the targets are the run's data collections. A filter on <code>sampling_sites</code> narrows the target. A filter on the target does not narrow <code>sampling_sites</code>. The link needs a column that holds the same values on both sides: here <code>ID</code> in <code>sampling_sites</code>. Depictio checks how many of its values it finds on the other side.</p>
-<ol>
-<li>Read the first suggestion: <code>sampling_sites</code>, column <code>ID</code> to <code>multiqc_data</code>. <em>12 of 12 values found</em> says that every <code>ID</code> has a match, and the preview, opened in the screenshot, shows the matched values side by side.</li>
-<li>Click <strong>Link</strong> on that line. The other suggestions go to <code>alpha_diversity_multi_canonical</code>, <code>alpha_rarefaction</code>, <code>bray_curtis_canonical</code> and <code>embedding_pcoa</code>: add them if you want.</li>
-</ol>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../images/tutorials/workshop/ep3_v124_created_links.webp" data-desc-position="bottom"><img alt="Project created: Link your tables, five suggestions for sampling_sites, each with a Link button, the first one opened with its preview" class="ws-shot" src="../../../../images/tutorials/workshop/ep3_v124_created_links.webp"></a></p>
-<p>Depictio suggests at most 5 links per table. It ranks them by the share of values found, then puts MultiQC first, then sorts by name. That is why <code>metadata</code> is not in the list. <code>metadata</code> is the sample sheet, and it is the data collection that most other links of the template start from, so it is the one to link to. A filter follows links one after the other, up to three: with <code>sampling_sites</code> → <code>metadata</code>, a filter on <code>sampling_sites</code> reaches <code>metadata</code>, then every data collection <code>metadata</code> links to. Use <strong>Link it yourself</strong>, at the bottom of <strong>Link your tables</strong>: link <code>sampling_sites</code> to <code>metadata</code> on <code>ID</code>. You can also use <strong>Add link</strong> on the project page later.</p>
-<p>Then click <strong>Stay on projects</strong>.</p>
-<div class="admonition challenge">
-<p class="admonition-title">Challenge 3.2: what changed with your table?</p>
-<p>Open your project from <strong>Projects</strong>. How many data collections does it hold, and how many links? How many tabs has its dashboard?</p>
-<details class="solution">
-<summary>Solution</summary>
-<p>24 data collections: the 23 of the template, plus <code>sampling_sites</code> (23 in all for the run), and 25 if you also added <code>ena_runs</code> from its URL. 7 tabs. The links are the 19 of the template, plus one for each link you added. The template's links mostly start from the sample metadata (<code>metadata</code>), which is why one filter on Habitat reached every tab in episode 1.</p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../images/tutorials/workshop/ep3_bonus_project.webp" data-desc-position="bottom"><img alt="The page of a project with the template's 23 data collections plus sampling_sites and ena_runs: 25 data collections, and its dashboard with 7 tabs" class="ws-shot" src="../../../../images/tutorials/workshop/ep3_bonus_project.webp"></a></p>
-</details>
-</div>
-</details>
-<details class="note">
-<summary>Bonus · One table from a URL</summary>
-<h3 id="one-table-from-a-url"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"></path></svg></span> One table from a URL<a class="headerlink" href="#one-table-from-a-url" title="Permanent link">¶</a></h3>
-<div class="admonition note">
-<p class="admonition-title">Optional</p>
-<p>This part is not part of the live session. Do it if you have time, or afterwards.</p>
-</div>
-<p>A table can also come from an address. You add one to the project you just created: the run table of the same study, from ENA. ENA is the public archive where the sequencing runs of the study are deposited. The Depictio server fetches the file: nothing goes through your browser.</p>
-<ol>
-<li>Open your project from <strong>Projects</strong>. On the project page, click <strong>Add data</strong>.</li>
-<li>Under <strong>Read in place</strong>, open the tab <strong>One file URL</strong>.</li>
-<li>
-<p>Paste this address:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA563986&amp;result=read_run&amp;fields=run_accession,sample_title,collection_date,instrument_model,read_count,base_count&amp;format=tsv
-</code></pre></div>
-</li>
-<li>
-<p>The server previews the file: <em>The server can read filereport</em>. The address has no table extension (<code>.csv</code>, <code>.tsv</code>, <code>.parquet</code>, <code>.feather</code>), so pick <strong>Format</strong>: <strong>TSV</strong>. Set <strong>Name</strong> to <code>ena_runs</code>.</p>
-</li>
-<li>Click <strong>Add 1 table</strong>. A message confirms <em>ena_runs was added from its URL.</em></li>
-</ol>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../images/tutorials/workshop/ep3_v124_url.webp" data-desc-position="bottom"><img alt="Add data, One file URL: the ENA address, a Name, a Format to pick, and the preview of the file" class="ws-shot" src="../../../../images/tutorials/workshop/ep3_v124_url.webp"></a></p>
-<p><code>ena_runs</code> has six columns: <code>run_accession</code>, <code>sample_title</code>, <code>collection_date</code>, <code>instrument_model</code>, <code>read_count</code> and <code>base_count</code>. The address can be an <code>https://</code> or an <code>s3://</code> file, in CSV, TSV, Parquet or Feather, gzipped or not. The server accepts any public <code>https://</code> host by default. It refuses plain <code>http://</code> unless its settings allow it.</p>
-<div class="admonition challenge">
-<p class="admonition-title">Challenge 3.3 (optional): what would you link <code>ena_runs</code> to?</p>
-<p>Look at the rows of <code>ena_runs</code> and of <code>sampling_sites</code>. Which column of <code>ena_runs</code> would you link to which collection, and why? Does <code>ena_runs</code> have as many rows as <code>sampling_sites</code>?</p>
-<details class="solution">
-<summary>Solution</summary>
-<p><code>run_accession</code> in <code>ena_runs</code> holds the same values as <code>ID</code> in <code>sampling_sites</code> and <code>metadata</code>: the ENA run accessions, such as <code>SRR10070130</code>. A link needs a column with the same values on both sides, and this is the one. The link goes one way: choose which of the two should be filtered by the other. <code>ena_runs</code> has 24 rows, <code>sampling_sites</code> 12. The study has 24 runs in ENA, and this run of the pipeline used 12 of them. All 12 <code>ID</code> values are among the 24 <code>run_accession</code> values. To count the rows yourself, run <code>curl -s '&lt;the ENA address&gt;' | tail -n +2 | wc -l</code>: the header line is skipped.</p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../images/tutorials/workshop/ep3_v124_created_links.webp" data-desc-position="bottom"><img alt="How Depictio checks a link: the values of the column ID of sampling_sites, matched to the other data collection, 12 of 12 found. The column run_accession of ena_runs would be matched the same way" class="ws-shot" src="../../../../images/tutorials/workshop/ep3_v124_created_links.webp"></a></p>
-</details>
-</div>
-</details>
 <div class="admonition further">
 <p class="admonition-title">Going further</p>
 <ul>
