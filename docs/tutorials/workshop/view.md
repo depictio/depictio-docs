@@ -1,6 +1,6 @@
 ---
 title: "1. Read a shared dashboard"
-description: "Hands-on 1: open the Guide, check the run in MultiQC, filter a dashboard on a habitat and compare two groups of samples. Two Bonus exercises and a Going further list follow."
+description: "Hands-on 1: open the Guide, filter a dashboard on a habitat, read the filtered values and check the run in MultiQC, then compare two groups of samples. Two Bonus exercises and a Going further list follow."
 glightbox: true
 ---
 
@@ -17,15 +17,15 @@ glightbox: true
 !!! overview "Overview"
     **Questions**
 
-    - How do I check the quality of a run before reading its results?
     - How do I narrow a dashboard to the samples I care about?
+    - What do the values say once it is filtered, and how do I check the quality of the run?
     - How do I compare two groups of samples?
 
     **Objectives**
 
     - Open the Guide of a dashboard and use its **Show me** buttons.
-    - Find a MultiQC value with the dashboard search.
     - Filter the dashboard on a habitat.
+    - Read the filtered values, and find a MultiQC value with the dashboard search.
     - Optional: save two groups in **Analysis** mode and compare them.
 
 Open **nf-core/ampliseq** from **Dashboards**. You are a **reader**: you cannot change the dashboard or its data, and what you do changes only your own view.
@@ -40,29 +40,27 @@ Every dashboard comes with a **Guide**: one page that explains how to move aroun
 
 ![The part Filter the data of the Guide: its explanation, a small example with a filter and a figure, and the button Show me the filter](../../images/tutorials/workshop/ep1_guide_showme.webp){ .ws-shot }
 
-## :material-magnify: Step 2: the quality of the run { #multiqc }
+## :material-filter-variant: Step 2: filter the samples { #filter }
 
-Before reading the results, check the run. The ![MultiQC](../../images/tutorials/workshop/multiqc-icon.svg){ .ws-logo .ws-logo-mono .off-glb } MultiQC report of the pipeline is on the dashboard.
+1. Click **Filters** in the left sidebar. The panel is the same on every tab: **Sample filters**, **Campaign design** (date, site) and **Environment** (collapsed: click to open).
+2. Set **Habitat** to *Soil*. Open the tabs one after the other: the filter comes with you.
 
-1. Press **Ctrl+K** (**⌘K** on a Mac), or click the magnifier :material-magnify: **Search this dashboard** in the bottom toolbar. The search covers every tile of every tab and opens the tab that holds what you pick.
-2. Type *Filtered Reads* and open it: a Cutadapt plot, on the **MultiQC** tab.
-3. In red, the read pairs removed when the primers were trimmed. Which sample lost the biggest share of its pairs?
+![The Overview tab of the nf-core/ampliseq dashboard, with the Filters panel on the left](../../images/tutorials/workshop/app_community.webp){ .ws-shot }
+
+## :material-help-circle-outline: Step 3: ask the values { #values }
+
+Now that the dashboard is filtered, read what it says.
+
+1. With **Habitat** set to *Soil*, go back to **Overview** and scroll to **Key figures**: how many **Samples** and **Phyla** are left?
+2. Clear the filter (red eraser in the panel header). Under **Environment**, drag **Temperature (°C)** to a maximum of 6: how many samples are left, from which habitats?
+3. Clear the filter again, and check the run in the ![MultiQC](../../images/tutorials/workshop/multiqc-icon.svg){ .ws-logo .ws-logo-mono .off-glb } MultiQC report: press **Ctrl+K** (**⌘K** on a Mac), or click the magnifier :material-magnify: **Search this dashboard** in the bottom toolbar. The search covers every tile of every tab and opens the tab that holds what you pick. Type *Filtered Reads* and open it: a Cutadapt plot, on the **MultiQC** tab. In red, the read pairs removed when the primers were trimmed. Which sample lost the biggest share of its pairs?
 
 ![The dashboard search with Filtered Reads typed: one result, a MultiQC tile](../../images/tutorials/workshop/ep1_search_filtered_reads.jpg){ .ws-shot }
 
 ??? solution "Answer"
-    SRR10070132: 10,488 of its 50,654 pairs (21 %), against 2 to 7 % for the others. It is also the sample with the fewest reads (0.05 M in **General Stats**) and the shortest after trimming. It is a groundwater sample: keep it in mind when you read its results.
-
-## :material-filter-variant: Step 3: filter the samples { #filter }
-
-1. Click **Filters** in the left sidebar. The panel is the same on every tab: **Sample filters**, **Campaign design** (date, site) and **Environment** (collapsed: click to open).
-2. Set **Habitat** to *Soil*. Back on **Overview**, scroll to **Key figures**: **Samples**, **Phyla**, **Shannon diversity**.
-3. Clear the filter (red eraser in the panel header). Under **Environment**, drag **Temperature (°C)** to a maximum of 6: how many samples are left, from which habitats?
-
-![The Overview tab of the nf-core/ampliseq dashboard, with the Filters panel on the left](../../images/tutorials/workshop/app_community.webp){ .ws-shot }
-
-??? solution "Answer"
-    Step 2: 3 samples of 12, and 26 phyla (57 without the filter): the link carries the three soil samples to the taxonomy. Step 3: 5 samples, 2 *Riverwater* (SRR10070130, SRR10070134) and 3 *Soil*.
+    1. 3 samples of 12, and 26 phyla (57 without the filter): the link carries the three soil samples to the taxonomy.
+    2. 5 samples: 2 *Riverwater* (SRR10070130, SRR10070134) and 3 *Soil*.
+    3. SRR10070132: 10,488 of its 50,654 pairs (21 %), against 2 to 7 % for the others. It is also the sample with the fewest reads (0.05 M in **General Stats**) and the shortest after trimming. It is a groundwater sample: keep it in mind when you read its results.
 
 !!! challenge "Challenge: find the samples without choosing a habitat"
     Clear the filters. With **Environment** only, keep **Nitrate** of at least 15 mg/L **and** **Temperature** of at most 6 °C. Which habitat is left, how many samples and phyla?
@@ -79,7 +77,7 @@ If you have time left. **Analysis** (bottom toolbar) keeps selections as named g
 3. Box-select the six other points and save them as `Solid`.
 4. Turn on **Compare groups in cards**, then open **Alpha Diversity**: each card shows one value per group beside **All**.
 
-![Two saved groups colour the PCoA and the distance matrix; the samples you did not group stay grey as Other](../../images/tutorials/workshop/hands_groups.webp){ .ws-shot }
+![Two saved groups, Water and Solid, colour the PCoA and the distance matrix](../../images/tutorials/workshop/hands_groups.webp){ .ws-shot }
 
 !!! question "Check your understanding"
     You filtered on **Habitat**, a column of the sample metadata, yet the **Phyla** card, which reads the taxonomy, changed. Why? Which of your two actions, the filter or a selection on a figure, reached the other tabs?
@@ -95,7 +93,7 @@ If you have time left. **Analysis** (bottom toolbar) keeps selections as named g
 
 !!! keypoints "Key points"
     - A dashboard is made of components, grouped in sections, on tabs: filters on the left, a bottom bar for search, comments, Analysis and Edit.
-    - Check the run first: the dashboard search finds a MultiQC plot on any tab.
+    - Filter first, then read the values: the key figures follow the filters. The dashboard search finds a MultiQC plot on any tab.
     - A filter of a pinned section reaches every tab. From the metadata, the links carry the picked samples to every data collection, MultiQC included.
     - **Analysis** keeps selections as groups and compares them in the cards; groups stay in your browser.
     - As a reader, the dashboard and its data are read only. Others see your view only through a view link.

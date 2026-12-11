@@ -35,7 +35,7 @@ The server **showcases.depictio.embl.org** holds a dashboard for each of the **4
 2. In the search box, type the name of your pipeline, or `viralrecon`. For viralrecon, open the card of the project **viralrecon-3.0.0-test** (8 tabs).
 3. Read the **Overview** tab first: it says what each tab answers. Then open any tab from the left panel. They follow the steps of the pipeline, from quality to results.
 4. In each tab, scroll down and play: hover a point, click a row of a table, open the **Filters** panel and try one filter, as in episode 1.
-5. In the Zoom chat, post the pipeline you opened and the component you liked most.
+5. In the Zoom chat, paste a screenshot of the component you liked most, and say which pipeline it comes from.
 
 ![The Dashboards page in the Thumbnails view, searched for viralrecon: three cards, the middle one is the project viralrecon-3.0.0-test with 8 tabs](../../images/tutorials/workshop/showcases_search.jpg){ .ws-shot }
 

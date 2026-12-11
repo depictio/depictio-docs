@@ -70,7 +70,7 @@ The run is in a public S3 bucket, the first line of the diagram below. The other
 1. **What Depictio found** lists the checks. Read three: the badge **Exact match** says the template was written for this version, **TASKS** reads 207 tasks, and **COLLECTIONS** reads 23 ready.
 2. Click **Next**. The last step says how many data collections will be ingested, in the background.
 3. Click **Create Project**. Nothing is created before this click.
-4. The ingestion takes 2 to 3 minutes. When it is done, open your project from **Projects**, then its dashboard: it has 7 tabs.
+4. The ingestion takes about 30 seconds. When it is done, open your project from **Projects**, then its dashboard: it has 7 tabs.
 
 ![What Depictio found: the checks for nf-core/ampliseq 2.18.0, with Exact match (screenshot taken with Group column empty: 22 collections found; with habitat you get 23)](../../images/tutorials/workshop/ep3_v124_checks.webp){ .ws-shot }
 
@@ -89,7 +89,7 @@ The run is in a public S3 bucket, the first line of the diagram below. The other
 Open **Projects** and click the name of your project. The page has a summary at the top (the pipeline and its version, the run, the data collections by type and the source of the data), then **Dashboards** (one card per dashboard) and **Data**.
 
 1. In **Data**, open the view **Data collections**: one row per table, with its type and size. Find the MultiQC collection and the sample table `metadata`.
-2. Open **Cross-DC links**: `metadata` sits in the middle, linked to the other collections. This is why one filter reached every tab in episode 1.
+2. Further down the page, open the collapsible section **Cross-DC links**: `metadata` sits in the middle, linked to the other collections. This is why one filter reached every tab in episode 1.
 3. Open **Activity**: the last ingestion, with the template found and the collections it expected.
 
 Each view is described in [Projects](../../usage/projects/guide.md).

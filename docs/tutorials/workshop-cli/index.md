@@ -7,7 +7,7 @@ glightbox: true
 
 # :material-hammer-wrench: Depictio: build and share
 
-<p class="ws-lead">The second <a href="../courses/">hands-on course</a>. In <a href="../workshop/">Depictio in the browser</a> everything happens in the browser. Here you build projects with the Depictio command line, in two ways: without a template, describing a folder in the Project Builder, then with the template of an nf-core pipeline; then you work on the dashboard together. Everything is nf-core/viralrecon, and everything runs on the EMBL JupyterHub. Day 2 is on 16 December.</p>
+<p class="ws-lead">The second <a href="../courses/">hands-on course</a>. Where <a href="../workshop/">Depictio in the browser</a> stays in the browser, here you build projects with the Depictio command line: first without a template, in the Project Builder, then with the template of an nf-core pipeline. Then you work on the dashboard together. Everything is nf-core/viralrecon and runs on the EMBL JupyterHub. Day 2 is on 16 December.</p>
 
 ![The CLI runs where the files are (a laptop, a server or cluster, the end of a Nextflow run, a scheduled job), reads the folder, writes the tables to the server's storage and records the project; the browser shows the dashboard](../../images/tutorials/workshop-cli/diagrams/cli-flow_light.png#only-light){ .ws-diagram }
 ![The CLI runs where the files are (a laptop, a server or cluster, the end of a Nextflow run, a scheduled job), reads the folder, writes the tables to the server's storage and records the project; the browser shows the dashboard](../../images/tutorials/workshop-cli/diagrams/cli-flow_dark.png#only-dark){ .ws-diagram }
@@ -87,7 +87,7 @@ Nothing to install on the EMBL JupyterHub: open it before the day and check [Set
 
     ---
 
-    Three weekly runs of nf-core/viralrecon, 16 SARS-CoV-2 samples each (48 in all), and their sample sheet, downloaded as one zip of 6.1 MB. They come from the public full test of viralrecon 2.3, split into runs; four samples failed Nextclade in it, and the dashboard shows them. Described by hand in the Project Builder, then ingested from its project file.
+    Three weekly runs of nf-core/viralrecon, 16 SARS-CoV-2 samples each, and their sample sheet (one 6.1 MB zip), from the public full test of viralrecon 2.3. Four samples have no Nextclade result. You describe it in the Project Builder, then ingest it.
 
     Episode 1 and Going further · [nf-core/viralrecon](https://nf-co.re/viralrecon/2.3)
 
@@ -95,7 +95,7 @@ Nothing to install on the EMBL JupyterHub: open it before the day and check [Set
 
     ---
 
-    A small but complete run of nf-core/viralrecon 3.0.0 with 3 samples, downloaded as one zip of 1.2 MB: ingested with its template, then the dashboard you work on.
+    A small but complete run of nf-core/viralrecon 3.0.0 with 3 samples (one 1.2 MB zip), ingested with its template.
 
     Episodes 2 and 3 · [nf-core/viralrecon](https://nf-co.re/viralrecon/3.0.0)
 
@@ -109,18 +109,17 @@ Nothing to install on the EMBL JupyterHub: open it before the day and check [Set
 
     ---
 
-    - **EMBL**: nothing to install, the CLI (1.24.7) and the Project Builder are ready on the EMBL JupyterHub test instance, in **Visual Studio Code + Depictio CLI 1.24.7** ([Setup](setup.md#install-the-cli)); its address comes by e-mail.
-    - Optional, on your own laptop: **macOS or Linux** (on Windows, [WSL2](https://learn.microsoft.com/windows/wsl/install) with Ubuntu), **Python 3.11 to 3.13** (`python3 --version`; 3.14 is not supported yet) and about **1.5 GB** of free disk space. Without an EMBL account, the workshop [GitHub Codespace](setup.md#install-the-cli) works too. [Setup](setup.md#install-the-cli) has the details.
+    - **EMBL**: nothing to install. The CLI (1.24.10) and the Project Builder are ready on the EMBL JupyterHub test instance ([Setup](setup.md#install-the-cli)); its address comes by e-mail.
+    - Without an EMBL account, use the workshop [GitHub Codespace](setup.md#install-the-cli). Your own laptop also works ([Setup](setup.md#install-the-cli)).
     - A network that reaches the workshop server **and** its storage: [Setup](setup.md) checks both. Try it before the day.
-    - The workshop server address and a personal account, given by the instructor.
+    - The workshop server link (in the Zoom chat) and a personal account.
 
 -   :material-school-outline: **Skills**
 
     ---
 
     - Running commands in a terminal: `cd`, `ls`, `unzip`, pasting a command and reading what it prints.
-    - Moving a downloaded file and unzipping it.
-    - The words of the browser course: project, data collection, link, run, dashboard. The [Reference](../workshop/reference.md) lists them; the course itself helps but is not required.
+    - The words of the browser course: project, data collection, link, run, dashboard (see the [Reference](../workshop/reference.md)).
     - No coding: you run commands, you never write a script.
 
 </div>

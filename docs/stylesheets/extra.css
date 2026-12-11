@@ -3101,3 +3101,19 @@ html #docbot-modal.docbot-modal .vf-chatbot-modal__footnote p {
 .plot-palette-chips span { aspect-ratio: 1; border-radius: 6px; }
 .plot-palette-ramp { height: 12px; border-radius: 4px; margin-top: 6px; }
 @media (max-width: 600px) { .plot-palette { grid-template-columns: 1fr; } }
+
+
+/* Coloured CLI output (a terminal block written as spans): same palette as the slides of the workshop.
+   Use <div class="highlight dp-ansi"><pre><code>...</code></pre></div> with .a-b (bold), .a-dim, .a-mag,
+   .a-cyan, .a-green, .a-url (+ .a-u), .a-p (prompt), .a-hi (typed argument). */
+.md-typeset .dp-ansi { --a-mag: #c2255c; --a-cyan: #0b7285; --a-green: #2b8a3e; --a-url: #1c7ed6; --a-p: #2b8a3e; --a-hi: #1c7ed6; }
+[data-md-color-scheme="slate"] .md-typeset .dp-ansi { --a-mag: #f783ac; --a-cyan: #3bc9db; --a-green: #69db7c; --a-url: #74c0fc; --a-p: #69db7c; --a-hi: #74c0fc; }
+.dp-ansi .a-b { font-weight: 700; }
+.dp-ansi .a-dim { opacity: .62; }
+.dp-ansi .a-mag { color: var(--a-mag); }
+.dp-ansi .a-cyan { color: var(--a-cyan); }
+.dp-ansi .a-green { color: var(--a-green); }
+.dp-ansi .a-url { color: var(--a-url); }
+.dp-ansi .a-u { text-decoration: underline; }
+.dp-ansi .a-p { color: var(--a-p); font-weight: 700; }
+.dp-ansi .a-hi { color: var(--a-hi); font-weight: 700; }

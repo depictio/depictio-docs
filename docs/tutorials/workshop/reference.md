@@ -29,6 +29,7 @@ A page to look a word up in, when a lesson uses one you do not know. There is no
 | :material-folder-search-outline:{ .ws-ic .ws-ic-other } **Read in place** | You upload nothing: Depictio reads the files where they are (S3, a web address) and the source is never changed, but it still copies the tables it builds into its own storage; the dashboards read that copy |
 | :material-upload:{ .ws-ic .ws-ic-other } **Upload** | The files are copied into Depictio |
 | :material-file-cog-outline:{ .ws-ic .ws-ic-other } **Template** | What Depictio knows about a pipeline: which outputs to read, how to link them, which dashboard to build |
+| :material-script-text-outline:{ .ws-ic .ws-ic-other } **Recipe** | A small script shipped with a template: it reads raw pipeline files and writes one tidy table, for example the QIIME2 `faith_pd` output as `alpha_diversity`. You rarely write one |
 | :material-history:{ .ws-ic .ws-ic-version } **Version** | Each change of a table (an edit, an append, **Add columns**) and each save of a dashboard is kept; earlier ones can be shown or restored |
 | :material-clock-outline:{ .ws-ic .ws-ic-you } **What's new** | What changed in a dashboard's data since your last visit |
 | :material-account-key-outline:{ .ws-ic .ws-ic-other } **Owner, editor, reader** | Who can change a project or dashboard (owner, editor) and who can only open it (reader, *Viewer* on the Permissions page) |
