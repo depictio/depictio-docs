@@ -67,7 +67,7 @@ depictio ingest --template ./my-lab/rnaseq-qc/1 \
   --bind samples=s3://my-bucket/run42/*.samples.csv
 ```
 
-The data stays where it is. `manifest from-table` also reads a YAML or JSON samplesheet (v1.22.0+). See [Remote data and manifests](https://depictio.github.io/depictio-docs/latest/usage/projects/remote-data/index.md).
+The data files stay where they are: the CLI reads them and Depictio stores the tables built from them. `manifest from-table` also reads a YAML or JSON samplesheet (v1.22.0+). See [Remote data and manifests](https://depictio.github.io/depictio-docs/latest/usage/projects/remote-data/index.md).
 
 ## Keep it up to date
 

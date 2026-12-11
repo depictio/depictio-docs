@@ -1021,11 +1021,19 @@
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
-         <loc>https://depictio.github.io/depictio-docs/v1.24.3/tutorials/workshop/edit-your-copy/</loc>
+         <loc>https://depictio.github.io/depictio-docs/v1.24.3/tutorials/workshop/background/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
-         <loc>https://depictio.github.io/depictio-docs/v1.24.3/tutorials/workshop/facilitators/</loc>
+         <loc>https://depictio.github.io/depictio-docs/v1.24.3/tutorials/workshop/dashboard-parts/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://depictio.github.io/depictio-docs/v1.24.3/tutorials/workshop/dashboard-tour/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://depictio.github.io/depictio-docs/v1.24.3/tutorials/workshop/edit-your-copy/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
@@ -1041,6 +1049,14 @@
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
+         <loc>https://depictio.github.io/depictio-docs/v1.24.3/tutorials/workshop/pick-samples/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://depictio.github.io/depictio-docs/v1.24.3/tutorials/workshop/project-from-run/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
          <loc>https://depictio.github.io/depictio-docs/v1.24.3/tutorials/workshop/reference/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
@@ -1053,6 +1069,10 @@
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
+         <loc>https://depictio.github.io/depictio-docs/v1.24.3/tutorials/workshop/why-depictio/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
          <loc>https://depictio.github.io/depictio-docs/v1.24.3/tutorials/workshop-cli/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
@@ -1062,10 +1082,6 @@
     </url>
     <url>
          <loc>https://depictio.github.io/depictio-docs/v1.24.3/tutorials/workshop-cli/dashboard-as-code/</loc>
-         <lastmod>2026-12-11</lastmod>
-    </url>
-    <url>
-         <loc>https://depictio.github.io/depictio-docs/v1.24.3/tutorials/workshop-cli/facilitators/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>

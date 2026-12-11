@@ -2,6 +2,16 @@
 
 Data can stay where it is: an `s3://` run folder, one file at a URL, every object under a bucket prefix, or a list of files called a **data manifest**. Depictio reads it there and writes Delta tables to its own storage, so dashboards, links and joins work as with local files.
 
+## What is copied, what is read in place
+
+**Read in place** means nothing is uploaded from your computer and the source is never moved or modified. It does not mean the tables are not copied: every table is read and written as a Delta table in Depictio's own storage, and dashboards read that copy, not the source. A change at the source shows only after a new ingestion (**Data refresh** in the project settings).
+
+- **`s3://` tables** are streamed straight from the bucket, with no file on disk, then stored as Delta.
+- **`https://` tables** are downloaded to a temporary file (on the server for the web UI, on your machine for `depictio ingest`), read, and the temporary file is deleted at once. Then they are stored as Delta.
+- **MultiQC reports on S3** are read from a temporary copy (within `DEPICTIO_REMOTE_MAX_DOWNLOAD_BYTES`), and their data is stored by Depictio as Parquet.
+- **Phylogeny trees** are copied as they are. **Uploaded files** are copied too.
+- **Not copied: genome-browser track files** (BAM, CRAM, VCF, bigWig...) whose `uri` is `s3://` or `https://`, or under `remote_base_uri`. The browser reads them in place each time. Local track files are uploaded.
+
 ## Which way to use
 
 | You have                                    | Web UI                                                                                                                            | CLI                                                                                                                 | Scan mode             |

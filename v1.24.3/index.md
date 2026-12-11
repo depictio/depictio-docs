@@ -288,7 +288,7 @@ New project
 
 ### Start from the data
 
-Upload a table, or point Depictio at a folder, a bucket or one file URL and read it in place. It detects the pipeline and offers how to read the folder: flat tables, your own collections with the Project Builder, or a pipeline template. Another run or more tables join the same project later through **Add data**.
+Upload a table, or point Depictio at a folder, a bucket or one file URL and read it in place (nothing to upload; the tables are still copied into Depictio). It detects the pipeline and offers how to read the folder: flat tables, your own collections with the Project Builder, or a pipeline template. Another run or more tables join the same project later through **Add data**.
 
 [Create a project →](https://depictio.github.io/depictio-docs/latest/usage/projects/guide/#create-a-project) [Project Builder →](https://depictio.github.io/depictio-docs/latest/usage/projects/guide/#project-builder)
 

@@ -297,7 +297,7 @@ New project
 
 ### Start from the data
 
-Upload a table, or point Depictio at a folder, a bucket or one file URL and read it in place. It detects the pipeline and offers how to read the folder: flat tables, your own collections with the Project Builder, or a pipeline template. Another run or more tables join the same project later through **Add data**.
+Upload a table, or point Depictio at a folder, a bucket or one file URL and read it in place (nothing to upload; the tables are still copied into Depictio). It detects the pipeline and offers how to read the folder: flat tables, your own collections with the Project Builder, or a pipeline template. Another run or more tables join the same project later through **Add data**.
 
 [Create a project →](https://depictio.github.io/depictio-docs/latest/usage/projects/guide/#create-a-project) [Project Builder →](https://depictio.github.io/depictio-docs/latest/usage/projects/guide/#project-builder)
 
@@ -622,7 +622,7 @@ If you want to explore Depictio with existing demo data, you can use the provide
 1. **Open Projects**: click **Projects** in the sidebar, then **New project**.
 1. **Describe the project**: enter a **Project name** and, optionally, a **Description**. Tick **Make this project public** to let every user see it.
 1. **Click Add data**: this opens three steps, **Your data**, **What Depictio found** and **Create**. **Create without data** makes an empty project instead.
-1. **Your data**: drop files or folders on **Upload** (CSV, TSV, Parquet, Feather and more, 50 MB each). Or use **Read in place** for a folder, a bucket or one file URL, read where it is.
+1. **Your data**: drop files or folders on **Upload** (CSV, TSV, Parquet, Feather and more, 50 MB each). Or use **Read in place** for a folder, a bucket or one file URL: nothing is uploaded from your computer and the source is left as it is, but Depictio still copies the tables into its own storage.
 1. **Check how it is read**: for a folder, **How should Depictio read this folder?** preselects **Flat tables**, **Custom workflows** or **Pipeline template**. A recognised pipeline shows as **Pipeline:** *name* **· Detected**, with **Change** to pick another.
 1. **What Depictio found**: check the tables, runs and source Depictio lists. Then click **Create project with N tables**, or **Next** and **Create Project** for a pipeline.
 
@@ -5764,7 +5764,7 @@ A project holds your data collections, the dashboards built on them, and who may
 
   ______________________________________________________________________
 
-  Read data in place from S3 or a URL, refresh it, share a project as a template
+  Read data from S3 or a URL without uploading it (the tables are still copied into Depictio), refresh it, share a project as a template
 
 - **[Templates](https://depictio.github.io/depictio-docs/latest/usage/projects/templates/index.md)**
 
@@ -6000,7 +6000,7 @@ In public or demo mode, only admins can create projects.
 
 Drop files or whole folders, up to 50 MB each. Tables (CSV, TSV, Parquet, Feather), MultiQC reports, phylogenetic trees, GeoJSON maps and images are recognised.
 
-Nothing is uploaded. **Folder or bucket** takes an `s3://` location, or a folder on the server's disk (**Browse**, where the server allows it, as under `depictio local`). **One file URL** takes a single `https://` or `s3://` CSV, TSV, Parquet or Feather file, gzipped or not. See [Remote data](https://depictio.github.io/depictio-docs/latest/usage/projects/remote-data/#from-a-run-folder) for buckets and their keys.
+Nothing is uploaded from your computer, and the source is never moved or changed. Depictio still reads each table and stores a copy of it in its own storage, and the dashboards read that copy: a change at the source shows after the next ingestion. See [what is copied](https://depictio.github.io/depictio-docs/latest/usage/projects/remote-data/#what-is-copied-what-is-read-in-place). **Folder or bucket** takes an `s3://` location, or a folder on the server's disk (**Browse**, where the server allows it, as under `depictio local`). **One file URL** takes a single `https://` or `s3://` CSV, TSV, Parquet or Feather file, gzipped or not. See [Remote data](https://depictio.github.io/depictio-docs/latest/usage/projects/remote-data/#from-a-run-folder) for buckets and their keys.
 
 ### 3. Pick how Depictio reads it
 
@@ -7400,13 +7400,13 @@ workflows:
 
             # Where the track files are. A track uri is one of:
             #   - a relative path: uploaded to Depictio's S3 at ingestion
-            #   - s3://bucket/key or https://host/path: read in place
+            #   - s3://bucket/key or https://host/path: read in place by the browser (not copied)
             tracks_base_path:
               null # Optional: local folder relative uris resolve against
               # (default: the manifest's folder)
             remote_base_uri:
               null # Optional: s3:// or https:// prefix relative uris are read
-              # in place under, instead of being uploaded
+              # in place under (not copied), instead of being uploaded
             direct_access:
               false # Optional: let the browser fetch https:// tracks itself
               # (the host must send CORS and Range headers)
@@ -7522,6 +7522,16 @@ scan:
 # Remote data and manifests (v1.16.0+)
 
 Data can stay where it is: an `s3://` run folder, one file at a URL, every object under a bucket prefix, or a list of files called a **data manifest**. Depictio reads it there and writes Delta tables to its own storage, so dashboards, links and joins work as with local files.
+
+## What is copied, what is read in place
+
+**Read in place** means nothing is uploaded from your computer and the source is never moved or modified. It does not mean the tables are not copied: every table is read and written as a Delta table in Depictio's own storage, and dashboards read that copy, not the source. A change at the source shows only after a new ingestion (**Data refresh** in the project settings).
+
+- **`s3://` tables** are streamed straight from the bucket, with no file on disk, then stored as Delta.
+- **`https://` tables** are downloaded to a temporary file (on the server for the web UI, on your machine for `depictio ingest`), read, and the temporary file is deleted at once. Then they are stored as Delta.
+- **MultiQC reports on S3** are read from a temporary copy (within `DEPICTIO_REMOTE_MAX_DOWNLOAD_BYTES`), and their data is stored by Depictio as Parquet.
+- **Phylogeny trees** are copied as they are. **Uploaded files** are copied too.
+- **Not copied: genome-browser track files** (BAM, CRAM, VCF, bigWig...) whose `uri` is `s3://` or `https://`, or under `remote_base_uri`. The browser reads them in place each time. Local track files are uploaded.
 
 ## Which way to use
 
@@ -9976,7 +9986,7 @@ depictio ingest --template ./my-lab/rnaseq-qc/1 \
   --bind samples=s3://my-bucket/run42/*.samples.csv
 ```
 
-The data stays where it is. `manifest from-table` also reads a YAML or JSON samplesheet (v1.22.0+). See [Remote data and manifests](https://depictio.github.io/depictio-docs/latest/usage/projects/remote-data/index.md).
+The data files stay where they are: the CLI reads them and Depictio stores the tables built from them. `manifest from-table` also reads a YAML or JSON samplesheet (v1.22.0+). See [Remote data and manifests](https://depictio.github.io/depictio-docs/latest/usage/projects/remote-data/index.md).
 
 ## Keep it up to date
 
@@ -16779,7 +16789,7 @@ A **run** is one execution of a workflow: an output folder, produced by processi
 
 Each run's output folder is scanned, and every matching file becomes a **File** record holding its path, size and checksum. A **data collection** then gathers every file of the same type, across every run, into the one thing a dashboard reads. The checksum is what keeps re-ingestion incremental: an unchanged file is recognised and skipped rather than processed again.
 
-What that "one thing" is depends on the type, and it is not always a table. Tabular data gets a [Delta Lake](https://delta.io/) table on S3, because Delta is what turns a re-ingestion into an append with history rather than an overwrite. A MultiQC report gets its parsed data copied as Parquet, a GeoJSON file is copied unchanged, and a phylogeny is not copied at all: the tree is read from wherever the scan found it. The [types table](#data-collection-types) below has the full mapping.
+What that "one thing" is depends on the type, and it is not always a table. Tabular data gets a [Delta Lake](https://delta.io/) table on S3, because Delta is what turns a re-ingestion into an append with history rather than an overwrite. A MultiQC report gets its parsed data copied as Parquet, a GeoJSON file is copied unchanged, and so is a phylogeny: the tree file is stored as it is. The [types table](#data-collection-types) below has the full mapping.
 
 None of those destinations appear in the project you configured. For table-like collections the location and the schema of each aggregation live in a separate `deltatables` document; for the rest they are recorded on the file entries. Either way the API joins them in as it serves the project, which is why `delta_location` and `last_aggregation` show up in API responses and nowhere in your YAML.
 
@@ -16811,7 +16821,7 @@ ______________________________________________________________________
 |     | `image`          | Image files                                                                                                                                                           | A Delta Lake table whose `image_column` holds the S3 paths                                                                             |
 |     | `multiqc`        | MultiQC report data                                                                                                                                                   | The report's parsed data, as Parquet on S3                                                                                             |
 |     | `geojson`        | GeoJSON boundaries for choropleth maps                                                                                                                                | The file, copied to S3 unchanged                                                                                                       |
-|     | `phylogeny`      | Newick or Nexus trees                                                                                                                                                 | Nothing. The file is read where it was found                                                                                           |
+|     | `phylogeny`      | Newick or Nexus trees                                                                                                                                                 | The file, copied as it is                                                                                                              |
 |     | `genomic_tracks` | A manifest of genome-browser tracks, one row per track file (bigWig, BAM, VCF, BED, ...)                                                                              | The manifest as a Delta Lake table. Track files are uploaded to S3 at ingestion, or read in place from an allow-listed remote location |
 |     | `indexed_file`   | Indexed genomic files: VCF, BAM, bigWig, bigBed, GFF3, FASTA, or any bgzip + tabix interval file; since v1.19.0 also protein structures (PDB, mmCIF) and PAE matrices | Each file and its index, copied to S3 unchanged and read by the browser by byte range                                                  |
 
@@ -22512,20 +22522,20 @@ v1.17 to v1.20: embedding, groups and SAML, proteins, the genome browser
 
 v1.13 to v1.16: comments, versioning, the watcher, data where it lives
 
-| Capability                                                                                                                                                                            | Since   | Docs                                                                                                                                                                                                                                                          |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A dashboard composed from what the tools catalog recognises in a results directory, the way MultiQC builds its report                                                                 | v1.16.0 | [Composed dashboards](https://depictio.github.io/depictio-docs/latest/usage/projects/composed-dashboards/index.md)                                                                                                                                            |
-| Data read where it is: an `s3://` run folder, a URL, a bucket prefix or a data manifest; projects created from a run folder in the web UI, refreshed in place, exported as a template | v1.16.0 | [Remote data and manifests](https://depictio.github.io/depictio-docs/latest/usage/projects/remote-data/index.md) · [Export a project as a template](https://depictio.github.io/depictio-docs/latest/usage/projects/templates/#export-a-project-as-a-template) |
-| Dashboard version history: bookmarks, read-only previews, restoring a dashboard or one component                                                                                      | v1.15.0 | [Dashboard and data versions](https://depictio.github.io/depictio-docs/latest/features/versioning/#history) · [Component history](https://depictio.github.io/depictio-docs/latest/features/versioning/#component-history)                                     |
-| Every write a Delta commit; dashboards, previews and datasets read as a past commit wrote them                                                                                        | v1.15.0 | [Data versions](https://depictio.github.io/depictio-docs/latest/features/versioning/#data-versions)                                                                                                                                                           |
-| `depictio watch` re-ingests on its own, with a Watchers pane and live ingestion steps                                                                                                 | v1.15.0 | [Watch Command](https://depictio.github.io/depictio-docs/latest/depictio-cli/usage/#watch-command) · [Monitoring](https://depictio.github.io/depictio-docs/latest/usage/administration/monitoring/#watchers)                                                  |
-| Ingestion history on the project page, and an ingestion started from the browser                                                                                                      | v1.15.0 | [Ingestion history](https://depictio.github.io/depictio-docs/latest/features/dashboards/#ingestion-history) · [Run ingestion](https://depictio.github.io/depictio-docs/latest/features/dashboards/#run-ingestion)                                             |
-| Landing tabs: block markdown, tab links, filter bars, minimal figures, a phylogeny summary                                                                                            | v1.14.0 | [Landing tabs](https://depictio.github.io/depictio-docs/latest/features/dashboards/#landing-tabs)                                                                                                                                                             |
-| A built-in Guide on every dashboard                                                                                                                                                   | v1.14.0 | [The dashboard Guide](https://depictio.github.io/depictio-docs/latest/usage/guides/dashboard-guide/index.md)                                                                                                                                                  |
-| Search every component of every tab with ⌘K                                                                                                                                           | v1.14.0 | [Spotlight search](https://depictio.github.io/depictio-docs/latest/usage/guides/spotlight-search/index.md)                                                                                                                                                    |
-| Comments and annotations on dashboard components, with agent proposals held for review                                                                                                | v1.13.0 | [Comments and Annotations](https://depictio.github.io/depictio-docs/latest/features/comments-annotations/index.md)                                                                                                                                            |
-| Thirteen more nf-core templates, ten advanced visualization kinds including a GenomeSpy genome view                                                                                   | v1.13.0 | [Pipeline Templates](https://depictio.github.io/depictio-docs/latest/pipeline-templates/index.md) · [Components](https://depictio.github.io/depictio-docs/latest/features/advanced-visualizations/#genome-view)                                               |
-| Genome regions carried between collections, record cards that follow a selection                                                                                                      | v1.13.0 | [Cross-DC Filtering](https://depictio.github.io/depictio-docs/latest/features/cross-dc-filtering/#region-links) · [Interactive Selection Filtering](https://depictio.github.io/depictio-docs/latest/features/interactive-selection-filtering/#record-cards)   |
+| Capability                                                                                                                                                                                                                                 | Since   | Docs                                                                                                                                                                                                                                                          |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A dashboard composed from what the tools catalog recognises in a results directory, the way MultiQC builds its report                                                                                                                      | v1.16.0 | [Composed dashboards](https://depictio.github.io/depictio-docs/latest/usage/projects/composed-dashboards/index.md)                                                                                                                                            |
+| Data read without uploading it (the tables are still copied into Depictio): an `s3://` run folder, a URL, a bucket prefix or a data manifest; projects created from a run folder in the web UI, refreshed in place, exported as a template | v1.16.0 | [Remote data and manifests](https://depictio.github.io/depictio-docs/latest/usage/projects/remote-data/index.md) · [Export a project as a template](https://depictio.github.io/depictio-docs/latest/usage/projects/templates/#export-a-project-as-a-template) |
+| Dashboard version history: bookmarks, read-only previews, restoring a dashboard or one component                                                                                                                                           | v1.15.0 | [Dashboard and data versions](https://depictio.github.io/depictio-docs/latest/features/versioning/#history) · [Component history](https://depictio.github.io/depictio-docs/latest/features/versioning/#component-history)                                     |
+| Every write a Delta commit; dashboards, previews and datasets read as a past commit wrote them                                                                                                                                             | v1.15.0 | [Data versions](https://depictio.github.io/depictio-docs/latest/features/versioning/#data-versions)                                                                                                                                                           |
+| `depictio watch` re-ingests on its own, with a Watchers pane and live ingestion steps                                                                                                                                                      | v1.15.0 | [Watch Command](https://depictio.github.io/depictio-docs/latest/depictio-cli/usage/#watch-command) · [Monitoring](https://depictio.github.io/depictio-docs/latest/usage/administration/monitoring/#watchers)                                                  |
+| Ingestion history on the project page, and an ingestion started from the browser                                                                                                                                                           | v1.15.0 | [Ingestion history](https://depictio.github.io/depictio-docs/latest/features/dashboards/#ingestion-history) · [Run ingestion](https://depictio.github.io/depictio-docs/latest/features/dashboards/#run-ingestion)                                             |
+| Landing tabs: block markdown, tab links, filter bars, minimal figures, a phylogeny summary                                                                                                                                                 | v1.14.0 | [Landing tabs](https://depictio.github.io/depictio-docs/latest/features/dashboards/#landing-tabs)                                                                                                                                                             |
+| A built-in Guide on every dashboard                                                                                                                                                                                                        | v1.14.0 | [The dashboard Guide](https://depictio.github.io/depictio-docs/latest/usage/guides/dashboard-guide/index.md)                                                                                                                                                  |
+| Search every component of every tab with ⌘K                                                                                                                                                                                                | v1.14.0 | [Spotlight search](https://depictio.github.io/depictio-docs/latest/usage/guides/spotlight-search/index.md)                                                                                                                                                    |
+| Comments and annotations on dashboard components, with agent proposals held for review                                                                                                                                                     | v1.13.0 | [Comments and Annotations](https://depictio.github.io/depictio-docs/latest/features/comments-annotations/index.md)                                                                                                                                            |
+| Thirteen more nf-core templates, ten advanced visualization kinds including a GenomeSpy genome view                                                                                                                                        | v1.13.0 | [Pipeline Templates](https://depictio.github.io/depictio-docs/latest/pipeline-templates/index.md) · [Components](https://depictio.github.io/depictio-docs/latest/features/advanced-visualizations/#genome-view)                                               |
+| Genome regions carried between collections, record cards that follow a selection                                                                                                                                                           | v1.13.0 | [Cross-DC Filtering](https://depictio.github.io/depictio-docs/latest/features/cross-dc-filtering/#region-links) · [Interactive Selection Filtering](https://depictio.github.io/depictio-docs/latest/features/interactive-selection-filtering/#record-cards)   |
 
 v1.9 to v1.12: the catalog, backups, the Nextflow trigger, a pip-installable server
 

@@ -40,7 +40,7 @@ If you want to explore Depictio with existing demo data, you can use the provide
 1. **Open Projects**: click **Projects** in the sidebar, then **New project**.
 1. **Describe the project**: enter a **Project name** and, optionally, a **Description**. Tick **Make this project public** to let every user see it.
 1. **Click Add data**: this opens three steps, **Your data**, **What Depictio found** and **Create**. **Create without data** makes an empty project instead.
-1. **Your data**: drop files or folders on **Upload** (CSV, TSV, Parquet, Feather and more, 50 MB each). Or use **Read in place** for a folder, a bucket or one file URL, read where it is.
+1. **Your data**: drop files or folders on **Upload** (CSV, TSV, Parquet, Feather and more, 50 MB each). Or use **Read in place** for a folder, a bucket or one file URL: nothing is uploaded from your computer and the source is left as it is, but Depictio still copies the tables into its own storage.
 1. **Check how it is read**: for a folder, **How should Depictio read this folder?** preselects **Flat tables**, **Custom workflows** or **Pipeline template**. A recognised pipeline shows as **Pipeline:** *name* **· Detected**, with **Change** to pick another.
 1. **What Depictio found**: check the tables, runs and source Depictio lists. Then click **Create project with N tables**, or **Next** and **Create Project** for a pipeline.
 

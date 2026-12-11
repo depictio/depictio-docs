@@ -3,14 +3,14 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Day 2 of the workshop: set up the command line, build a project from your own tables, bring an nf-core run from the terminal, then collaborate on a dashboard and export it. Going further holds the rest.">
+        <meta name="description" content="Day 2 of the workshop: set up the command line, build a project without a template with the Project Builder, bring an nf-core run with its template from the terminal, then work on your dashboard together. Going further holds the rest.">
       
       
       
         <link rel="canonical" href="https://depictio.github.io/depictio-docs/v1.24.3/tutorials/workshop-cli/">
       
       
-        <link rel="prev" href="../workshop/facilitators/">
+        <link rel="prev" href="../workshop/reference/">
       
       
         <link rel="next" href="setup/">
@@ -24,7 +24,7 @@
     
     
       
-        <title>Depictio from the command line - Depictio Documentation</title>
+        <title>Depictio: build and share - Depictio Documentation</title>
       
     
     
@@ -129,7 +129,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#depictio-from-the-command-line-v124" class="md-skip">
+        <a href="#depictio-build-and-share" class="md-skip">
           Skip to content
         </a>
       
@@ -168,7 +168,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Depictio from the command line
+              Depictio: build and share
             
           </span>
         </div>
@@ -3331,8 +3331,6 @@
       
         
       
-        
-      
     
     
     
@@ -3354,7 +3352,7 @@
               
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 5a3.5 3.5 0 0 0-3.5 3.5A3.5 3.5 0 0 0 12 12a3.5 3.5 0 0 0 3.5-3.5A3.5 3.5 0 0 0 12 5m0 2a1.5 1.5 0 0 1 1.5 1.5A1.5 1.5 0 0 1 12 10a1.5 1.5 0 0 1-1.5-1.5A1.5 1.5 0 0 1 12 7M5.5 8A2.5 2.5 0 0 0 3 10.5c0 .94.53 1.75 1.29 2.18.36.2.77.32 1.21.32s.85-.12 1.21-.32c.37-.21.68-.51.91-.87A5.42 5.42 0 0 1 6.5 8.5v-.28c-.3-.14-.64-.22-1-.22m13 0c-.36 0-.7.08-1 .22v.28c0 1.2-.39 2.36-1.12 3.31.12.19.25.34.4.49a2.482 2.482 0 0 0 1.72.7c.44 0 .85-.12 1.21-.32.76-.43 1.29-1.24 1.29-2.18A2.5 2.5 0 0 0 18.5 8M12 14c-2.34 0-7 1.17-7 3.5V19h14v-1.5c0-2.33-4.66-3.5-7-3.5m-7.29.55C2.78 14.78 0 15.76 0 17.5V19h3v-1.93c0-1.01.69-1.85 1.71-2.52m14.58 0c1.02.67 1.71 1.51 1.71 2.52V19h3v-1.5c0-1.74-2.78-2.72-4.71-2.95M12 16c1.53 0 3.24.5 4.23 1H7.77c.99-.5 2.7-1 4.23-1"></path></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"></path></svg>
   
   <span class="md-ellipsis">
     
@@ -3585,34 +3583,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../workshop/facilitators/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Instructor notes
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3646,8 +3616,6 @@
       
         
       
-        
-      
     
     
     
@@ -3669,12 +3637,12 @@
               
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 19V7H4v12zm0-16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-7 14v-2h5v2zm-3.42-4L5.57 9H8.4l3.3 3.3c.39.39.39 1.03 0 1.42L8.42 17H5.59z"></path></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m13.78 15.3 6 6 2.11-2.16-6-6zm3.72-5.2c-.39 0-.81-.05-1.14-.19L4.97 21.25l-2.11-2.11 7.41-7.4L8.5 9.96l-.72.7-1.45-1.41v2.86l-.7.7-3.52-3.56.7-.7h2.81l-1.4-1.41 3.56-3.56a2.976 2.976 0 0 1 4.22 0L9.89 5.74l1.41 1.4-.71.71 1.79 1.78 1.82-1.88c-.14-.33-.2-.75-.2-1.12a3.49 3.49 0 0 1 3.5-3.52c.59 0 1.11.14 1.58.42L16.41 6.2l1.5 1.5 2.67-2.67c.28.47.42.97.42 1.6 0 1.92-1.55 3.47-3.5 3.47"></path></svg>
   
   <span class="md-ellipsis">
     
   
-    Depictio from the command line
+    Depictio: build and share
   
 
     
@@ -3696,7 +3664,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Depictio from the command line
+    Depictio: build and share
   
 
           </label>
@@ -3746,7 +3714,7 @@
   <span class="md-ellipsis">
     
   
-    1. Your own tables, no template
+    1. A project without a template
   
 
     
@@ -3774,7 +3742,7 @@
   <span class="md-ellipsis">
     
   
-    2. An nf-core run from the terminal
+    2. An nf-core run with its template
   
 
     
@@ -3822,68 +3790,6 @@
   
   
   
-    
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4_3_6">
-        
-          
-          <label class="md-nav__link" for="__nav_4_4_3_6" id="__nav_4_4_3_6_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Going further
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_4_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_4_3_6">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Going further
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix="">
-            
-              
-                
-  
-  
-  
-  
     <li class="md-nav__item">
       <a href="going-further/" class="md-nav__link">
         
@@ -3893,126 +3799,6 @@
     
   
     Going further
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="first-project/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    A project file by hand
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="own-tables/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    A new season
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="dashboard-as-code/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    A dashboard as code
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="facilitators/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Instructor notes
   
 
     
@@ -8182,13 +7968,13 @@
   
 
 
-<h1 id="depictio-from-the-command-line-v124"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 19V7H4v12zm0-16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-7 14v-2h5v2zm-3.42-4L5.57 9H8.4l3.3 3.3c.39.39.39 1.03 0 1.42L8.42 17H5.59z"></path></svg></span> Depictio from the command line <small>(v1.24+)</small><a class="headerlink" href="#depictio-from-the-command-line-v124" title="Permanent link">¶</a></h1>
-<p class="ws-lead">The second <a href="../courses/">hands-on course</a>. In <a href="../workshop/">Depictio in the browser</a> everything happens in the browser. Here you start from your own tables in the browser, bring an nf-core run in from your terminal with the Depictio command line, then collaborate on the dashboard and export it. Day 2 is on 16 December.</p>
+<h1 id="depictio-build-and-share"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m13.78 15.3 6 6 2.11-2.16-6-6zm3.72-5.2c-.39 0-.81-.05-1.14-.19L4.97 21.25l-2.11-2.11 7.41-7.4L8.5 9.96l-.72.7-1.45-1.41v2.86l-.7.7-3.52-3.56.7-.7h2.81l-1.4-1.41 3.56-3.56a2.976 2.976 0 0 1 4.22 0L9.89 5.74l1.41 1.4-.71.71 1.79 1.78 1.82-1.88c-.14-.33-.2-.75-.2-1.12a3.49 3.49 0 0 1 3.5-3.52c.59 0 1.11.14 1.58.42L16.41 6.2l1.5 1.5 2.67-2.67c.28.47.42.97.42 1.6 0 1.92-1.55 3.47-3.5 3.47"></path></svg></span> Depictio: build and share<a class="headerlink" href="#depictio-build-and-share" title="Permanent link">¶</a></h1>
+<p class="ws-lead">The second <a href="../courses/">hands-on course</a>. Where <a href="../workshop/">Depictio in the browser</a> stays in the browser, here you build projects with the Depictio command line: first without a template, in the Project Builder, then with the template of an nf-core pipeline. Then you work on the dashboard together. Everything is nf-core/viralrecon and runs on the EMBL JupyterHub. Day 2 is on 16 December.</p>
 
 <p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../images/tutorials/workshop-cli/diagrams/cli-flow_light.png#only-light" data-desc-position="bottom" data-gallery="light"><img alt="The CLI runs where the files are (a laptop, a server or cluster, the end of a Nextflow run, a scheduled job), reads the folder, writes the tables to the server's storage and records the project; the browser shows the dashboard" class="ws-diagram" src="../../images/tutorials/workshop-cli/diagrams/cli-flow_light.png#only-light"></a>
 <a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../images/tutorials/workshop-cli/diagrams/cli-flow_dark.png#only-dark" data-desc-position="bottom" data-gallery="dark"><img alt="The CLI runs where the files are (a laptop, a server or cluster, the end of a Nextflow run, a scheduled job), reads the folder, writes the tables to the server's storage and records the project; the browser shows the dashboard" class="ws-diagram" src="../../images/tutorials/workshop-cli/diagrams/cli-flow_dark.png#only-dark"></a></p>
 <div class="ws-meta">
-<p><span class="ws-chip" markdown="span"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 19V7H4v12zm0-16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-7 14v-2h5v2zm-3.42-4L5.57 9H8.4l3.3 3.3c.39.39.39 1.03 0 1.42L8.42 17H5.59z"></path></svg></span> <strong>Some terminal practice</strong></span> <span class="ws-chip" markdown="span"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 6h16v10H4m16 2a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H4c-1.11 0-2 .89-2 2v10a2 2 0 0 0 2 2H0v2h24v-2z"></path></svg></span> <strong>macOS or Linux</strong></span> <span class="ws-chip" markdown="span"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.14 7.5A2.86 2.86 0 0 1 22 10.36v3.78A2.86 2.86 0 0 1 19.14 17H12c0 .39.32.96.71.96H17v1.68a2.86 2.86 0 0 1-2.86 2.86H9.86A2.86 2.86 0 0 1 7 19.64v-3.75a2.85 2.85 0 0 1 2.86-2.85h5.25a2.85 2.85 0 0 0 2.85-2.86V7.5zm-4.28 11.79c-.4 0-.72.3-.72.89s.32.71.72.71a.71.71 0 0 0 .71-.71c0-.59-.32-.89-.71-.89m-10-1.79A2.86 2.86 0 0 1 2 14.64v-3.78A2.86 2.86 0 0 1 4.86 8H12c0-.39-.32-.96-.71-.96H7V5.36A2.86 2.86 0 0 1 9.86 2.5h4.28A2.86 2.86 0 0 1 17 5.36v3.75a2.85 2.85 0 0 1-2.86 2.85H8.89a2.85 2.85 0 0 0-2.85 2.86v2.68zM9.14 5.71c.4 0 .72-.3.72-.89s-.32-.71-.72-.71c-.39 0-.71.12-.71.71s.32.89.71.89"></path></svg></span> <strong>Python 3.11 or later</strong></span></p>
+<p><span class="ws-chip" markdown="span"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 19V7H4v12zm0-16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-7 14v-2h5v2zm-3.42-4L5.57 9H8.4l3.3 3.3c.39.39.39 1.03 0 1.42L8.42 17H5.59z"></path></svg></span> <strong>Some terminal practice</strong></span> <span class="ws-chip" markdown="span"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 15h-2v2h2m0-6h-2v2h2m2 6h-8v-2h2v-2h-2v-2h2v-2h-2V9h8M10 7H8V5h2m0 6H8V9h2m0 6H8v-2h2m0 6H8v-2h2M6 7H4V5h2m0 6H4V9h2m0 6H4v-2h2m0 6H4v-2h2m6-10V3H2v18h20V7z"></path></svg></span> <strong>EMBL JupyterHub, nothing to install</strong></span> <span class="ws-chip" markdown="span"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 5a3.5 3.5 0 0 0-3.5 3.5A3.5 3.5 0 0 0 12 12a3.5 3.5 0 0 0 3.5-3.5A3.5 3.5 0 0 0 12 5m0 2a1.5 1.5 0 0 1 1.5 1.5A1.5 1.5 0 0 1 12 10a1.5 1.5 0 0 1-1.5-1.5A1.5 1.5 0 0 1 12 7M5.5 8A2.5 2.5 0 0 0 3 10.5c0 .94.53 1.75 1.29 2.18.36.2.77.32 1.21.32s.85-.12 1.21-.32c.37-.21.68-.51.91-.87A5.42 5.42 0 0 1 6.5 8.5v-.28c-.3-.14-.64-.22-1-.22m13 0c-.36 0-.7.08-1 .22v.28c0 1.2-.39 2.36-1.12 3.31.12.19.25.34.4.49a2.482 2.482 0 0 0 1.72.7c.44 0 .85-.12 1.21-.32.76-.43 1.29-1.24 1.29-2.18A2.5 2.5 0 0 0 18.5 8M12 14c-2.34 0-7 1.17-7 3.5V19h14v-1.5c0-2.33-4.66-3.5-7-3.5m-7.29.55C2.78 14.78 0 15.76 0 17.5V19h3v-1.93c0-1.01.69-1.85 1.71-2.52m14.58 0c1.02.67 1.71 1.51 1.71 2.52V19h3v-1.5c0-1.74-2.78-2.72-4.71-2.95M12 16c1.53 0 3.24.5 4.23 1H7.77c.99-.5 2.7-1 4.23-1"></path></svg></span> <strong>EMBL only</strong></span></p>
 </div>
 <h2 id="episodes">Episodes<a class="headerlink" href="#episodes" title="Permanent link">¶</a></h2>
 <div class="grid cards ws-episodes">
@@ -8200,27 +7986,27 @@
 <p>How do I install the CLI and connect it to the server?</p>
 </li>
 <li>
-<p><span class="ws-num">1</span> <strong><a href="project-builder/">Your own tables, no template</a></strong></p>
+<p><span class="ws-num">1</span> <strong><a href="project-builder/">A project without a template</a></strong></p>
 <hr>
-<p><span class="ws-role">Palmer Penguins · in the browser</span></p>
-<p>How do I turn my own tables into a project, when no template exists?</p>
+<p><span class="ws-role">3 viralrecon runs · the Project Builder and the command line</span></p>
+<p>How do I turn a folder of results into a project, when no template exists?</p>
 </li>
 <li>
-<p><span class="ws-num">2</span> <strong><a href="nf-core-run/">An nf-core run from the terminal</a></strong></p>
+<p><span class="ws-num">2</span> <strong><a href="nf-core-run/">An nf-core run with its template</a></strong></p>
 <hr>
-<p><span class="ws-role">nf-core run · the command line</span></p>
+<p><span class="ws-role">A full nf-core/viralrecon run · the command line</span></p>
 <p>How does a pipeline Depictio knows skip the project file?</p>
 </li>
 <li>
 <p><span class="ws-num">3</span> <strong><a href="collaborate-and-export/">Work on your dashboard, together</a></strong></p>
 <hr>
-<p><span class="ws-role">Your copy of nf-core/ampliseq · in the browser</span></p>
-<p>How do I label, comment, go back to a version, and hand the dashboard over as a file?</p>
+<p><span class="ws-role">Your nf-core/viralrecon dashboard · in the browser</span></p>
+<p>How do I comment on a figure, go back to a version, share the project, and, optionally, hand the dashboard over as a file?</p>
 </li>
 <li>
 <p><span class="ws-num">+</span> <strong><a href="going-further/">Going further</a></strong></p>
 <hr>
-<p><span class="ws-role">Optional · A project file by hand, a new season, a dashboard as code</span></p>
+<p><span class="ws-role">Optional · Where to read more in the documentation</span></p>
 <p>What else can the command line do?</p>
 </li>
 </ul>
@@ -8245,21 +8031,21 @@
 </tr>
 <tr>
 <td>10:05</td>
-<td><a href="project-builder/">1 · Your own tables, no template</a></td>
-<td>20</td>
-<td>10 min</td>
-</tr>
-<tr>
-<td>10:25</td>
 <td>The command line: <a href="setup/">your CLI.yaml</a></td>
 <td>10</td>
 <td></td>
 </tr>
 <tr>
-<td>10:35</td>
-<td><a href="nf-core-run/">2 · An nf-core run from the terminal</a></td>
+<td>10:15</td>
+<td><a href="project-builder/">1 · A project without a template</a></td>
 <td>25</td>
 <td>15 min</td>
+</tr>
+<tr>
+<td>10:40</td>
+<td><a href="nf-core-run/">2 · An nf-core run with its template</a></td>
+<td>20</td>
+<td>10 min</td>
 </tr>
 <tr>
 <td>11:00</td>
@@ -8287,21 +8073,21 @@
 </tr>
 </tbody>
 </table>
-<p>Install the command line before the day: <a href="setup/">Setup</a>.</p>
+<p>Nothing to install on the EMBL JupyterHub: open it before the day and check <a href="setup/">Setup</a>.</p>
 <h2 id="two-datasets">Two datasets<a class="headerlink" href="#two-datasets" title="Permanent link">¶</a></h2>
 <div class="grid cards ws-data">
 <ul>
 <li>
-<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 16c0 1.72-.63 3.3-1.66 4.5.41.39.66.91.66 1.5H6c0-.59.25-1.11.66-1.5A6.9 6.9 0 0 1 5 16H3c0-1.25.57-2.36 1.46-3.09l.01-.02A6 6 0 0 0 7 8V7a5 5 0 0 1 5-5 5 5 0 0 1 5 5v1c0 2 1 3.81 2.53 4.89l.01.02c.89.73 1.46 1.84 1.46 3.09zm-3 0a4 4 0 0 0-4-4 4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4m-6-7 2 1.5L14 9l-2-1.5zm0-4a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1m4 0a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1"></path></svg></span> <strong>Palmer Penguins</strong></p>
+<p><img alt="nf-core" class="ws-logo off-glb" src="https://depictio.github.io/depictio-docs/images/pipeline-templates/nf-core/ampliseq/nf-core.png"> <strong>viralrecon-runs: 3 runs</strong></p>
 <hr>
-<p>The census and measurements of the browser course, split into one folder per field season.</p>
-<p>Episode 1 and Going further · <a href="https://allisonhorst.github.io/palmerpenguins/">palmerpenguins</a>, CC0</p>
+<p>Three weekly runs of nf-core/viralrecon, 16 SARS-CoV-2 samples each, and their sample sheet (one 6.1 MB zip), from the public full test of viralrecon 2.3. Four samples have no Nextclade result. You describe it in the Project Builder, then ingest it.</p>
+<p>Episode 1 and Going further · <a href="https://nf-co.re/viralrecon/2.3">nf-core/viralrecon</a></p>
 </li>
 <li>
-<p><img alt="nf-core" class="ws-logo off-glb" src="https://depictio.github.io/depictio-docs/images/pipeline-templates/nf-core/ampliseq/nf-core.png"> <strong>nf-core/ampliseq 2.18.0</strong></p>
+<p><img alt="nf-core" class="ws-logo off-glb" src="https://depictio.github.io/depictio-docs/images/pipeline-templates/nf-core/ampliseq/nf-core.png"> <strong>viralrecon.zip: a full run</strong></p>
 <hr>
-<p>Your copy of the dashboard of the browser course: 12 samples from soil, sediment and water.</p>
-<p>Episode 3 · <a href="https://nf-co.re/ampliseq/2.18.0">nf-core/ampliseq</a></p>
+<p>A small but complete run of nf-core/viralrecon 3.0.0 with 3 samples (one 1.2 MB zip), ingested with its template.</p>
+<p>Episodes 2 and 3 · <a href="https://nf-co.re/viralrecon/3.0.0">nf-core/viralrecon</a></p>
 </li>
 </ul>
 </div>
@@ -8312,11 +8098,10 @@
 <p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 6h16v10H4m16 2a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H4c-1.11 0-2 .89-2 2v10a2 2 0 0 0 2 2H0v2h24v-2z"></path></svg></span> <strong>Technical</strong></p>
 <hr>
 <ul>
-<li>A laptop with <strong>macOS or Linux</strong>. On Windows, <a href="https://learn.microsoft.com/windows/wsl/install">WSL2</a> with Ubuntu.</li>
-<li><strong>Python 3.11 to 3.13</strong>: <code>python3 --version</code>. Python 3.14 does not work yet. No administrator rights needed: everything goes in a folder of your own.</li>
-<li>About <strong>1.5 GB</strong> of free disk space.</li>
+<li><strong>EMBL</strong>: nothing to install. The CLI (1.24.10) and the Project Builder are ready on the EMBL JupyterHub test instance (<a href="setup/#install-the-cli">Setup</a>); its address comes by e-mail.</li>
+<li>Without an EMBL account, use the workshop <a href="setup/#install-the-cli">GitHub Codespace</a>. Your own laptop also works (<a href="setup/#install-the-cli">Setup</a>).</li>
 <li>A network that reaches the workshop server <strong>and</strong> its storage: <a href="setup/">Setup</a> checks both. Try it before the day.</li>
-<li>The workshop server address and a personal account, given by the instructor.</li>
+<li>The workshop server link (in the Zoom chat) and a personal account.</li>
 </ul>
 </li>
 <li>
@@ -8324,16 +8109,14 @@
 <hr>
 <ul>
 <li>Running commands in a terminal: <code>cd</code>, <code>ls</code>, <code>unzip</code>, pasting a command and reading what it prints.</li>
-<li>Editing a text file and keeping its indentation: YAML counts spaces.</li>
-<li>The words of the browser course: project, data collection, link, run, dashboard. The <a href="../workshop/reference/">Reference</a> lists them; the course itself helps but is not required.</li>
-<li>No programming.</li>
+<li>The words of the browser course: project, data collection, link, run, dashboard (see the <a href="../workshop/reference/">Reference</a>).</li>
+<li>No coding: you run commands, you never write a script.</li>
 </ul>
 </li>
 </ul>
 </div>
 <div class="ws-next ws-links">
-<p><a class="ws-help ws-inst" href="facilitators/"><span class="ws-k">Instructors</span><span class="ws-t">Instructor notes</span></a>
-<a class="ws-go ws-ep0" href="setup/"><span class="ws-k">Start here</span><span class="ws-t">0. Setup</span></a></p>
+<p><a class="ws-go ws-ep0" href="setup/"><span class="ws-k">Start here</span><span class="ws-t">0. Setup</span></a></p>
 </div>
 
 

@@ -58,7 +58,7 @@ A project holds your data collections, the dashboards built on them, and who may
 
   ______________________________________________________________________
 
-  Read data in place from S3 or a URL, refresh it, share a project as a template
+  Read data from S3 or a URL without uploading it (the tables are still copied into Depictio), refresh it, share a project as a template
 
 - **[Templates](https://depictio.github.io/depictio-docs/latest/usage/projects/templates/index.md)**
 

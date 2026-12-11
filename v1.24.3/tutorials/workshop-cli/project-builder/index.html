@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Hands-on 1: build a project and a dashboard from scratch in the browser. Three field seasons are three runs; join the two tables and draw a figure, a card, a table and a filter from both.">
+        <meta name="description" content="Hands-on 1: build a project from a folder of three nf-core/viralrecon runs with the Project Builder, running where the files are, write its project file, ingest it, and build a dashboard.">
       
       
       
@@ -24,7 +24,7 @@
     
     
       
-        <title>1. Your own tables, no template - Depictio Documentation</title>
+        <title>1. A project without a template - Depictio Documentation</title>
       
     
     
@@ -129,7 +129,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#1-your-own-tables-no-template" class="md-skip">
+        <a href="#1-a-project-without-a-template" class="md-skip">
           Skip to content
         </a>
       
@@ -168,7 +168,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              1. Your own tables, no template
+              1. A project without a template
             
           </span>
         </div>
@@ -3331,8 +3331,6 @@
       
         
       
-        
-      
     
     
     
@@ -3354,7 +3352,7 @@
               
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 5a3.5 3.5 0 0 0-3.5 3.5A3.5 3.5 0 0 0 12 12a3.5 3.5 0 0 0 3.5-3.5A3.5 3.5 0 0 0 12 5m0 2a1.5 1.5 0 0 1 1.5 1.5A1.5 1.5 0 0 1 12 10a1.5 1.5 0 0 1-1.5-1.5A1.5 1.5 0 0 1 12 7M5.5 8A2.5 2.5 0 0 0 3 10.5c0 .94.53 1.75 1.29 2.18.36.2.77.32 1.21.32s.85-.12 1.21-.32c.37-.21.68-.51.91-.87A5.42 5.42 0 0 1 6.5 8.5v-.28c-.3-.14-.64-.22-1-.22m13 0c-.36 0-.7.08-1 .22v.28c0 1.2-.39 2.36-1.12 3.31.12.19.25.34.4.49a2.482 2.482 0 0 0 1.72.7c.44 0 .85-.12 1.21-.32.76-.43 1.29-1.24 1.29-2.18A2.5 2.5 0 0 0 18.5 8M12 14c-2.34 0-7 1.17-7 3.5V19h14v-1.5c0-2.33-4.66-3.5-7-3.5m-7.29.55C2.78 14.78 0 15.76 0 17.5V19h3v-1.93c0-1.01.69-1.85 1.71-2.52m14.58 0c1.02.67 1.71 1.51 1.71 2.52V19h3v-1.5c0-1.74-2.78-2.72-4.71-2.95M12 16c1.53 0 3.24.5 4.23 1H7.77c.99-.5 2.7-1 4.23-1"></path></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"></path></svg>
   
   <span class="md-ellipsis">
     
@@ -3585,34 +3583,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../workshop/facilitators/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Instructor notes
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3646,8 +3616,6 @@
       
         
       
-        
-      
     
     
     
@@ -3669,12 +3637,12 @@
               
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 19V7H4v12zm0-16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-7 14v-2h5v2zm-3.42-4L5.57 9H8.4l3.3 3.3c.39.39.39 1.03 0 1.42L8.42 17H5.59z"></path></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m13.78 15.3 6 6 2.11-2.16-6-6zm3.72-5.2c-.39 0-.81-.05-1.14-.19L4.97 21.25l-2.11-2.11 7.41-7.4L8.5 9.96l-.72.7-1.45-1.41v2.86l-.7.7-3.52-3.56.7-.7h2.81l-1.4-1.41 3.56-3.56a2.976 2.976 0 0 1 4.22 0L9.89 5.74l1.41 1.4-.71.71 1.79 1.78 1.82-1.88c-.14-.33-.2-.75-.2-1.12a3.49 3.49 0 0 1 3.5-3.52c.59 0 1.11.14 1.58.42L16.41 6.2l1.5 1.5 2.67-2.67c.28.47.42.97.42 1.6 0 1.92-1.55 3.47-3.5 3.47"></path></svg>
   
   <span class="md-ellipsis">
     
   
-    Depictio from the command line
+    Depictio: build and share
   
 
     
@@ -3696,7 +3664,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Depictio from the command line
+    Depictio: build and share
   
 
           </label>
@@ -3755,7 +3723,7 @@
   <span class="md-ellipsis">
     
   
-    1. Your own tables, no template
+    1. A project without a template
   
 
     
@@ -3773,7 +3741,7 @@
   <span class="md-ellipsis">
     
   
-    1. Your own tables, no template
+    1. A project without a template
   
 
     
@@ -3801,10 +3769,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#source" class="md-nav__link">
+  <a href="#start" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Hands-on 1 · Step 1: the source and the project
+        Hands-on 1 · Step 1: get the folder, start the builder
       
     </span>
   </a>
@@ -3812,10 +3780,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#runs" class="md-nav__link">
+  <a href="#source" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 2: tell Depictio that each folder is a run
+        Step 2: the source and the project
       
     </span>
   </a>
@@ -3826,7 +3794,7 @@
   <a href="#collections" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 3: two collections, then create
+        Step 3: the workflow and the data collections
       
     </span>
   </a>
@@ -3834,10 +3802,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#join" class="md-nav__link">
+  <a href="#review" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 4: join the two tables
+        Step 4: links, preview, project file
       
     </span>
   </a>
@@ -3845,10 +3813,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#figure" class="md-nav__link">
+  <a href="#ingest" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 5: a dashboard with four components
+        Step 5: ingest the project file
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dashboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6: a dashboard
       
     </span>
   </a>
@@ -3878,7 +3857,7 @@
   <span class="md-ellipsis">
     
   
-    2. An nf-core run from the terminal
+    2. An nf-core run with its template
   
 
     
@@ -3926,68 +3905,6 @@
   
   
   
-    
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4_3_6">
-        
-          
-          <label class="md-nav__link" for="__nav_4_4_3_6" id="__nav_4_4_3_6_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Going further
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_4_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_4_3_6">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Going further
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix="">
-            
-              
-                
-  
-  
-  
-  
     <li class="md-nav__item">
       <a href="../going-further/" class="md-nav__link">
         
@@ -3997,126 +3914,6 @@
     
   
     Going further
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../first-project/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    A project file by hand
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../own-tables/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    A new season
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../dashboard-as-code/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    A dashboard as code
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../facilitators/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Instructor notes
   
 
     
@@ -8223,10 +8020,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#source" class="md-nav__link">
+  <a href="#start" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Hands-on 1 · Step 1: the source and the project
+        Hands-on 1 · Step 1: get the folder, start the builder
       
     </span>
   </a>
@@ -8234,10 +8031,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#runs" class="md-nav__link">
+  <a href="#source" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 2: tell Depictio that each folder is a run
+        Step 2: the source and the project
       
     </span>
   </a>
@@ -8248,7 +8045,7 @@
   <a href="#collections" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 3: two collections, then create
+        Step 3: the workflow and the data collections
       
     </span>
   </a>
@@ -8256,10 +8053,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#join" class="md-nav__link">
+  <a href="#review" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 4: join the two tables
+        Step 4: links, preview, project file
       
     </span>
   </a>
@@ -8267,10 +8064,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#figure" class="md-nav__link">
+  <a href="#ingest" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 5: a dashboard with four components
+        Step 5: ingest the project file
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dashboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6: a dashboard
       
     </span>
   </a>
@@ -8297,184 +8105,312 @@
   
 
 
-<h1 id="1-your-own-tables-no-template">1. Your own tables, no template<a class="headerlink" href="#1-your-own-tables-no-template" title="Permanent link">¶</a></h1>
+<h1 id="1-a-project-without-a-template">1. A project without a template<a class="headerlink" href="#1-a-project-without-a-template" title="Permanent link">¶</a></h1>
 <div class="ws-strip">
-<p><a class="ws-ep0" href="../setup/"><strong>0</strong> Setup</a> <a class="ws-ep1 ws-here" href="./"><strong>1</strong> Your tables</a> <a class="ws-ep2" href="../nf-core-run/"><strong>2</strong> nf-core run</a> <a class="ws-ep3" href="../collaborate-and-export/"><strong>3</strong> Together</a> <a class="ws-ep4" href="../going-further/"><strong>+</strong> Going further</a></p>
+<p><a class="ws-ep0" href="../setup/"><strong>0</strong> Setup</a> <a class="ws-ep1 ws-here" href="./"><strong>1</strong> No template</a> <a class="ws-ep2" href="../nf-core-run/"><strong>2</strong> nf-core run</a> <a class="ws-ep3" href="../collaborate-and-export/"><strong>3</strong> Together</a> <a class="ws-ep4" href="../going-further/"><strong>+</strong> Going further</a></p>
 </div>
 <div class="ws-meta ws-ep1">
-<p><span class="ws-chip" markdown="span"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19V5H5v14zm0-16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-8 4h2v4h4v2h-4v4h-2v-4H7v-2h4z"></path></svg></span> <strong>Creator</strong></span> <span class="ws-chip" markdown="span"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"></path></svg></span> <strong>In the browser</strong></span> <span class="ws-chip" markdown="span"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 16c0 1.72-.63 3.3-1.66 4.5.41.39.66.91.66 1.5H6c0-.59.25-1.11.66-1.5A6.9 6.9 0 0 1 5 16H3c0-1.25.57-2.36 1.46-3.09l.01-.02A6 6 0 0 0 7 8V7a5 5 0 0 1 5-5 5 5 0 0 1 5 5v1c0 2 1 3.81 2.53 4.89l.01.02c.89.73 1.46 1.84 1.46 3.09zm-3 0a4 4 0 0 0-4-4 4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4m-6-7 2 1.5L14 9l-2-1.5zm0-4a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1m4 0a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1"></path></svg></span> <strong>Palmer Penguins, three seasons</strong></span> <span class="ws-chip" markdown="span"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20a7 7 0 0 1-7-7 7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7m7.03-12.61 1.42-1.42c-.45-.51-.9-.97-1.41-1.41L17.62 6c-1.55-1.26-3.5-2-5.62-2a9 9 0 0 0-9 9 9 9 0 0 0 9 9c5 0 9-4.03 9-9 0-2.12-.74-4.07-1.97-5.61M11 14h2V8h-2m4-7H9v2h6z"></path></svg></span> <strong>Hands-on 1 · 10 min</strong></span></p>
+<p><span class="ws-chip" markdown="span"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19V5H5v14zm0-16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-8 4h2v4h4v2h-4v4h-2v-4H7v-2h4z"></path></svg></span> <strong>Creator</strong></span> <span class="ws-chip" markdown="span"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 19V7H4v12zm0-16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-7 14v-2h5v2zm-3.42-4L5.57 9H8.4l3.3 3.3c.39.39.39 1.03 0 1.42L8.42 17H5.59z"></path></svg></span> <strong>Terminal and browser</strong></span> <span class="ws-chip" markdown="span"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22 4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h6l2 2zM2 6v14h18v2H2a2 2 0 0 1-2-2V6zm4 0v10h16V6z"></path></svg></span> <strong>3 weekly runs of nf-core/viralrecon</strong></span> <span class="ws-chip" markdown="span"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20a7 7 0 0 1-7-7 7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7m7.03-12.61 1.42-1.42c-.45-.51-.9-.97-1.41-1.41L17.62 6c-1.55-1.26-3.5-2-5.62-2a9 9 0 0 0-9 9 9 9 0 0 0 9 9c5 0 9-4.03 9-9 0-2.12-.74-4.07-1.97-5.61M11 14h2V8h-2m4-7H9v2h6z"></path></svg></span> <strong>Hands-on 1 · 15 min</strong></span></p>
 </div>
 <div class="admonition overview">
 <p class="admonition-title">Overview</p>
-<p><strong>Questions</strong></p>
 <ul>
-<li>How do I build a project and a dashboard from scratch, when no template exists for my data?</li>
-<li>How do I tell Depictio that each folder is one run?</li>
-<li>How do I use columns from two tables in one dashboard?</li>
-</ul>
-<p><strong>Objectives</strong></p>
-<ul>
-<li>Define two data collections over three run folders in the <strong>Project Builder</strong>, preview them, create the project.</li>
-<li>Join the two tables on <code>individual_id</code> with <strong>Add join</strong>.</li>
-<li>Build a dashboard of four components: a card, a figure, a table and a filter.</li>
+<li>Describe a folder of results with the <strong>Project Builder</strong>: runs, data collections and links.</li>
+<li>Write the project file, ingest it, and open the project.</li>
+<li>Build a dashboard of your own.</li>
 </ul>
 </div>
-<p>Before you use the command line, you build a project and a dashboard <strong>from scratch</strong>, with no template: the way you would start for a workflow that Depictio does not know yet.</p>
-<p>The data is the Palmer Penguins of the browser course. Each field season is <strong>one run folder</strong>, just as a pipeline writes one folder per run: <code>season_2007</code>, <code>season_2008</code> and <code>season_2009</code>. In each run there are two tables: <code>physical_features.csv</code> (the measurements) and <code>demographic_data.csv</code> (who each bird is, with its <code>sex</code>). Both carry <code>individual_id</code>. Together: 342 penguins.</p>
-<p>The Project Builder reads a <strong>folder in a bucket</strong> (<code>s3://…</code>), not files from your laptop. The location of the penguins folder is given in the chat; below it is written <code>s3://&lt;workshop-bucket&gt;/penguins</code>.</p>
-<h2 id="source"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.5 12c2.5 0 4.5 2 4.5 4.5 0 .88-.25 1.71-.69 2.4l3.08 3.1L22 23.39l-3.12-3.07c-.69.43-1.51.68-2.38.68-2.5 0-4.5-2-4.5-4.5s2-4.5 4.5-4.5m0 2a2.5 2.5 0 0 0-2.5 2.5 2.5 2.5 0 0 0 2.5 2.5 2.5 2.5 0 0 0 2.5-2.5 2.5 2.5 0 0 0-2.5-2.5M19 8H3v10h7.17c.17.72.46 1.39.83 2H3a2 2 0 0 1-2-2V6c0-1.11.89-2 2-2h6l2 2h8a2 2 0 0 1 2 2v3.81c-.58-.55-1.25-1-2-1.31z"></path></svg></span> Hands-on 1 · Step 1: the source and the project<a class="headerlink" href="#source" title="Permanent link">¶</a></h2>
+<p>You describe a folder <strong>yourself</strong>, with no template: this is how you start with a workflow Depictio does not know yet. The folder holds three weekly runs of nf-core/viralrecon (16 SARS-CoV-2 samples each, 48 in all) and the sample sheet. <strong>The builder runs where your files are: nothing is uploaded until you ingest.</strong> It writes a <strong>project file</strong>, <code>project.yaml</code>, next to the data, and <code>depictio ingest</code> reads it.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop-cli/diagrams/project-vs-template_light.png#only-light" data-desc-position="bottom" data-gallery="light"><img alt="A project file or a template. Episode 1: your folder, the project.yaml you wrote with the builder, four data collections, a dashboard you build. Episode 2: a run folder, recognised, and a template made of a project, recipes and a dashboard; it gives fifteen data collections and a dashboard of eight tabs." class="ws-diagram" src="../../../images/tutorials/workshop-cli/diagrams/project-vs-template_light.png#only-light"></a>
+<a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop-cli/diagrams/project-vs-template_dark.png#only-dark" data-desc-position="bottom" data-gallery="dark"><img alt="A project file or a template. Episode 1: your folder, the project.yaml you wrote with the builder, four data collections, a dashboard you build. Episode 2: a run folder, recognised, and a template made of a project, recipes and a dashboard; it gives fifteen data collections and a dashboard of eight tabs." class="ws-diagram" src="../../../images/tutorials/workshop-cli/diagrams/project-vs-template_dark.png#only-dark"></a></p>
+<p>A <strong>project file</strong> describes one folder. A <strong>template</strong> is a project plus dashboards, written for any run of one pipeline version, so there is nothing to write. This episode uses the builder; <a href="../nf-core-run/">episode 2</a> uses a template.</p>
+<div class="admonition note">
+<p class="admonition-title">About this folder: test data, rearranged for the workshop</p>
+<p>It comes from the public <strong>full test</strong> of nf-core/viralrecon 2.3, older than the 3.0.0 of episode 2. It is <strong>not</strong> a real surveillance series:</p>
+<ul>
+<li>the 48 samples (<code>SAMPLE_01</code> to <code>SAMPLE_48</code>) are split into <strong>three weekly runs</strong> of 16, in <code>run_2026-11-03</code>, <code>run_2026-11-10</code> and <code>run_2026-11-17</code>;</li>
+<li>the pipeline was <strong>not run again</strong>: each run keeps the results the test produced;</li>
+<li>four samples (<code>SAMPLE_22</code>, <code>SAMPLE_23</code>, <code>SAMPLE_26</code> and <code>SAMPLE_39</code>) were sequenced too poorly for Nextclade: they have no Nextclade file and no rows in the variants table;</li>
+<li>in <code>samplesheet.csv</code>, the columns <code>collection_date</code>, <code>site</code>, <code>country</code> and <code>ct_value</code> are <strong>invented</strong>.</li>
+</ul>
+</div>
+<h2 id="start"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 18H4V8h16m0-2h-8l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2m-6 3h2v4h3l-4 4-4-4h3Z"></path></svg></span> Hands-on 1 · Step 1: get the folder, start the builder<a class="headerlink" href="#start" title="Permanent link">¶</a></h2>
+<p>In a terminal (the same on the hub, in a Codespace and on a laptop):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>~/depictio-workshop
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>curl<span class="w"> </span>-L<span class="w"> </span>-o<span class="w"> </span>viralrecon-runs.zip<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span>https://github.com/depictio/depictio-workshop-2026/releases/download/workshop-data/viralrecon-runs.zip
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>unzip<span class="w"> </span>viralrecon-runs.zip
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>depictio<span class="w"> </span>project-builder<span class="w"> </span>viralrecon-runs
+</code></pre></div>
+<p>The download is 6.1 MB. <code>viralrecon-runs/</code> holds the three runs and <code>samplesheet.csv</code>.</p>
+<p><code>depictio project-builder</code> opens the builder in a <strong>new tab</strong>, on port 8129 (<code>--port</code> picks another one; <code>--no-open</code> opens no tab). The terminal stays busy: <strong>leave it running</strong> and open a second terminal for the next commands. (The builder can also be opened from the server UI; this lesson uses the terminal.)</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="go">  Depictio Project Builder on /home/you/depictio-workshop/viralrecon-runs</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="go">  Open https://…/proxy/8129/projects/build  (Ctrl-C to stop)</span>
+</code></pre></div>
+<p>The terminal prints the builder's address. How the page opens depends on where you work:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><input id="__tabbed_1_3" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 15h-2v2h2m0-6h-2v2h2m2 6h-8v-2h2v-2h-2v-2h2v-2h-2V9h8M10 7H8V5h2m0 6H8V9h2m0 6H8v-2h2m0 6H8v-2h2M6 7H4V5h2m0 6H4V9h2m0 6H4v-2h2m0 6H4v-2h2m6-10V3H2v18h20V7z"></path></svg></span> EMBL JupyterHub</label><label for="__tabbed_1_2"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 6h16v10H4m16 2a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H4c-1.11 0-2 .89-2 2v10a2 2 0 0 0 2 2H0v2h24v-2z"></path></svg></span> Your laptop</label><label for="__tabbed_1_3"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"></path></svg></span> Codespace</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>The builder opens in a new tab, through the hub's proxy. If nothing opens (a pop-up blocker), <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+click the printed address.</p>
+</div>
+<div class="tabbed-block">
+<p>The builder opens at <code>http://127.0.0.1:8129/projects/build</code>. If not, open that address. It needs the <code>builder</code> extra of the <a href="../setup/">Setup</a> install.</p>
+</div>
+<div class="tabbed-block">
+<p>Codespaces forwards port 8129 and opens a tab. If not, click the address in the terminal, or open the <strong>Ports</strong> tab and click the globe of 8129.</p>
+</div>
+</div>
+</div>
+<p>In the builder, you name your project, then go through four steps, detailed below:</p>
 <ol>
-<li>Open <strong>Projects</strong>, <strong>New project</strong>, <strong>Add data</strong>, pick <strong>2 Custom workflows</strong>, then <strong>Open the Project Builder</strong> (or open <code>/projects/build</code> on the server).</li>
-<li>Under <strong>Data root</strong>, paste <code>s3://&lt;workshop-bucket&gt;/penguins</code>. If the switch <strong>This bucket needs credentials</strong> turns on, fill in the <strong>Endpoint</strong>, <strong>Access key</strong> and <strong>Secret</strong> from the chat and click <strong>Test connection</strong>. It reads <em>Connected</em>, then Depictio lists the folder: <em>3 folders, 0 files at the top</em>. The three folders are the three runs.</li>
-<li>Under <strong>Project</strong>, give a <strong>Project name</strong> of <strong>your own</strong> (it must be unique on the server), leave <strong>Public project</strong> off, and click <strong>Next</strong>.</li>
+<li><strong>Workflow.</strong> Name it <code>viralrecon</code>, choose <strong>Nextflow</strong>, add its repository.</li>
+<li><strong>Collections.</strong> Click <strong>Add all as collections</strong>, rename <code>variants_long_table</code> to <code>variants</code>, add <code>samplesheet.csv</code>.</li>
+<li><strong>Links.</strong> Click the 3 suggested links.</li>
+<li><strong>Project file.</strong> Click <strong>Preview the ingestion</strong>, then <strong>Write project file</strong>.</li>
 </ol>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop-cli/pb3_1_source.jpg" data-desc-position="bottom"><img alt="Project Builder, step 1: the data root and its credentials with Test connection, Connected, the folder found (3 folders, 0 files at the top), then the project name" class="ws-shot" src="../../../images/tutorials/workshop-cli/pb3_1_source.jpg"></a></p>
-<h2 id="runs"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22 4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h6l2 2zM2 6v14h18v2H2a2 2 0 0 1-2-2V6zm4 0v10h16V6z"></path></svg></span> Step 2: tell Depictio that each folder is a run<a class="headerlink" href="#runs" title="Permanent link">¶</a></h2>
-<p>You are now on <strong>1. Describe the workflows</strong>. A workflow is the process behind the files; here, one called <code>main</code>.</p>
+<h2 id="source"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.5 12c2.5 0 4.5 2 4.5 4.5 0 .88-.25 1.71-.69 2.4l3.08 3.1L22 23.39l-3.12-3.07c-.69.43-1.51.68-2.38.68-2.5 0-4.5-2-4.5-4.5s2-4.5 4.5-4.5m0 2a2.5 2.5 0 0 0-2.5 2.5 2.5 2.5 0 0 0 2.5 2.5 2.5 2.5 0 0 0 2.5-2.5 2.5 2.5 0 0 0-2.5-2.5M19 8H3v10h7.17c.17.72.46 1.39.83 2H3a2 2 0 0 1-2-2V6c0-1.11.89-2 2-2h6l2 2h8a2 2 0 0 1 2 2v3.81c-.58-.55-1.25-1-2-1.31z"></path></svg></span> Step 2: the source and the project<a class="headerlink" href="#source" title="Permanent link">¶</a></h2>
+<p>On <strong>Source &amp; project</strong>, the data root is your folder, and the project file will be written next to the data. Type a <strong>Project name</strong> of your own, unique on the server, such as <code>yourname-viralrecon-runs</code>. The project is private by default. Click <strong>Workflow →</strong>.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop-cli/ep1vr_1_source.jpg" data-desc-position="bottom"><img alt="Source and project: data root viralrecon-runs and a project name" class="ws-shot" src="../../../images/tutorials/workshop-cli/ep1vr_1_source.jpg"></a></p>
+<h2 id="collections"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22 4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h6l2 2zM2 6v14h18v2H2a2 2 0 0 1-2-2V6zm4 0v10h16V6z"></path></svg></span> Step 3: the workflow and the data collections<a class="headerlink" href="#collections" title="Permanent link">¶</a></h2>
+<p>On <strong>Workflow</strong>, the builder has already read the folder: the structure is <strong>Sequencing runs</strong>, and your 3 runs are listed.</p>
 <ol>
-<li>Keep the <strong>Name</strong> <code>main</code> and the <strong>Engine</strong> <code>Python</code>.</li>
-<li>Under <strong>How the folders are laid out</strong>, open <strong>Structure</strong> and pick <strong>Sequencing runs</strong>. <em>Flat</em> would treat all files as one run; <em>Sequencing runs</em> says that each folder under the data root is a run.</li>
-<li><strong>Runs regex</strong> fills in by itself: <code>^season_\d{4}$</code>, <em>3 of 3 are runs</em>. The panel <strong>3 runs taken in</strong> reads <em>Same layout in every run</em>, and lists <code>demographic_data.csv</code> and <code>physical_features.csv</code> as <em>in every run</em>.</li>
-</ol>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop-cli/pb3_2_runs.jpg" data-desc-position="bottom"><img alt="Project Builder, describe the workflow: Structure set to Sequencing runs, the runs regex, and the panel 3 runs taken in with the two files found in every run" class="ws-shot" src="../../../images/tutorials/workshop-cli/pb3_2_runs.jpg"></a></p>
-<h2 id="collections"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.3 17.89c1.32-2.1.7-4.89-1.41-6.21a4.52 4.52 0 0 0-6.21 1.41C10.36 15.2 11 18 13.09 19.3c1.47.92 3.33.92 4.8 0L21 22.39 22.39 21zm-2-.62c-.98.98-2.56.97-3.54 0-.97-.98-.97-2.56.01-3.54.97-.97 2.55-.97 3.53 0 .96.99.95 2.57-.03 3.54zM19 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5.81a6.3 6.3 0 0 1-1.31-2H5v-4h4.18c.16-.71.43-1.39.82-2H5V8h6v2.81a6.3 6.3 0 0 1 2-1.31V8h6v2a6.499 6.499 0 0 1 2 2V6a2 2 0 0 0-2-2"></path></svg></span> Step 3: two collections, then create<a class="headerlink" href="#collections" title="Permanent link">¶</a></h2>
-<ol>
-<li>Open <strong>2. Pick files</strong>. In the file tree, open <code>season_2007</code> and click <code>physical_features.csv</code>: a preview shows its columns and types. The same file in <code>season_2008</code> and <code>season_2009</code> lights up: one <strong>scan</strong> will cover the three runs.</li>
-<li>Keep the tag <code>physical_features</code> and the type <strong>Table</strong>, and click <strong>Add to main</strong>. Click <code>demographic_data.csv</code>, keep the tag <code>demographic_data</code>, and <strong>Add to main</strong> again. Click <strong>Review &amp; create</strong>.</li>
-<li>The review reads <em>1 workflow · 2 data collections</em>, each a <strong>scan</strong> of <em>3 files</em>. On the right, <strong>PROJECT DEFINITION</strong> shows the <strong>Project file</strong> that the builder has written (see the first Bonus).</li>
-<li>Click <strong>Preview the ingestion</strong>: a dry run, nothing is created. It reads <em>2 collections ready</em>, with <em>3 files</em> found for each. Then click <strong>Create project</strong>.</li>
-<li>The dialog <strong>Project created</strong> reads <em>Ingestion completed in 0:12: 2 ingested</em>. Click <strong>Open the project</strong>: the project page shows <strong>RUNS 3</strong> and 2 data collections.</li>
-</ol>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop-cli/pb3_3_pick.jpg" data-desc-position="bottom"><img alt="Project Builder, pick files: the three runs in the file tree, physical_features.csv ticked in season_2007 and matched in the two other seasons, and the preview of its columns" class="ws-shot" src="../../../images/tutorials/workshop-cli/pb3_3_pick.jpg"></a></p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop-cli/pb3_4_review.jpg" data-desc-position="bottom"><img alt="Project Builder, review: the workflow main with physical_features and demographic_data, each a scan of 3 files, the result of Preview the ingestion (2 collections ready, 3 files each) and the Project file on the right" class="ws-shot" src="../../../images/tutorials/workshop-cli/pb3_4_review.jpg"></a></p>
-<h2 id="join"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 5a7 7 0 0 0-7 7 7 7 0 0 0 7 7c1.04 0 2.06-.24 3-.68.94.44 1.96.68 3 .68a7 7 0 0 0 7-7 7 7 0 0 0-7-7c-1.04 0-2.06.24-3 .68-.94-.44-1.96-.68-3-.68m0 2c.34 0 .67.03 1 .1-1.28 1.31-2 3.07-2 4.9s.72 3.59 2 4.89c-.33.07-.66.11-1 .11a5 5 0 0 1-5-5 5 5 0 0 1 5-5m6 0a5 5 0 0 1 5 5 5 5 0 0 1-5 5c-.34 0-.67-.03-1-.1 1.28-1.31 2-3.07 2-4.9s-.72-3.59-2-4.89c.33-.07.66-.11 1-.11"></path></svg></span> Step 4: join the two tables<a class="headerlink" href="#join" title="Permanent link">¶</a></h2>
-<p>Joins are usually written in the project file, and the command line makes them when it ingests. But, as in a database, you can also join two tables <strong>on the project page</strong>: the result is a <strong>new table</strong>, a view that is rebuilt whenever one of its two tables changes. The measurements are in one table and the <code>sex</code> in the other, so you need it.</p>
-<ol>
-<li>On the project page, in <strong>Cross-DC links</strong>, click <strong>Add join</strong>. In <strong>Create table join</strong>, the <strong>Left table</strong> is <code>physical_features</code> and the <strong>Right table</strong> is <code>demographic_data</code>. Set <strong>Join column(s)</strong> to <code>individual_id</code>.</li>
-<li>Set <strong>Join type</strong> to <strong>Inner</strong>: <em>Keep only the rows found in both tables</em>.</li>
-<li>Read the <strong>Preview</strong> before you create anything: <em>physical_features: 342 rows · demographic_data: 342 rows → joined: 342 rows · 12 columns</em>. A yellow note says that <code>species</code>, <code>island</code> and <code>year</code> are in both tables: the copies from <code>demographic_data</code> are kept as <code>species_right</code>, <code>island_right</code> and <code>year_right</code>.</li>
-<li>Click <strong>Create join</strong>. The <strong>Joins</strong> table lists it (<strong>inner</strong>, 342 rows) and the project has a third collection: <code>joined_physical_features_demographic_data</code>.</li>
-</ol>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop-cli/pb3_5_join.jpg" data-desc-position="bottom"><img alt="The Create table join dialog: physical_features joined with demographic_data on individual_id, an inner join, the preview 342 rows on each side and 342 joined, the note about species, island and year, and the first rows" class="ws-shot" src="../../../images/tutorials/workshop-cli/pb3_5_join.jpg"></a></p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop-cli/pb3_6_joined.jpg" data-desc-position="bottom"><img alt="The project page after the join: in Cross-DC links, physical_features, demographic_data and the joined table, and in Joins the line physical_features ⋈ demographic_data on individual_id, inner, 342 rows" class="ws-shot" src="../../../images/tutorials/workshop-cli/pb3_6_joined.jpg"></a></p>
-<p><strong>Inner or left?</strong> Here they give the same 342 rows (all four join types give 342), because every bird is in both tables. They differ only when a bird is missing from the right table: a <strong>left</strong> join keeps it, with empty demographic values; an <strong>inner</strong> join drops it. Inner is the simplest choice for this exercise.</p>
-<h2 id="figure"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 5v2h-4V5zM9 5v6H5V5zm10 8v6h-4v-6zM9 17v2H5v-2zM21 3h-8v6h8zM11 3H3v10h8zm10 8h-8v10h8zm-10 4H3v6h8z"></path></svg></span> Step 5: a dashboard with four components<a class="headerlink" href="#figure" title="Permanent link">¶</a></h2>
-<ol>
-<li>Click <strong>Create a dashboard</strong> at the top of the project page. <strong>New Dashboard</strong> opens with the project already chosen: type a title (for example <code>Penguins study</code>) and click <strong>Create Dashboard</strong>. You stay on the <strong>Dashboards</strong> list: click your new dashboard to open it.</li>
+<li>Set <strong>Name</strong> to <code>viralrecon</code> and <strong>Engine</strong> to <strong>Nextflow</strong>.</li>
+<li>Open <strong>More about the workflow</strong>, paste <code>https://github.com/nf-core/viralrecon</code> in <strong>Repository URL</strong> and click <strong>Fetch</strong>. Fetch also overwrites the name and the version: set <strong>Name</strong> back to <code>viralrecon</code> and empty <strong>Workflow version</strong>.</li>
 <li>
-<p>Click <strong>Start editing</strong>, then the <strong>+</strong> button. Pick <strong>Component</strong>, then <strong>Manual</strong>. For each component below, click its type tile, open the list under <strong>Data Source</strong>, pick <code>joined_physical_features_demographic_data</code>, click <strong>Next Step</strong>, set the options, then click <strong>Create component</strong>. Add the four, then click <strong>Save</strong>.</p>
+<p>Click <strong>Data collections →</strong>.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop-cli/ep1vr_2_workflow.jpg" data-desc-position="bottom"><img alt="Workflow step: name, engine, 3 runs and repository URL" class="ws-shot" src="../../../images/tutorials/workshop-cli/ep1vr_2_workflow.jpg"></a></p>
+</li>
+<li>
+<p>Under <strong>What every run contains</strong>, click <strong>Add all as collections</strong>. Three collections appear:</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop-cli/ep1vr_3_run_contents.jpg" data-desc-position="bottom"><img alt="Data collections step: What every run contains, with Add all as collections" class="ws-shot" src="../../../images/tutorials/workshop-cli/ep1vr_3_run_contents.jpg"></a></p>
 <table>
 <thead>
 <tr>
+<th>Collection</th>
 <th>Type</th>
+<th>Reads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>multiqc</code></td>
+<td><span class="twemoji dp-multiqc"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 251 251"><path fill="currentColor" d="M46.6601 120.546C49.2801 81.0979 80.9701 49.4901 120.46 47.0102V0.943359C55.5001 3.50318 3.28008 55.6197 0.580078 120.546H46.6601Z M120.19 204.85C80.7401 202.23 49.1301 170.543 46.6501 131.055H0.580078C3.14008 196.011 55.2601 248.227 120.19 250.927V204.85Z M130.969 47.0202C170.419 49.6401 202.029 81.3279 204.509 120.816H250.579C248.019 55.8596 195.899 3.64318 130.969 0.943359V47.0202Z M250.579 204.85C211.129 202.23 179.519 170.543 177.039 131.055H130.969C133.529 196.011 185.649 248.227 250.579 250.927V204.85Z"></path></svg>
+</span> MultiQC</td>
+<td>the 3 reports, one per run</td>
+</tr>
+<tr>
+<td><code>nextclade</code></td>
+<td><span class="twemoji dp-table"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3.75C2 2.784 2.784 2 3.75 2h16.5c.966 0 1.75.784 1.75 1.75v16.5A1.75 1.75 0 0 1 20.25 22H3.75A1.75 1.75 0 0 1 2 20.25ZM9 9v11.5h11.25a.25.25 0 0 0 .25-.25V9Zm11.5-1.5V3.75a.25.25 0 0 0-.25-.25H9v4ZM3.5 9v11.25c0 .138.112.25.25.25H7.5V9Zm4-1.5v-4H3.75a.25.25 0 0 0-.25.25V7.5Z"></path></svg></span> Table</td>
+<td>the 44 Nextclade files, one per sample: the file name becomes a <code>{sample}</code> wildcard</td>
+</tr>
+<tr>
+<td><code>variants_long_table</code></td>
+<td><span class="twemoji dp-table"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3.75C2 2.784 2.784 2 3.75 2h16.5c.966 0 1.75.784 1.75 1.75v16.5A1.75 1.75 0 0 1 20.25 22H3.75A1.75 1.75 0 0 1 2 20.25ZM9 9v11.5h11.25a.25.25 0 0 0 .25-.25V9Zm11.5-1.5V3.75a.25.25 0 0 0-.25-.25H9v4ZM3.5 9v11.25c0 .138.112.25.25.25H7.5V9Zm4-1.5v-4H3.75a.25.25 0 0 0-.25.25V7.5Z"></path></svg></span> Table</td>
+<td>the 3 <code>variants_long_table.csv</code> files (1,326 variants)</td>
+</tr>
+</tbody>
+</table>
+<p>The wildcard matters for the links: inside a Nextclade file, <code>seqName</code> reads <code>SAMPLE_02 MN908947.3</code>, which never equals the sample name. The file name does, so <code>{sample}</code> gives a clean <code>sample</code> column to link on.</p>
+</li>
+<li>
+<p>Click the pencil of <code>variants_long_table</code>, set <strong>Tag</strong> to <code>variants</code> and click <strong>Save changes</strong>.</p>
+</li>
+<li>In the file tree, click <code>samplesheet.csv</code> (type <strong>Metadata</strong>) and click <strong>Add to viralrecon</strong>.</li>
+<li>
+<p>Click <strong>Review &amp; create →</strong>.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop-cli/ep1vr_4_collections.jpg" data-desc-position="bottom"><img alt="The four collections: multiqc, nextclade, variants and samplesheet" class="ws-shot" src="../../../images/tutorials/workshop-cli/ep1vr_4_collections.jpg"></a></p>
+</li>
+</ol>
+<h2 id="review"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.59 13.41c.41.39.41 1.03 0 1.42-.39.39-1.03.39-1.42 0a5.003 5.003 0 0 1 0-7.07l3.54-3.54a5.003 5.003 0 0 1 7.07 0 5.003 5.003 0 0 1 0 7.07l-1.49 1.49c.01-.82-.12-1.64-.4-2.42l.47-.48a2.98 2.98 0 0 0 0-4.24 2.98 2.98 0 0 0-4.24 0l-3.53 3.53a2.98 2.98 0 0 0 0 4.24m2.82-4.24c.39-.39 1.03-.39 1.42 0a5.003 5.003 0 0 1 0 7.07l-3.54 3.54a5.003 5.003 0 0 1-7.07 0 5.003 5.003 0 0 1 0-7.07l1.49-1.49c-.01.82.12 1.64.4 2.43l-.47.47a2.98 2.98 0 0 0 0 4.24 2.98 2.98 0 0 0 4.24 0l3.53-3.53a2.98 2.98 0 0 0 0-4.24.973.973 0 0 1 0-1.42"></path></svg></span> Step 4: links, preview, project file<a class="headerlink" href="#review" title="Permanent link">¶</a></h2>
+<p>On <strong>Review &amp; create</strong>, a <strong>link</strong> says which identifiers match between two collections, so that a filter on one narrows the others. The builder suggests 3 links: click each of them. All start from <code>samplesheet.sample</code>.</p>
+<table>
+<thead>
+<tr>
+<th>To</th>
+<th>How it matches</th>
+<th>Target column</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>multiqc</code></td>
+<td><strong>Sample mapping: MultiQC sample names</strong></td>
+<td><code>sample_name</code></td>
+</tr>
+<tr>
+<td><code>variants</code></td>
+<td>direct</td>
+<td><code>SAMPLE</code></td>
+</tr>
+<tr>
+<td><code>nextclade</code></td>
+<td>direct</td>
+<td><code>sample</code> (the wildcard column)</td>
+</tr>
+</tbody>
+</table>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop-cli/ep1vr_5_links.jpg" data-desc-position="bottom"><img alt="Review and create: the three links from samplesheet.sample" class="ws-shot" src="../../../images/tutorials/workshop-cli/ep1vr_5_links.jpg"></a></p>
+<p>Click <strong>Preview the ingestion</strong>, a dry run that should read <strong>4/4 collections ready</strong>. Then click <strong>Write project file</strong>: the panel shows <code>viralrecon-runs/project.yaml</code> and the command to run next. You can now stop the builder with <kbd>Ctrl</kbd>+<kbd>C</kbd>, or leave it and use a second terminal.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop-cli/ep1vr_6_written.jpg" data-desc-position="bottom"><img alt="Preview with 4 of 4 collections ready, then Project file written" class="ws-shot" src="../../../images/tutorials/workshop-cli/ep1vr_6_written.jpg"></a></p>
+<h2 id="ingest"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m8.84 12-4.92 4.92L2.5 15.5 5 13H0v-2h5L2.5 8.5l1.42-1.42zM12 3C8.59 3 5.68 4.07 4.53 5.57L5 6l1.03 1.07C6 7.05 6 7 6 7c0-.5 2.13-2 6-2s6 1.5 6 2-2.13 2-6 2c-2.62 0-4.42-.69-5.32-1.28l3.12 3.12c.7.1 1.44.16 2.2.16 2.39 0 4.53-.53 6-1.36v2.81c-1.3.95-3.58 1.55-6 1.55-.96 0-1.9-.1-2.76-.27l-1.65 1.64c1.32.4 2.82.63 4.41.63 2.28 0 4.39-.45 6-1.23V17c0 .5-2.13 2-6 2s-6-1.5-6-2v-.04L5 18l-.46.43C5.69 19.93 8.6 21 12 21c4.41 0 8-1.79 8-4V7c0-2.21-3.58-4-8-4"></path></svg></span> Step 5: ingest the project file<a class="headerlink" href="#ingest" title="Permanent link">¶</a></h2>
+<p>The project is only a file until you ingest it. In a free terminal:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>~/depictio-workshop
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="gp">$ </span>depictio<span class="w"> </span>ingest<span class="w"> </span>--project-config-path<span class="w"> </span>viralrecon-runs/project.yaml
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="go">…</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="go">✓ Project created on server [[1]]</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="go">✓ Data collection 'multiqc' processed successfully. [[2]]</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="go">✓ Data collection 'nextclade' processed successfully. [[2]]</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="go">✓ Data collection 'variants' processed successfully. [[2]]</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="go">✓ Data collection 'samplesheet' processed successfully. [[2]]</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="go">• Project: https://…/projects/… [[3]]</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="go">✓ Ingestion completed successfully! (7/7 steps) [[3]]</span>
+</code></pre></div>
+<ol>
+<li>The project is created on the server, with the name you typed in step 2.</li>
+<li>The four collections are sent: the CLI reads your files where they are and sends only the tables.</li>
+<li>The address of the project. Add <code>--dry-run</code> to any <code>ingest</code> to check before sending.</li>
+</ol>
+<p>Open the <strong>Project</strong> link: you see the workflow, its 3 runs, 4 data collections and 3 links.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop-cli/ep1vr_7_project.jpg" data-desc-position="bottom"><img alt="The project page: one workflow, four data collections, three links" class="ws-shot" src="../../../images/tutorials/workshop-cli/ep1vr_7_project.jpg"></a></p>
+<h2 id="dashboard"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 5v2h-4V5zM9 5v6H5V5zm10 8v6h-4v-6zM9 17v2H5v-2zM21 3h-8v6h8zM11 3H3v10h8zm10 8h-8v10h8zm-10 4H3v6h8z"></path></svg></span> Step 6: a dashboard<a class="headerlink" href="#dashboard" title="Permanent link">¶</a></h2>
+<p>Build a dashboard of your own. The table below suggests components: use some, all, or your own ideas.</p>
+<ol>
+<li>On the project page, click <strong>Create a dashboard</strong>, give it a title and click <strong>Create Dashboard</strong>. Open it from the list, then click <strong>Edit</strong>.</li>
+<li>
+<p>To add a component, click <strong>+</strong>, then <strong>Component</strong>, <strong>New component</strong> and its type. Pick the data collection, click <strong>Next Step</strong>, set the options, then click <strong>Create component</strong>. Click <strong>Save</strong> when you are done.</p>
+<p><strong>Suggested components:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Data collection</th>
 <th>Options</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Card</strong></td>
-<td><strong>Card title</strong> <code>Penguins</code>; <strong>Select your column</strong> <code>individual_id</code>. Leave the aggregation as it is: it fills in <strong>Count</strong>.</td>
+<td><span class="twemoji dp-interactive"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M7.5 14.5c-1.58 0-2.903 1.06-3.337 2.5H2v2h2.163c.434 1.44 1.757 2.5 3.337 2.5s2.903-1.06 3.337-2.5H22v-2H10.837c-.434-1.44-1.757-2.5-3.337-2.5m0 5c-.827 0-1.5-.673-1.5-1.5s.673-1.5 1.5-1.5S9 17.173 9 18s-.673 1.5-1.5 1.5m9-11c-1.58 0-2.903 1.06-3.337 2.5H2v2h11.163c.434 1.44 1.757 2.5 3.337 2.5s2.903-1.06 3.337-2.5H22v-2h-2.163c-.434-1.44-1.757-2.5-3.337-2.5m0 5c-.827 0-1.5-.673-1.5-1.5s.673-1.5 1.5-1.5s1.5.673 1.5 1.5s-.673 1.5-1.5 1.5"></path><path fill="currentColor" d="M12.837 5C12.403 3.56 11.08 2.5 9.5 2.5S6.597 3.56 6.163 5H2v2h4.163C6.597 8.44 7.92 9.5 9.5 9.5s2.903-1.06 3.337-2.5h9.288V5zM9.5 7.5C8.673 7.5 8 6.827 8 6s.673-1.5 1.5-1.5S11 5.173 11 6s-.673 1.5-1.5 1.5"></path></svg></span> <strong>Interactive</strong> (filter 1)</td>
+<td><code>samplesheet</code></td>
+<td><strong>Select your column</strong> <code>site</code></td>
 </tr>
 <tr>
-<td><strong>Figure</strong></td>
-<td><strong>Visualization type</strong> <strong>Scatter Plot</strong>; <strong>X axis</strong> <code>flipper_length_mm</code>; <strong>Y axis</strong> <code>body_mass_g</code>; <strong>Color by</strong> <code>sex</code>.</td>
+<td><span class="twemoji dp-interactive"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M7.5 14.5c-1.58 0-2.903 1.06-3.337 2.5H2v2h2.163c.434 1.44 1.757 2.5 3.337 2.5s2.903-1.06 3.337-2.5H22v-2H10.837c-.434-1.44-1.757-2.5-3.337-2.5m0 5c-.827 0-1.5-.673-1.5-1.5s.673-1.5 1.5-1.5S9 17.173 9 18s-.673 1.5-1.5 1.5m9-11c-1.58 0-2.903 1.06-3.337 2.5H2v2h11.163c.434 1.44 1.757 2.5 3.337 2.5s2.903-1.06 3.337-2.5H22v-2h-2.163c-.434-1.44-1.757-2.5-3.337-2.5m0 5c-.827 0-1.5-.673-1.5-1.5s.673-1.5 1.5-1.5s1.5.673 1.5 1.5s-.673 1.5-1.5 1.5"></path><path fill="currentColor" d="M12.837 5C12.403 3.56 11.08 2.5 9.5 2.5S6.597 3.56 6.163 5H2v2h4.163C6.597 8.44 7.92 9.5 9.5 9.5s2.903-1.06 3.337-2.5h9.288V5zM9.5 7.5C8.673 7.5 8 6.827 8 6s.673-1.5 1.5-1.5S11 5.173 11 6s-.673 1.5-1.5 1.5"></path></svg></span> <strong>Interactive</strong> (filter 2)</td>
+<td><code>samplesheet</code></td>
+<td><strong>Select your column</strong> <code>ct_value</code>; <strong>Select your interactive component</strong> <code>RangeSlider</code></td>
 </tr>
 <tr>
-<td><strong>Table</strong></td>
-<td>Nothing to set.</td>
+<td><span class="twemoji dp-card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 15 16"><path fill="currentColor" d="M13.5 16h-12C.67 16 0 15.33 0 14.5v-13C0 .67.67 0 1.5 0h12c.83 0 1.5.67 1.5 1.5v13c0 .83-.67 1.5-1.5 1.5M1.5 1c-.28 0-.5.22-.5.5v13c0 .28.22.5.5.5h12c.28 0 .5-.22.5-.5v-13c0-.28-.22-.5-.5-.5z"></path><path fill="currentColor" d="M7.41 12C9.07 12 10 10.8 10 9.46S8.93 7.1 7.61 7.06v-.07L9.7 5V4H5.25v1H8.5v.12L6.5 7v.88l.89-.03c.96 0 1.69.65 1.69 1.64s-.68 1.66-1.67 1.66c-.91 0-1.54-.63-1.57-1.45H5c0 1.02.81 2.3 2.41 2.3"></path></svg></span> <strong>Card</strong> (samples in the sheet)</td>
+<td><code>samplesheet</code></td>
+<td><strong>Card title</strong> <code>Samples</code>; <strong>Select your column</strong> <code>sample</code>; aggregation <strong>Count</strong>; under <strong>Breakdown</strong>, <strong>Multi-metric style</strong> <code>Top-N bars</code>, <strong>Breakdown column</strong> <code>site</code>, <strong>Top N</strong> 3</td>
 </tr>
 <tr>
-<td><strong>Interactive</strong></td>
-<td><strong>Select your column</strong> <code>species</code>.</td>
+<td><span class="twemoji dp-card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 15 16"><path fill="currentColor" d="M13.5 16h-12C.67 16 0 15.33 0 14.5v-13C0 .67.67 0 1.5 0h12c.83 0 1.5.67 1.5 1.5v13c0 .83-.67 1.5-1.5 1.5M1.5 1c-.28 0-.5.22-.5.5v13c0 .28.22.5.5.5h12c.28 0 .5-.22.5-.5v-13c0-.28-.22-.5-.5-.5z"></path><path fill="currentColor" d="M7.41 12C9.07 12 10 10.8 10 9.46S8.93 7.1 7.61 7.06v-.07L9.7 5V4H5.25v1H8.5v.12L6.5 7v.88l.89-.03c.96 0 1.69.65 1.69 1.64s-.68 1.66-1.67 1.66c-.91 0-1.54-.63-1.57-1.45H5c0 1.02.81 2.3 2.41 2.3"></path></svg></span> <strong>Card</strong> (samples with a result)</td>
+<td><code>nextclade</code></td>
+<td><strong>Card title</strong> <code>Samples with a Nextclade result</code>; <strong>Select your column</strong> <code>sample</code>; aggregation <strong>Count</strong>; under <strong>Breakdown</strong>, <strong>Multi-metric style</strong> <code>Top-N bars</code>, <strong>Breakdown column</strong> <code>qc.overallStatus</code>, <strong>Top N</strong> 3</td>
+</tr>
+<tr>
+<td><span class="twemoji dp-table"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3.75C2 2.784 2.784 2 3.75 2h16.5c.966 0 1.75.784 1.75 1.75v16.5A1.75 1.75 0 0 1 20.25 22H3.75A1.75 1.75 0 0 1 2 20.25ZM9 9v11.5h11.25a.25.25 0 0 0 .25-.25V9Zm11.5-1.5V3.75a.25.25 0 0 0-.25-.25H9v4ZM3.5 9v11.25c0 .138.112.25.25.25H7.5V9Zm4-1.5v-4H3.75a.25.25 0 0 0-.25.25V7.5Z"></path></svg></span> <strong>Table</strong> (full width)</td>
+<td><code>nextclade</code></td>
+<td>In <strong>Columns visibility</strong>, keep <code>sample</code>, <code>clade</code>, <code>qc.overallScore</code> and <code>qc.overallStatus</code></td>
+</tr>
+<tr>
+<td><span class="twemoji dp-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2M9 17H7v-7h2zm4 0h-2V7h2zm4 0h-2v-4h2z"></path></svg></span> <strong>Figure</strong></td>
+<td><code>variants</code></td>
+<td><strong>Scatter Plot</strong>; <strong>X axis</strong> <code>POS</code>; <strong>Y axis</strong> <code>AF</code>; <strong>Color by</strong> <code>EFFECT</code>; <strong>Hover title</strong> <code>SAMPLE</code></td>
+</tr>
+<tr>
+<td><span class="twemoji dp-multiqc"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 251 251"><path fill="currentColor" d="M46.6601 120.546C49.2801 81.0979 80.9701 49.4901 120.46 47.0102V0.943359C55.5001 3.50318 3.28008 55.6197 0.580078 120.546H46.6601Z M120.19 204.85C80.7401 202.23 49.1301 170.543 46.6501 131.055H0.580078C3.14008 196.011 55.2601 248.227 120.19 250.927V204.85Z M130.969 47.0202C170.419 49.6401 202.029 81.3279 204.509 120.816H250.579C248.019 55.8596 195.899 3.64318 130.969 0.943359V47.0202Z M250.579 204.85C211.129 202.23 179.519 170.543 177.039 131.055H130.969C133.529 196.011 185.649 248.227 250.579 250.927V204.85Z"></path></svg>
+</span> <strong>MultiQC</strong></td>
+<td><code>multiqc</code></td>
+<td><strong>Module</strong> <code>fastp</code>; <strong>Plot</strong> <code>Filtered Reads</code></td>
 </tr>
 </tbody>
 </table>
 </li>
 <li>
-<p>In the left panel <strong>Filters</strong>, <strong>Select on species</strong> now filters the three other components.</p>
+<p>Arrange the components as you like, then click <strong>Save</strong>.</p>
 </li>
+<li>Try the filters: pick a site, or move the <strong>ct_value</strong> range. Everything linked follows. With the suggested components, the two cards read <strong>48</strong> and <strong>44</strong> without a filter; the difference is the 4 samples that failed Nextclade.</li>
 </ol>
-<p>The figure uses <code>flipper_length_mm</code> and <code>body_mass_g</code> from <code>physical_features</code> and <code>sex</code> from <code>demographic_data</code>: without the join, one figure could not use both. The card reads <strong>342</strong>; the table reads <em>1 to 100 of 342</em> (4 pages).</p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop-cli/pb3_7_dashboard.jpg" data-desc-position="bottom"><img alt="The finished dashboard Penguins study: the card Penguins with 342, the scatter of flipper length against body mass coloured by sex, the table of 342 rows, and the filter Select on species on the left" class="ws-shot" src="../../../images/tutorials/workshop-cli/pb3_7_dashboard.jpg"></a></p>
-<div class="admonition question">
-<p class="admonition-title">Check your understanding</p>
-<p>The join is an <strong>Inner</strong> join and gives 342 rows. What would a <strong>Left</strong> join give here, and when would the two differ? Where does the column <code>species_right</code> come from?</p>
-<details class="solution">
-<summary>Answer</summary>
-<p>Also 342 rows: every bird of <code>physical_features</code> has a row in <code>demographic_data</code>. They differ when a bird is missing from the right table: a left join keeps it with empty demographic values, an inner join drops it. <code>species_right</code> is the copy of <code>species</code> from <code>demographic_data</code>, renamed because <code>physical_features</code> has a <code>species</code> column too.</p>
-</details>
-</div>
+<p>The filters read a column of <code>samplesheet</code>, and the links start there: that is how they reach <code>nextclade</code>, <code>variants</code> and <code>multiqc</code>. Links go one way: a filter on <code>variants</code> would not narrow <code>samplesheet</code>.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop-cli/ep1vr_8_dashboard.jpg" data-desc-position="bottom"><img alt="An example dashboard: site filter, Samples card, nextclade table, variants scatter plot and fastp plot" class="ws-shot" src="../../../images/tutorials/workshop-cli/ep1vr_8_dashboard.jpg"></a></p>
 <div class="admonition challenge">
-<p class="admonition-title">Challenge: the Chinstrap penguins</p>
-<p>In the <strong>Filters</strong> panel, open <strong>Select on species</strong> and pick <strong>Chinstrap</strong>. How many Chinstrap penguins are there? On which island? Then pick <strong>Gentoo</strong> instead: how many?</p>
+<p class="admonition-title">Challenge: the samples that failed</p>
+<p>With the suggested dashboard, pick <strong>Grenoble</strong>. The first card reads 18, the second fewer: how many Grenoble samples failed Nextclade? Then pick <strong>Hinxton</strong>: how many failed there?</p>
 <details class="solution">
 <summary>Solution</summary>
-<p>68 Chinstrap penguins (the card reads <strong>68</strong>, the table <em>1 to 68 of 68</em>), all on <strong>Dream</strong>. Gentoo: 123. One filter changes the card, the figure and the table at once, because they all read the same joined table.</p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop-cli/pb3_8_chinstrap.jpg" data-desc-position="bottom"><img alt="The dashboard with the filter Select on species set to Chinstrap: the card reads 68, the scatter and the table show only Chinstrap penguins, all on Dream" class="ws-shot" src="../../../images/tutorials/workshop-cli/pb3_8_chinstrap.jpg"></a></p>
+<p><strong>Grenoble</strong>: 18 samples, 17 in the table, so <strong>1</strong> failed (<code>SAMPLE_26</code>): it is in <code>samplesheet</code> but has no Nextclade file and no variants. <strong>Hinxton</strong>: 15 and 13, so <strong>2</strong> failed (<code>SAMPLE_23</code> and <code>SAMPLE_39</code>). The fourth, <code>SAMPLE_22</code>, is in Heidelberg.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop-cli/ep1vr_9_grenoble.jpg" data-desc-position="bottom"><img alt="The dashboard filtered on Grenoble: the card reads 18, the table 17 rows" class="ws-shot" src="../../../images/tutorials/workshop-cli/ep1vr_9_grenoble.jpg"></a></p>
 </details>
 </div>
 <div class="admonition keypoints">
 <p class="admonition-title">Key points</p>
 <ul>
-<li>The Project Builder reads a folder in a bucket and lets you say what each file is, without a template.</li>
-<li><strong>Sequencing runs</strong> tells it that each folder is a run, as a pipeline would write one folder per run.</li>
-<li>One <strong>scan</strong> over the runs makes one collection with the rows of every run.</li>
-<li><strong>Preview the ingestion</strong> is a dry run: nothing is created until <strong>Create project</strong>.</li>
-<li>A <strong>join</strong> on the project page makes a new table from two tables on a shared column; its preview counts the rows before anything is created.</li>
-<li>A dashboard component reads one collection: the joined table lets a figure use columns from both tables.</li>
+<li><code>depictio project-builder &lt;folder&gt;</code> runs where the files are: nothing leaves your machine until <code>depictio ingest</code>.</li>
+<li>A <strong>wildcard</strong> (<code>{sample}</code>) turns part of a file name into a column, so that a <strong>link</strong> can match it.</li>
+<li>The builder writes a <strong>project file</strong>; <code>depictio ingest --project-config-path</code> creates the project from it.</li>
 </ul>
 </div>
 <details class="note">
-<summary>Bonus · Read the project file the builder wrote</summary>
-<p>In the review step of Step 3, <strong>PROJECT DEFINITION</strong> shows the <strong>Project file</strong>: your project, written for you (<strong>Download YAML</strong> saves it). Here it is for the three seasons:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;your-project-name&gt;</span><span class="w">                       </span><span class="c1"># [[1]]</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">is_public</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">                                </span><span class="c1"># [[1]]</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nt">workflows</span><span class="p">:</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">main</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="nt">engine</span><span class="p">:</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">      </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">python</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="nt">data_location</span><span class="p">:</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">      </span><span class="nt">structure</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sequencing-runs</span><span class="w">                </span><span class="c1"># [[2]]</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">      </span><span class="nt">locations</span><span class="p">:</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">s3://&lt;workshop-bucket&gt;/penguins</span><span class="w">       </span><span class="c1"># [[2]]</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">      </span><span class="nt">runs_regex</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">^season_\d{4}$</span><span class="w">                </span><span class="c1"># [[2]]</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span><span class="nt">data_collections</span><span class="p">:</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">data_collection_tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">physical_features</span><span class="w">  </span><span class="c1"># [[3]]</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">        </span><span class="nt">config</span><span class="p">:</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">          </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Table</span><span class="w">                           </span><span class="c1"># [[3]]</span>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">          </span><span class="nt">metatype</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Aggregate</span><span class="w">                   </span><span class="c1"># [[3]]</span>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">          </span><span class="nt">scan</span><span class="p">:</span>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">            </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">s3_prefix</span><span class="w">                     </span><span class="c1"># [[3]]</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">            </span><span class="nt">scan_parameters</span><span class="p">:</span>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">              </span><span class="nt">prefix</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">s3://&lt;workshop-bucket&gt;/penguins/</span>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">              </span><span class="nt">pattern</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">^(?:[^/]+/)*physical_features\.csv$</span><span class="w">   </span><span class="c1"># [[3]]</span>
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">              </span><span class="nt">pattern_syntax</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">regex</span>
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">          </span><span class="nt">dc_specific_properties</span><span class="p">:</span>
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">            </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">csv</span>
+<summary>Optional · Compare with a ready-made dashboard</summary>
+<p>Import ours and compare with yours. <a href="../viralrecon-runs-dashboard.yaml"><code>viralrecon-runs-dashboard.yaml</code></a> describes a dashboard with the suggested components. The project ID is the last part of your project's address, <code>…/projects/&lt;ID&gt;</code>; you can also find it in the dashboard's Settings.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>~/depictio-workshop
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="gp">$ </span>curl<span class="w"> </span>-L<span class="w"> </span>-O<span class="w"> </span>https://depictio.github.io/depictio-docs/latest/tutorials/workshop-cli/viralrecon-runs-dashboard.yaml
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="gp">$ </span>depictio<span class="w"> </span>dashboard<span class="w"> </span>import<span class="w"> </span>viralrecon-runs-dashboard.yaml<span class="w"> </span>--project<span class="w"> </span>&lt;ID&gt;
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="go">✓ Dashboard imported successfully!</span>
 </code></pre></div>
-<p><strong>Exercise.</strong> (a) Which lines make the three season folders three runs? (b) How does a collection find its file in every run? (c) In the review, click <strong>Template (any folder)</strong>: which lines change?</p>
-<details class="solution">
-<summary>Solution</summary>
-<ol>
-<li><strong>The project</strong> (band 1): its name and the visibility you left off.</li>
-<li>(a) <strong>The runs</strong> (band 2): <code>structure: sequencing-runs</code> and <code>runs_regex: ^season_\d{4}$</code> are what you set in Step 2; the location is the data root of Step 1.</li>
-<li>(b) <strong>A collection</strong> (band 3): its tag, <code>Table</code>, <code>Aggregate</code> (the rows of every run add up in one table), and a scan of the bucket prefix. The regular expression <code>^(?:[^/]+/)*physical_features\.csv$</code> accepts the file at any depth, so it matches <code>season_2007/physical_features.csv</code> and the same file in the two other seasons. The file holds one such block for <code>demographic_data</code> too.</li>
-</ol>
-<p>(c) The <strong>Template (any folder)</strong> switch shows the same project as a template: a <code>template:</code> block on top with a <code>DATA_ROOT</code> variable, <code>'{DATA_ROOT}'</code> in place of the location, and <code>mode: recursive</code> with no prefix. Run it on any folder with the same layout: <code>depictio ingest &lt;folder&gt; --template &lt;file&gt;</code>.</p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop-cli/pb3_9_template.jpg" data-desc-position="bottom"><img alt="The review with the switch on Template (any folder): the template block with the DATA_ROOT variable, the location written {DATA_ROOT}, and the recursive scan" class="ws-shot" src="../../../images/tutorials/workshop-cli/pb3_9_template.jpg"></a></p>
-</details>
+<p>This creates a dashboard titled <em>Viralrecon runs, reference</em> next to yours. It needs the collection names of step 3. A dashboard with the same title is refused unless you add <code>--overwrite</code>.</p>
 </details>
 <details class="note">
-<summary>Bonus · A second figure: compare the islands</summary>
-<p>On the same dashboard, click the pencil, then add a <strong>Figure</strong> on <code>joined_physical_features_demographic_data</code>. Choose <strong>Box Plot</strong>, <strong>X axis</strong> <code>island</code>, <strong>Y axis</strong> <code>body_mass_g</code>, <strong>Color by</strong> <code>species</code>. Which species live on which island? Which species is the heaviest?</p>
-<details class="solution">
-<summary>Solution</summary>
-<p><strong>Biscoe</strong> has Adelie and Gentoo, <strong>Dream</strong> has Adelie and Chinstrap, <strong>Torgersen</strong> has only Adelie. Gentoo is the heaviest: its median is about 5000 g, against about 3700 g for the other two. The figure is only a preview in the editor here: <strong>Create component</strong> and <strong>Save</strong> keep it on your dashboard.</p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop-cli/pb3_10_islands.jpg" data-desc-position="bottom"><img alt="The Figure editor with a box plot of body_mass_g by island, coloured by species: Gentoo on Biscoe, Chinstrap on Dream, Adelie on the three islands" class="ws-shot" src="../../../images/tutorials/workshop-cli/pb3_10_islands.jpg"></a></p>
+<summary>Bonus · Read the project file the builder wrote</summary>
+<p>Open <code>~/depictio-workshop/viralrecon-runs/project.yaml</code>. Shortened (your regular expressions may differ):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yourname-viralrecon-runs [[1]]</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nt">is_public</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false [[1]]</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nt">workflows</span><span class="p">:</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">viralrecon</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span><span class="nt">engine</span><span class="p">:</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nextflow</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">  </span><span class="nt">data_location</span><span class="p">:</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">    </span><span class="nt">structure</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sequencing-runs [[2]]</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">    </span><span class="nt">locations</span><span class="p">:</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/home/you/depictio-workshop/viralrecon-runs [[2]]</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">    </span><span class="nt">runs_regex</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">^run_\d{4}-\d{2}-\d{2}$ [[2]]</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">  </span><span class="nt">data_collections</span><span class="p">:</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">data_collection_tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nextclade [[3]]</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="w">    </span><span class="nt">config</span><span class="p">:</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Table</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="w">      </span><span class="nt">metatype</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Aggregate</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="w">      </span><span class="nt">scan</span><span class="p">:</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="w">        </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">recursive</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="w">        </span><span class="nt">scan_parameters</span><span class="p">:</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="w">          </span><span class="nt">regex_config</span><span class="p">:</span>
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="w">            </span><span class="nt">pattern</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">^variants/ivar/consensus/bcftools/nextclade/{sample}\.csv$ [[3]]</span>
+<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="w">            </span><span class="nt">wildcards</span><span class="p">:</span>
+<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a><span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sample</span>
+<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a><span class="w">              </span><span class="nt">wildcard_regex</span><span class="p">:</span><span class="w"> </span><span class="s">'[^/]+?'</span>
+<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a><span class="w">      </span><span class="nt">dc_specific_properties</span><span class="p">:</span>
+<a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a><span class="w">        </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">csv</span>
+<a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a><span class="w">        </span><span class="nt">polars_kwargs</span><span class="p">:</span>
+<a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a><span class="w">          </span><span class="nt">separator</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">; [[3]]</span>
+<a id="__codelineno-4-29" name="__codelineno-4-29" href="#__codelineno-4-29"></a><span class="nt">links</span><span class="p">:</span>
+<a id="__codelineno-4-30" name="__codelineno-4-30" href="#__codelineno-4-30"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">source_dc_tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">samplesheet [[4]]</span>
+<a id="__codelineno-4-31" name="__codelineno-4-31" href="#__codelineno-4-31"></a><span class="w">  </span><span class="nt">source_column</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sample</span>
+<a id="__codelineno-4-32" name="__codelineno-4-32" href="#__codelineno-4-32"></a><span class="w">  </span><span class="nt">target_dc_tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nextclade</span>
+<a id="__codelineno-4-33" name="__codelineno-4-33" href="#__codelineno-4-33"></a><span class="w">  </span><span class="nt">target_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">table</span>
+<a id="__codelineno-4-34" name="__codelineno-4-34" href="#__codelineno-4-34"></a><span class="w">  </span><span class="nt">link_config</span><span class="p">:</span>
+<a id="__codelineno-4-35" name="__codelineno-4-35" href="#__codelineno-4-35"></a><span class="w">    </span><span class="nt">resolver</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">direct [[4]]</span>
+<a id="__codelineno-4-36" name="__codelineno-4-36" href="#__codelineno-4-36"></a><span class="w">    </span><span class="nt">target_field</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sample</span>
+</code></pre></div>
+<ol>
+<li>The project: name and visibility.</li>
+<li>The runs: each folder matching <code>runs_regex</code> is a run.</li>
+<li>A collection: its tag, the file pattern with the <code>{sample}</code> wildcard, and the <code>;</code> separator.</li>
+<li>A link from <code>samplesheet.sample</code> to the column <code>sample</code> of <code>nextclade</code>.</li>
+</ol>
 </details>
-</details>
-<div class="ws-next">
-<p><a class="ws-go ws-ep2" href="../nf-core-run/"><span class="ws-k">Next episode</span><span class="ws-t">2. An nf-core run from the terminal</span></a></p>
+<div class="ws-next ws-pn">
+<p><a class="ws-prev ws-ep0" href="../setup/"><span class="ws-k">Previous</span><span class="ws-t">0. Setup</span></a>
+<a class="ws-go ws-ep2" href="../nf-core-run/"><span class="ws-k">Next episode</span><span class="ws-t">2. An nf-core run with its template</span></a></p>
 </div>
 
 

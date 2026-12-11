@@ -3,17 +3,13 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Describe one table in a short project file, check it with a dry run, and create a Depictio project and its dashboard from your laptop.">
+        <meta name="description" content="Read and edit the project.yaml the Project Builder wrote for the viralrecon runs, check it with a dry run, and refresh the project with --update-config.">
       
       
       
         <link rel="canonical" href="https://depictio.github.io/depictio-docs/v1.24.3/tutorials/workshop-cli/first-project/">
       
       
-        <link rel="prev" href="../going-further/">
-      
-      
-        <link rel="next" href="../own-tables/">
       
       
         
@@ -347,12 +343,10 @@
   
   
   
-    
-  
   
     
     
-      <li class="md-tabs__item md-tabs__item--active">
+      <li class="md-tabs__item">
         <a href="../../" class="md-tabs__link">
           
   
@@ -2890,8 +2884,6 @@
       
   
   
-    
-  
   
   
     
@@ -2911,19 +2903,16 @@
     
     
       
-        
-        
-      
       
         
       
     
     
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked="">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2947,13 +2936,13 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             
@@ -3025,13 +3014,10 @@
       
       
         
-          
-          
-        
       
     
     
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
@@ -3059,7 +3045,7 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_4_3" id="__nav_4_3_label" tabindex="">
+              <label class="md-nav__link " for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
@@ -3230,8 +3216,6 @@
                 
   
   
-    
-  
   
   
     
@@ -3251,17 +3235,14 @@
       
       
         
-          
-          
-        
       
     
     
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" checked="">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4">
         
           
           <div class="md-nav__link md-nav__container">
@@ -3285,13 +3266,13 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_4_4" id="__nav_4_4_label" tabindex="">
+              <label class="md-nav__link " for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="true">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_4_4">
             <span class="md-nav__icon md-icon"></span>
             
@@ -3331,8 +3312,6 @@
       
         
       
-        
-      
     
     
     
@@ -3354,7 +3333,7 @@
               
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 5a3.5 3.5 0 0 0-3.5 3.5A3.5 3.5 0 0 0 12 12a3.5 3.5 0 0 0 3.5-3.5A3.5 3.5 0 0 0 12 5m0 2a1.5 1.5 0 0 1 1.5 1.5A1.5 1.5 0 0 1 12 10a1.5 1.5 0 0 1-1.5-1.5A1.5 1.5 0 0 1 12 7M5.5 8A2.5 2.5 0 0 0 3 10.5c0 .94.53 1.75 1.29 2.18.36.2.77.32 1.21.32s.85-.12 1.21-.32c.37-.21.68-.51.91-.87A5.42 5.42 0 0 1 6.5 8.5v-.28c-.3-.14-.64-.22-1-.22m13 0c-.36 0-.7.08-1 .22v.28c0 1.2-.39 2.36-1.12 3.31.12.19.25.34.4.49a2.482 2.482 0 0 0 1.72.7c.44 0 .85-.12 1.21-.32.76-.43 1.29-1.24 1.29-2.18A2.5 2.5 0 0 0 18.5 8M12 14c-2.34 0-7 1.17-7 3.5V19h14v-1.5c0-2.33-4.66-3.5-7-3.5m-7.29.55C2.78 14.78 0 15.76 0 17.5V19h3v-1.93c0-1.01.69-1.85 1.71-2.52m14.58 0c1.02.67 1.71 1.51 1.71 2.52V19h3v-1.5c0-1.74-2.78-2.72-4.71-2.95M12 16c1.53 0 3.24.5 4.23 1H7.77c.99-.5 2.7-1 4.23-1"></path></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"></path></svg>
   
   <span class="md-ellipsis">
     
@@ -3585,34 +3564,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../workshop/facilitators/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Instructor notes
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3625,8 +3576,6 @@
                 
   
   
-    
-  
   
   
     
@@ -3646,8 +3595,6 @@
       
         
       
-        
-      
     
     
     
@@ -3657,11 +3604,11 @@
       
     
     
-    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4_3" checked="">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4_3">
         
           
           <div class="md-nav__link md-nav__container">
@@ -3669,12 +3616,12 @@
               
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 19V7H4v12zm0-16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-7 14v-2h5v2zm-3.42-4L5.57 9H8.4l3.3 3.3c.39.39.39 1.03 0 1.42L8.42 17H5.59z"></path></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m13.78 15.3 6 6 2.11-2.16-6-6zm3.72-5.2c-.39 0-.81-.05-1.14-.19L4.97 21.25l-2.11-2.11 7.41-7.4L8.5 9.96l-.72.7-1.45-1.41v2.86l-.7.7-3.52-3.56.7-.7h2.81l-1.4-1.41 3.56-3.56a2.976 2.976 0 0 1 4.22 0L9.89 5.74l1.41 1.4-.71.71 1.79 1.78 1.82-1.88c-.14-.33-.2-.75-.2-1.12a3.49 3.49 0 0 1 3.5-3.52c.59 0 1.11.14 1.58.42L16.41 6.2l1.5 1.5 2.67-2.67c.28.47.42.97.42 1.6 0 1.92-1.55 3.47-3.5 3.47"></path></svg>
   
   <span class="md-ellipsis">
     
   
-    Depictio from the command line
+    Depictio: build and share
   
 
     
@@ -3691,12 +3638,12 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_4_3_label" aria-expanded="true">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_4_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_4_4_3">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Depictio from the command line
+    Depictio: build and share
   
 
           </label>
@@ -3746,7 +3693,7 @@
   <span class="md-ellipsis">
     
   
-    1. Your own tables, no template
+    1. A project without a template
   
 
     
@@ -3774,7 +3721,7 @@
   <span class="md-ellipsis">
     
   
-    2. An nf-core run from the terminal
+    2. An nf-core run with its template
   
 
     
@@ -3820,70 +3767,6 @@
                 
   
   
-    
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4_3_6" checked="">
-        
-          
-          <label class="md-nav__link" for="__nav_4_4_3_6" id="__nav_4_4_3_6_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Going further
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_4_3_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4_4_3_6">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Going further
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix="">
-            
-              
-                
-  
-  
   
   
     <li class="md-nav__item">
@@ -3895,219 +3778,6 @@
     
   
     Going further
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    A project file by hand
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    A project file by hand
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-      
-        
-
-  
-
-<nav class="md-nav md-nav--secondary" aria-label="On this page">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      On this page
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
-      
-        <li class="md-nav__item">
-  <a href="#get-the-files" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Get the files
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#read-the-project-file" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Read the project file
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dry-run" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Dry run
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#ingest" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Ingest
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../own-tables/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    A new season
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../dashboard-as-code/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    A dashboard as code
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../facilitators/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Instructor notes
   
 
     
@@ -8214,17 +7884,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#get-the-files" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Get the files
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#read-the-project-file" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8236,21 +7895,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#dry-run" class="md-nav__link">
+  <a href="#edit-it-dry-run-it-refresh" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Dry run
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#ingest" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Ingest
+        Edit it, dry-run it, refresh
       
     </span>
   </a>
@@ -8279,145 +7927,115 @@
 
 <h1 id="a-project-file-by-hand">A project file by hand<a class="headerlink" href="#a-project-file-by-hand" title="Permanent link">¶</a></h1>
 <div class="ws-strip">
-<p><a class="ws-ep0" href="../setup/"><strong>0</strong> Setup</a> <a class="ws-ep1" href="../project-builder/"><strong>1</strong> Your tables</a> <a class="ws-ep2" href="../nf-core-run/"><strong>2</strong> nf-core run</a> <a class="ws-ep3" href="../collaborate-and-export/"><strong>3</strong> Together</a> <a class="ws-ep4 ws-here" href="../going-further/"><strong>+</strong> Going further</a></p>
+<p><a class="ws-ep0" href="../setup/"><strong>0</strong> Setup</a> <a class="ws-ep1" href="../project-builder/"><strong>1</strong> No template</a> <a class="ws-ep2" href="../nf-core-run/"><strong>2</strong> nf-core run</a> <a class="ws-ep3" href="../collaborate-and-export/"><strong>3</strong> Together</a> <a class="ws-ep4 ws-here" href="../going-further/"><strong>+</strong> Going further</a></p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Going further</p>
 <p>Optional: not part of the timed workshop. It is one of the lessons of <a href="../going-further/">Going further</a>.</p>
 </div>
 <div class="ws-meta ws-ep1">
-<p><span class="ws-chip" markdown="span"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 19V7H4v12zm0-16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-7 14v-2h5v2zm-3.42-4L5.57 9H8.4l3.3 3.3c.39.39.39 1.03 0 1.42L8.42 17H5.59z"></path></svg></span> <strong>Creator, from the terminal</strong></span> <span class="ws-chip" markdown="span"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 16c0 1.72-.63 3.3-1.66 4.5.41.39.66.91.66 1.5H6c0-.59.25-1.11.66-1.5A6.9 6.9 0 0 1 5 16H3c0-1.25.57-2.36 1.46-3.09l.01-.02A6 6 0 0 0 7 8V7a5 5 0 0 1 5-5 5 5 0 0 1 5 5v1c0 2 1 3.81 2.53 4.89l.01.02c.89.73 1.46 1.84 1.46 3.09zm-3 0a4 4 0 0 0-4-4 4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4m-6-7 2 1.5L14 9l-2-1.5zm0-4a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1m4 0a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1"></path></svg></span> <strong>Palmer Penguins, one table, one season</strong></span></p>
+<p><span class="ws-chip" markdown="span"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 19V7H4v12zm0-16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-7 14v-2h5v2zm-3.42-4L5.57 9H8.4l3.3 3.3c.39.39.39 1.03 0 1.42L8.42 17H5.59z"></path></svg></span> <strong>Creator, from the terminal</strong></span> <span class="ws-chip" markdown="span"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16c0 1.11.89 2 2 2h12c1.11 0 2-.89 2-2V8zm4 18H6V4h7v5h5zm-8.46-4.35 2.09 2.09L10.35 19 7 15.65l3.35-3.35 1.28 1.26zm7.46 0L13.65 19l-1.27-1.26 2.09-2.09-2.09-2.09 1.27-1.26z"></path></svg></span> <strong>The project file of episode 1</strong></span></p>
 </div>
 <div class="admonition overview">
 <p class="admonition-title">Overview</p>
 <p><strong>Questions</strong></p>
 <ul>
-<li>How do I turn a table in a folder into a Depictio project?</li>
-<li>How do I check what will happen before anything is sent?</li>
+<li>What is in the project file the Project Builder wrote?</li>
+<li>How do I change a project that exists, and check the change first?</li>
 </ul>
 <p><strong>Objectives</strong></p>
 <ul>
-<li>Read a project file of one table.</li>
-<li>Run a dry run, then the ingestion, with a starter dashboard.</li>
+<li>Read <code>project.yaml</code>, line by line.</li>
+<li>Edit it, dry-run it, and refresh the project with <code>--update-config</code>.</li>
 </ul>
 </div>
-<p>In the optional episode of the browser course on files, you uploaded the penguin tables in the browser. Here the CLI reads them where they are: in a folder on your computer today, on a server or a cluster just as well. A short <strong>project file</strong> tells it which file makes which table.</p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop-cli/diagrams/cli-flow_light.png#only-light" data-desc-position="bottom" data-gallery="light"><img alt="The CLI runs where the files are (a laptop, a server or cluster, the end of a Nextflow run, a scheduled job), reads penguins-1.yaml and the season_2007 folder, writes the physical_features table to the server's storage and records the project; the browser shows the dashboard Penguin field survey" class="ws-diagram" src="../../../images/tutorials/workshop-cli/diagrams/cli-flow_light.png#only-light"></a>
-<a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop-cli/diagrams/cli-flow_dark.png#only-dark" data-desc-position="bottom" data-gallery="dark"><img alt="The CLI runs where the files are (a laptop, a server or cluster, the end of a Nextflow run, a scheduled job), reads penguins-1.yaml and the season_2007 folder, writes the physical_features table to the server's storage and records the project; the browser shows the dashboard Penguin field survey" class="ws-diagram" src="../../../images/tutorials/workshop-cli/diagrams/cli-flow_dark.png#only-dark"></a></p>
-<h2 id="get-the-files"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 18H4V8h16m0-2h-8l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2m-6 3h2v4h3l-4 4-4-4h3Z"></path></svg></span> Get the files<a class="headerlink" href="#get-the-files" title="Permanent link">¶</a></h2>
-<p>Download <a href="../penguins-workshop.zip"><code>penguins-workshop.zip</code></a>: your browser saves it in <code>~/Downloads</code>. Move it to the workshop folder of episode 0, unzip it there, and go into the folder it makes:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>mv<span class="w"> </span>~/Downloads/penguins-workshop.zip<span class="w"> </span>~/depictio-workshop/
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>~/depictio-workshop
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>unzip<span class="w"> </span>penguins-workshop.zip
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">cd</span><span class="w"> </span>~/depictio-workshop/penguins-workshop
-</code></pre></div>
-<p>The three lessons of Going further run <strong>in this folder</strong>, <code>~/depictio-workshop/penguins-workshop</code>: the project files name the season folders relative to it.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="go">~/depictio-workshop/penguins-workshop/</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="go">├── penguins-1.yaml      this lesson: one table</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="go">├── penguins.yaml        A new season: two tables, a link, any season</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="go">├── starter.yaml         a starter dashboard</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="go">└── seasons/</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="go">    ├── season_2007/     demographic_data.csv, physical_features.csv</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="go">    └── season_2008/     the same two files, for 2008</span>
-</code></pre></div>
+<p>In episode 1 the builder wrote <code>~/depictio-workshop/viralrecon-runs/project.yaml</code> and you never opened it. It is a plain text file: you can read it, edit it, keep it in git and hand it to a colleague. You did not finish episode 1? Run its steps 1 to 4 again: they write the file.</p>
 <h2 id="read-the-project-file"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16c0 1.11.89 2 2 2h12c1.11 0 2-.89 2-2V8zm4 18H6V4h7v5h5zm-8.46-4.35 2.09 2.09L10.35 19 7 15.65l3.35-3.35 1.28 1.26zm7.46 0L13.65 19l-1.27-1.26 2.09-2.09-2.09-2.09 1.27-1.26z"></path></svg></span> Read the project file<a class="headerlink" href="#read-the-project-file" title="Permanent link">¶</a></h2>
-<p>Open <code>penguins-1.yaml</code> in a text editor. Each line carries a comment that says what it does:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Penguins</span><span class="nv"> </span><span class="s">field</span><span class="nv"> </span><span class="s">seasons"</span><span class="w">            </span><span class="c1"># the project; --project gives it your own name [[1]]</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nt">workflows</span><span class="p">:</span><span class="w">                                </span><span class="c1"># where the tables come from: one source here [[2]]</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"field_survey"</span><span class="w">                  </span><span class="c1"># its name: dashboards refer to it [[2]]</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="nt">engine</span><span class="p">:</span><span class="w">                               </span><span class="c1"># required: what produced the files [[2]]</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">      </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"field-survey"</span><span class="w">                </span><span class="c1">#   free text; any name but "python" gives the Runs tab [[2]]</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="nt">data_location</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[[</span><span class="nv">3</span><span class="p p-Indicator">]]</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">      </span><span class="nt">structure</span><span class="p">:</span><span class="w"> </span><span class="s">"flat"</span><span class="w">                   </span><span class="c1"># flat: each folder under locations is one run [[3]]</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">      </span><span class="nt">locations</span><span class="p">:</span><span class="w">                          </span><span class="c1"># relative to the folder you run depictio in [[3]]</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"seasons/season_2007"</span><span class="w">           </span><span class="c1">#   one folder, so one run: season_2007 [[3]]</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">    </span><span class="nt">data_collections</span><span class="p">:</span><span class="w">                     </span><span class="c1"># the tables, one entry each [[4]]</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">data_collection_tag</span><span class="p">:</span><span class="w"> </span><span class="s">"physical_features"</span><span class="w">  </span><span class="c1"># the table's name in Depictio [[4]]</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">        </span><span class="nt">config</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[[</span><span class="nv">4</span><span class="p p-Indicator">]]</span>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">          </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"Table"</span><span class="w"> </span><span class="p p-Indicator">[[</span><span class="nv">4</span><span class="p p-Indicator">]]</span>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">          </span><span class="nt">metatype</span><span class="p">:</span><span class="w"> </span><span class="s">"Aggregate"</span><span class="w">           </span><span class="c1"># the rows of every run add up in one table [[4]]</span>
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">          </span><span class="nt">scan</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[[</span><span class="nv">5</span><span class="p p-Indicator">]]</span>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">            </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="s">"recursive"</span><span class="w">             </span><span class="c1"># look in the run folder and its subfolders [[5]]</span>
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="w">            </span><span class="nt">scan_parameters</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[[</span><span class="nv">5</span><span class="p p-Indicator">]]</span>
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="w">              </span><span class="nt">regex_config</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[[</span><span class="nv">5</span><span class="p p-Indicator">]]</span>
-<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="w">                </span><span class="nt">pattern</span><span class="p">:</span><span class="w"> </span><span class="s">"physical_features.csv"</span><span class="w">  </span><span class="c1"># the file that makes the table [[5]]</span>
-<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="w">          </span><span class="nt">dc_specific_properties</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[[</span><span class="nv">6</span><span class="p p-Indicator">]]</span>
-<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="w">            </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="s">"CSV"</span><span class="w">                 </span><span class="c1"># how to read the file [[6]]</span>
+<p>Open <code>~/depictio-workshop/viralrecon-runs/project.yaml</code> in the editor. The file holds the project, one workflow with its four data collections, and three links. Here is the first collection and the first link, annotated (yours may differ in its regular expressions, not in its shape):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yourname-viralrecon-runs</span><span class="w">            </span><span class="c1"># the project; --project gives it another name [[1]]</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">is_public</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">                          </span><span class="c1"># who can see it on the server [[1]]</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nt">workflows</span><span class="p">:</span><span class="w">                                </span><span class="c1"># where the tables come from [[2]]</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">viralrecon</span><span class="w">                        </span><span class="c1"># its name: dashboards refer to it [[2]]</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="nt">engine</span><span class="p">:</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nextflow</span><span class="w">                        </span><span class="c1"># what produced the files [[2]]</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">  </span><span class="nt">data_location</span><span class="p">:</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="nt">structure</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sequencing-runs</span><span class="w">            </span><span class="c1"># each folder under the location is one run [[3]]</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="nt">locations</span><span class="p">:</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/home/you/depictio-workshop/viralrecon-runs</span><span class="w">   </span><span class="c1"># real path of the folder [[3]]</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">    </span><span class="nt">runs_regex</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">^run_\d{4}-\d{2}-\d{2}$</span><span class="w">   </span><span class="c1"># which folder names are runs [[3]]</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">  </span><span class="nt">data_collections</span><span class="p">:</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">data_collection_tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">variants</span><span class="w">         </span><span class="c1"># the table's name in Depictio [[4]]</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">    </span><span class="nt">config</span><span class="p">:</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Table</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">      </span><span class="nt">metatype</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Aggregate</span><span class="w">                 </span><span class="c1"># the rows of every run add up in one table [[4]]</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">      </span><span class="nt">scan</span><span class="p">:</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">        </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">recursive</span><span class="w">                   </span><span class="c1"># look in every run folder [[5]]</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">        </span><span class="nt">scan_parameters</span><span class="p">:</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">          </span><span class="nt">regex_config</span><span class="p">:</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">            </span><span class="nt">pattern</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">^run_[^/]+/variants/ivar/variants_long_table\.csv$</span><span class="w">   </span><span class="c1"># the file that makes the table [[5]]</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">      </span><span class="nt">dc_specific_properties</span><span class="p">:</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">        </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">csv</span><span class="w">                       </span><span class="c1"># how to read the file [[6]]</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="nt">links</span><span class="p">:</span><span class="w">                                    </span><span class="c1"># a filter on the source narrows the target [[6]]</span>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">source_dc_tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">samplesheet</span>
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="w">  </span><span class="nt">source_column</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sample</span>
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="w">  </span><span class="nt">target_dc_tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">variants</span>
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="w">  </span><span class="nt">link_config</span><span class="p">:</span>
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="w">    </span><span class="nt">resolver</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">direct</span>
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="w">    </span><span class="nt">target_field</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SAMPLE</span>
 </code></pre></div>
 <ol>
-<li><strong>The project</strong>: its name. <code>--project</code> gives it your own name on the server.</li>
+<li><strong>The project</strong>: its name and visibility.</li>
 <li><strong>A workflow</strong>: one source of results; <code>engine</code> says what produced them.</li>
-<li><strong>Where the files are</strong>: one folder is one <strong>run</strong>, read from the folder you run the command in.</li>
-<li><strong>A data collection</strong>: the table's name in Depictio; <code>Aggregate</code> adds up the rows of every run.</li>
-<li><strong>Which file</strong>: searched in the run folder by its name.</li>
-<li><strong>How to read it</strong>: a CSV file.</li>
+<li><strong>Where the files are</strong>: real, absolute locations, and the rule that makes each subfolder a <strong>run</strong>.</li>
+<li><strong>A data collection</strong>: the table's name; <code>Aggregate</code> adds up the rows of every run.</li>
+<li><strong>Which files</strong>: found in every run by a regular expression.</li>
+<li><strong>How to read them</strong>, and the <strong>links</strong> between collections.</li>
 </ol>
-<p>Two words come back in every lesson:</p>
-<ul>
-<li>A <strong>run</strong> is one folder of results. With <code>structure: "flat"</code>, each folder listed under <code>locations</code> is one run, named after the folder: here <code>season_2007</code>. The next lesson adds <code>season_2008</code> as a second run of the same project. (The other structure, <code>sequencing-runs</code>, is for one folder that holds a subfolder per run.)</li>
-<li>A <strong>data collection</strong> is one table in Depictio, made from the file that <code>pattern</code> finds in each run. <code>metatype: "Aggregate"</code> stacks the rows of every run in that one table.</li>
-</ul>
-<p><code>engine</code> is required. For a pipeline it names the pipeline; for a field survey any name does, as long as it is not <code>python</code>: the browser keeps that name for the projects it builds itself, and shows them without a Runs tab.</p>
-<h2 id="dry-run"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-7 0a1 1 0 0 1 1 1 1 1 0 0 1-1 1 1 1 0 0 1-1-1 1 1 0 0 1 1-1M7 7h10V5h2v14H5V5h2zm.5 6.5L9 12l2 2 4.5-4.5L17 11l-6 6z"></path></svg></span> Dry run<a class="headerlink" href="#dry-run" title="Permanent link">¶</a></h2>
-<p>Give the project a name of your own: names are unique on the server.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="gp">$ </span>depictio<span class="w"> </span>ingest<span class="w"> </span>--project-config-path<span class="w"> </span>penguins-1.yaml<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span>--project<span class="w"> </span>yourname-penguins<span class="w"> </span>--dashboard<span class="w"> </span>starter.yaml<span class="w"> </span>--dry-run
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="go">✓ Project configuration is valid (checked locally; a dry run does not contact the server) [[1]]</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="go">• Would create project 'yourname-penguins' on the server [[2]]</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="go">│ physical_features │ recursive │ physical_features.csv │ 1     │ [[3]]</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="go">• Would import 1 dashboard(s)</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="go">✓ Dry run complete (8/8 steps): the configuration is valid, and nothing was changed. [[4]]</span>
-</code></pre></div>
-<p>The dry run reads the file and the folder where they are:</p>
+<h2 id="edit-it-dry-run-it-refresh"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"></path></svg></span> Edit it, dry-run it, refresh<a class="headerlink" href="#edit-it-dry-run-it-refresh" title="Permanent link">¶</a></h2>
 <ol>
-<li><strong>A valid file</strong>, checked on your machine.</li>
-<li><strong>The project it would create</strong>: it is not on the server yet.</li>
-<li><strong>The files each table finds</strong>: here <strong>1</strong>, <code>physical_features.csv</code>. Read this count before ingesting.</li>
-<li><strong>Nothing sent</strong>: all 8 steps checked, nothing changed.</li>
-</ol>
-<p>It still needs your <code>CLI.yaml</code>: without one it refuses to run, although it does not contact the server.</p>
-<div class="admonition challenge">
-<p class="admonition-title">Challenge 1.1: a typo</p>
-<p>In <code>penguins-1.yaml</code>, change the pattern to <code>physical_feature.csv</code> (no <em>s</em>) and run the dry run again. What changes? Put the <em>s</em> back.</p>
-<details class="solution">
-<summary>Solution</summary>
-<p>The table now finds <strong>0</strong> files, and the dry run warns: <em>1 data collection(s) would match no file: physical_features. Check DATA_DIR and the scan patterns before running for real.</em> It still ends with <em>Dry run complete</em>: read the counts and the warnings, not only the last line.</p>
-</details>
-</div>
-<h2 id="ingest"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m8.84 12-4.92 4.92L2.5 15.5 5 13H0v-2h5L2.5 8.5l1.42-1.42zM12 3C8.59 3 5.68 4.07 4.53 5.57L5 6l1.03 1.07C6 7.05 6 7 6 7c0-.5 2.13-2 6-2s6 1.5 6 2-2.13 2-6 2c-2.62 0-4.42-.69-5.32-1.28l3.12 3.12c.7.1 1.44.16 2.2.16 2.39 0 4.53-.53 6-1.36v2.81c-1.3.95-3.58 1.55-6 1.55-.96 0-1.9-.1-2.76-.27l-1.65 1.64c1.32.4 2.82.63 4.41.63 2.28 0 4.39-.45 6-1.23V17c0 .5-2.13 2-6 2s-6-1.5-6-2v-.04L5 18l-.46.43C5.69 19.93 8.6 21 12 21c4.41 0 8-1.79 8-4V7c0-2.21-3.58-4-8-4"></path></svg></span> Ingest<a class="headerlink" href="#ingest" title="Permanent link">¶</a></h2>
-<p>The same command without <code>--dry-run</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="gp">$ </span>depictio<span class="w"> </span>ingest<span class="w"> </span>--project-config-path<span class="w"> </span>penguins-1.yaml<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span>--project<span class="w"> </span>yourname-penguins<span class="w"> </span>--dashboard<span class="w"> </span>starter.yaml
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="go">…</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="go">✓ Project created on server</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="go">✓ Data collection 'physical_features' processed successfully.</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="go">✓ Dashboard created: Penguin field survey</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="go">• Project: https://…/projects/…</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="go">• Dashboard 'Penguin field survey' created: https://…/dashboard/…</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="go">✓ Ingestion completed successfully! (8/8 steps)</span>
+<li>
+<p>Give the project a description. Add a line under <code>is_public:</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="w"> </span>name: yourname-viralrecon-runs
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w"> </span>is_public: false
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="gi">+description: Three weekly viralrecon runs, with Nextclade and iVar variants</span>
 </code></pre></div>
-<p><code>--dashboard</code> adds the dashboard described in <code>starter.yaml</code>: two cards and a scatter. Open the <strong>Project</strong> link the CLI printed:</p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop-cli/ep1_project.webp" data-desc-position="bottom"><img alt="Your project: one run, season_2007 (1), one data collection (2), and the dashboard from starter.yaml (3)" class="ws-shot" src="../../../images/tutorials/workshop-cli/ep1_project.webp"></a></p>
-<p>Then open the dashboard (3):</p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop-cli/ep1_dashboard.webp" data-desc-position="bottom"><img alt="The dashboard Penguin field survey: Birds measured 109 (4), mean body mass, flipper length against body mass" class="ws-shot" src="../../../images/tutorials/workshop-cli/ep1_dashboard.webp"></a></p>
+</li>
+<li>
+<p>Check the file. A dry run reads it and the folders where they are, and sends nothing:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>~/depictio-workshop
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="gp">$ </span>depictio<span class="w"> </span>ingest<span class="w"> </span>--project-config-path<span class="w"> </span>viralrecon-runs/project.yaml<span class="w"> </span>--update-config<span class="w"> </span>--dry-run
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="go">✓ Project configuration is valid (checked locally; a dry run does not contact the server)</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="go">…</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="go">✓ Dry run complete (7/7 steps): the configuration is valid, and nothing was changed.</span>
+</code></pre></div>
+</li>
+<li>
+<p>Refresh the project:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>depictio<span class="w"> </span>ingest<span class="w"> </span>--project-config-path<span class="w"> </span>viralrecon-runs/project.yaml<span class="w"> </span>--update-config
+</code></pre></div>
+<p><code>--update-config</code> is how you change a project that exists: it follows the file, every run is read again, and <strong>your dashboards stay as they are</strong>, edits included. Without it, the CLI refuses: <em>Project … already exists on this server. Ingest again with --update-config to refresh it in place.</em></p>
+</li>
+</ol>
+<p>Open the project in the browser: the description is on its page, and the dashboard of episode 1 is unchanged.</p>
 <div class="admonition challenge">
-<p class="admonition-title">Challenge 1.2: ingest it again</p>
-<p>Run the same <code>depictio ingest</code> command a second time, without <code>--dry-run</code>. What does the CLI answer? What has changed in your project?</p>
+<p class="admonition-title">Challenge: a typo</p>
+<p>In <code>project.yaml</code>, change <code>variants_long_table\.csv</code> to <code>variants_long_tables\.csv</code> (an added <em>s</em>) and run the dry run again. What changes? Put the file back.</p>
 <details class="solution">
 <summary>Solution</summary>
-<p>Nothing changes: the CLI stops before sending anything, with <em>Project 'yourname-penguins' already exists on this server. Ingest again with --update-config to refresh it in place, or with --attach-run to add the data locations this configuration lists as an additional run of that project.</em> A project is created once; the next lesson, A new season, uses these two options.</p>
+<p>The <code>variants</code> collection finds <strong>0</strong> files, and the dry run warns that a data collection would match no file, naming <code>variants</code>. It still ends with <em>Dry run complete</em>: read the counts and the warnings, not only the last line.</p>
 </details>
 </div>
 <div class="admonition keypoints">
 <p class="admonition-title">Key points</p>
 <ul>
-<li>A project file lists the <strong>runs</strong> (the folders under <code>locations</code>, relative to where you run the command) and the <strong>data collections</strong> (one table each, found by <code>pattern</code>).</li>
-<li><code>--dry-run</code> reads the file and the folders where they are and counts the files each table finds; it sends nothing. Read the counts before ingesting.</li>
-<li><code>depictio ingest</code> creates the project once: <code>--project</code> gives it your own name, <code>--dashboard</code> adds a dashboard from a YAML file. Running it again is refused.</li>
+<li>A project file lists the <strong>runs</strong> (the folders and the regular expression that picks them) and the <strong>data collections</strong> (one table each, found by <code>pattern</code>), then the <strong>links</strong>.</li>
+<li><code>--dry-run</code> reads the file and the folders where they are, and counts the files each table finds; read the counts before ingesting.</li>
+<li><code>--update-config</code> refreshes a project that exists and keeps its dashboards.</li>
 </ul>
 </div>
-<div class="ws-next">
-<p><a class="ws-go ws-ep2" href="../own-tables/"><span class="ws-k">Next episode</span><span class="ws-t">A new season</span></a></p>
+<div class="ws-next ws-pn">
+<p><a class="ws-prev ws-ep4" href="../going-further/"><span class="ws-k">Back to</span><span class="ws-t">Going further</span></a>
+<a class="ws-go ws-ep2" href="../own-tables/"><span class="ws-k">Next lesson</span><span class="ws-t">A new run</span></a></p>
 </div>
 
 

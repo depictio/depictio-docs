@@ -24,7 +24,7 @@ In public or demo mode, only admins can create projects.
 
 Drop files or whole folders, up to 50 MB each. Tables (CSV, TSV, Parquet, Feather), MultiQC reports, phylogenetic trees, GeoJSON maps and images are recognised.
 
-Nothing is uploaded. **Folder or bucket** takes an `s3://` location, or a folder on the server's disk (**Browse**, where the server allows it, as under `depictio local`). **One file URL** takes a single `https://` or `s3://` CSV, TSV, Parquet or Feather file, gzipped or not. See [Remote data](https://depictio.github.io/depictio-docs/latest/usage/projects/remote-data/#from-a-run-folder) for buckets and their keys.
+Nothing is uploaded from your computer, and the source is never moved or changed. Depictio still reads each table and stores a copy of it in its own storage, and the dashboards read that copy: a change at the source shows after the next ingestion. See [what is copied](https://depictio.github.io/depictio-docs/latest/usage/projects/remote-data/#what-is-copied-what-is-read-in-place). **Folder or bucket** takes an `s3://` location, or a folder on the server's disk (**Browse**, where the server allows it, as under `depictio local`). **One file URL** takes a single `https://` or `s3://` CSV, TSV, Parquet or Feather file, gzipped or not. See [Remote data](https://depictio.github.io/depictio-docs/latest/usage/projects/remote-data/#from-a-run-folder) for buckets and their keys.
 
 ### 3. Pick how Depictio reads it
 

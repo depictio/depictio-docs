@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Hands-on 2: duplicate the shared nf-core/ampliseq dashboard, edit your copy, add a figure and save. More component types and figures as code are in Bonus blocks.">
+        <meta name="description" content="Hands-on 2: duplicate the shared nf-core/ampliseq dashboard, edit your copy, add a figure and an advanced figure (a volcano plot), and save. More component types and figures as code are in Bonus blocks.">
       
       
       
@@ -3333,8 +3333,6 @@
       
         
       
-        
-      
     
     
     
@@ -3356,7 +3354,7 @@
               
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 5a3.5 3.5 0 0 0-3.5 3.5A3.5 3.5 0 0 0 12 12a3.5 3.5 0 0 0 3.5-3.5A3.5 3.5 0 0 0 12 5m0 2a1.5 1.5 0 0 1 1.5 1.5A1.5 1.5 0 0 1 12 10a1.5 1.5 0 0 1-1.5-1.5A1.5 1.5 0 0 1 12 7M5.5 8A2.5 2.5 0 0 0 3 10.5c0 .94.53 1.75 1.29 2.18.36.2.77.32 1.21.32s.85-.12 1.21-.32c.37-.21.68-.51.91-.87A5.42 5.42 0 0 1 6.5 8.5v-.28c-.3-.14-.64-.22-1-.22m13 0c-.36 0-.7.08-1 .22v.28c0 1.2-.39 2.36-1.12 3.31.12.19.25.34.4.49a2.482 2.482 0 0 0 1.72.7c.44 0 .85-.12 1.21-.32.76-.43 1.29-1.24 1.29-2.18A2.5 2.5 0 0 0 18.5 8M12 14c-2.34 0-7 1.17-7 3.5V19h14v-1.5c0-2.33-4.66-3.5-7-3.5m-7.29.55C2.78 14.78 0 15.76 0 17.5V19h3v-1.93c0-1.01.69-1.85 1.71-2.52m14.58 0c1.02.67 1.71 1.51 1.71 2.52V19h3v-1.5c0-1.74-2.78-2.72-4.71-2.95M12 16c1.53 0 3.24.5 4.23 1H7.77c.99-.5 2.7-1 4.23-1"></path></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"></path></svg>
   
   <span class="md-ellipsis">
     
@@ -3549,15 +3547,26 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#step-4-save" class="md-nav__link">
+  <a href="#add-an-advanced-figure" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 4: save
+        Step 4: add an advanced figure
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Step 4: save">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-save" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: save
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 5: save">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -3587,39 +3596,6 @@
     <span class="md-ellipsis">
       
         3. A card with several numbers
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#4-an-advanced-figure" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. An advanced figure
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#a-richer-figure" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        A richer figure
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#read-it-as-code" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Read it as code
       
     </span>
   </a>
@@ -3752,34 +3728,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../facilitators/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Instructor notes
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3799,8 +3747,6 @@
       
         
           
-        
-      
         
       
         
@@ -3834,12 +3780,12 @@
               
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 19V7H4v12zm0-16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-7 14v-2h5v2zm-3.42-4L5.57 9H8.4l3.3 3.3c.39.39.39 1.03 0 1.42L8.42 17H5.59z"></path></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m13.78 15.3 6 6 2.11-2.16-6-6zm3.72-5.2c-.39 0-.81-.05-1.14-.19L4.97 21.25l-2.11-2.11 7.41-7.4L8.5 9.96l-.72.7-1.45-1.41v2.86l-.7.7-3.52-3.56.7-.7h2.81l-1.4-1.41 3.56-3.56a2.976 2.976 0 0 1 4.22 0L9.89 5.74l1.41 1.4-.71.71 1.79 1.78 1.82-1.88c-.14-.33-.2-.75-.2-1.12a3.49 3.49 0 0 1 3.5-3.52c.59 0 1.11.14 1.58.42L16.41 6.2l1.5 1.5 2.67-2.67c.28.47.42.97.42 1.6 0 1.92-1.55 3.47-3.5 3.47"></path></svg>
   
   <span class="md-ellipsis">
     
   
-    Depictio from the command line
+    Depictio: build and share
   
 
     
@@ -3861,7 +3807,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Depictio from the command line
+    Depictio: build and share
   
 
           </label>
@@ -3911,7 +3857,7 @@
   <span class="md-ellipsis">
     
   
-    1. Your own tables, no template
+    1. A project without a template
   
 
     
@@ -3939,7 +3885,7 @@
   <span class="md-ellipsis">
     
   
-    2. An nf-core run from the terminal
+    2. An nf-core run with its template
   
 
     
@@ -3987,68 +3933,6 @@
   
   
   
-    
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4_3_6">
-        
-          
-          <label class="md-nav__link" for="__nav_4_4_3_6" id="__nav_4_4_3_6_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Going further
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_4_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_4_3_6">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Going further
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix="">
-            
-              
-                
-  
-  
-  
-  
     <li class="md-nav__item">
       <a href="../../workshop-cli/going-further/" class="md-nav__link">
         
@@ -4058,126 +3942,6 @@
     
   
     Going further
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../workshop-cli/first-project/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    A project file by hand
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../workshop-cli/own-tables/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    A new season
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../workshop-cli/dashboard-as-code/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    A dashboard as code
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../workshop-cli/facilitators/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Instructor notes
   
 
     
@@ -8317,15 +8081,26 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#step-4-save" class="md-nav__link">
+  <a href="#add-an-advanced-figure" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 4: save
+        Step 4: add an advanced figure
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Step 4: save">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-save" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: save
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 5: save">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -8361,39 +8136,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#4-an-advanced-figure" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. An advanced figure
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#a-richer-figure" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        A richer figure
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#read-it-as-code" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Read it as code
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -8421,7 +8163,7 @@
 
 <h1 id="2-make-your-own-copy-and-edit-it">2. Make your own copy and edit it<a class="headerlink" href="#2-make-your-own-copy-and-edit-it" title="Permanent link">¶</a></h1>
 <div class="ws-strip">
-<p><a class="ws-ep0" href="../get-started/"><strong>0</strong> Setup</a> <a class="ws-ep1" href="../view/"><strong>1</strong> Read</a> <a class="ws-ep2 ws-here" href="./"><strong>2</strong> Edit</a> <a class="ws-ep3" href="../from-nf-core-run/"><strong>3</strong> From a run</a> <a class="ws-ep6" href="../showcases/"><strong>4</strong> Showcases</a> <a class="ws-ep4" href="../from-a-file/"><strong>+</strong> From files</a></p>
+<p><a class="ws-ep0" href="../get-started/"><strong>0</strong> Setup</a> <a class="ws-ep1" href="../view/"><strong>1</strong> Read</a> <a class="ws-ep2 ws-here" href="./"><strong>2</strong> Edit</a> <a class="ws-ep3" href="../from-nf-core-run/"><strong>3</strong> Create</a> <a class="ws-ep6" href="../showcases/"><strong>4</strong> Showcases</a> <a class="ws-ep4" href="../from-a-file/"><strong>+</strong> From files</a></p>
 </div>
 <div class="ws-meta ws-ep2">
 <p><span class="ws-chip" markdown="span"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"></path></svg></span> <strong>Designer</strong></span> <span class="ws-chip" markdown="span"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.59 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4m6 14c0 .5-2.13 2-6 2s-6-1.5-6-2v-2.23c1.61.78 3.72 1.23 6 1.23s4.39-.45 6-1.23zm0-4.55c-1.3.95-3.58 1.55-6 1.55s-4.7-.6-6-1.55V9.64c1.47.83 3.61 1.36 6 1.36s4.53-.53 6-1.36zM12 9C8.13 9 6 7.5 6 7s2.13-2 6-2 6 1.5 6 2-2.13 2-6 2"></path></svg></span> <strong>Your copy of nf-core/ampliseq</strong></span> <span class="ws-chip" markdown="span"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20a7 7 0 0 1-7-7 7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7m7.03-12.61 1.42-1.42c-.45-.51-.9-.97-1.41-1.41L17.62 6c-1.55-1.26-3.5-2-5.62-2a9 9 0 0 0-9 9 9 9 0 0 0 9 9c5 0 9-4.03 9-9 0-2.12-.74-4.07-1.97-5.61M11 14h2V8h-2m4-7H9v2h6z"></path></svg></span> <strong>Hands-on 2 · 10 min</strong></span> <span class="ws-chip" markdown="span"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.36 6 .4 2H18v6h-3.36l-.4-2H7V6zM14 4H5v17h2v-7h5.6l.4 2h7V6h-5.6"></path></svg></span> <strong>After episode 1</strong></span></p>
@@ -8432,11 +8174,13 @@
 <ul>
 <li>Can I change a dashboard someone shared with me?</li>
 <li>How do I add a figure, and keep it?</li>
+<li>What is an advanced figure, and how is it different from a figure?</li>
 </ul>
 <p><strong>Objectives</strong></p>
 <ul>
 <li>Duplicate a dashboard into a copy of your own.</li>
 <li>Open your copy in <strong>Edit</strong> mode and add a figure.</li>
+<li>Add an advanced figure: a volcano plot, with its own controls.</li>
 <li>Save it.</li>
 </ul>
 </div>
@@ -8448,23 +8192,36 @@
 </ol>
 <p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop/ep1_basics_dash_actions.webp" data-desc-position="bottom"><img alt="The Dashboard actions menu of a dashboard: Open, Duplicate and Export JSON" class="ws-shot" src="../../../images/tutorials/workshop/ep1_basics_dash_actions.webp"></a></p>
 <h2 id="step-2-open-it-in-edit-mode"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"></path></svg></span> Step 2: open it in Edit mode<a class="headerlink" href="#step-2-open-it-in-edit-mode" title="Permanent link">¶</a></h2>
-<p>Open your copy and click <strong>Edit</strong>, the pencil icon in the bottom toolbar.</p>
+<p>Open your copy and click <strong>Edit</strong>, the pencil icon in the bottom toolbar. Then open the tab <strong>Alpha Diversity</strong> in the left panel. Scroll down to the section <strong>Group comparison</strong>: it has one figure, <em>Shannon diversity per group</em>. You add a figure that puts two indices side by side: the number of ASVs and Shannon, one dot per sample.</p>
 <p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop/diagrams/your-copy_light.png#only-light" data-desc-position="bottom" data-gallery="light"><img alt="On Dashboards, the ⋮ menu of the shared dashboard, Duplicate; the copy is yours: open it and click the pencil to edit" class="ws-diagram" src="../../../images/tutorials/workshop/diagrams/your-copy_light.png#only-light"></a>
 <a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop/diagrams/your-copy_dark.png#only-dark" data-desc-position="bottom" data-gallery="dark"><img alt="On Dashboards, the ⋮ menu of the shared dashboard, Duplicate; the copy is yours: open it and click the pencil to edit" class="ws-diagram" src="../../../images/tutorials/workshop/diagrams/your-copy_dark.png#only-dark"></a></p>
 <h2 id="add-a-figure"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 2h2v18h18v2H2zm7 8a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3m4-8a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3m5 10a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3"></path></svg></span> Step 3: add a figure<a class="headerlink" href="#add-a-figure" title="Permanent link">¶</a></h2>
 <ol>
 <li>Click <strong>+</strong> in the bottom toolbar, then <strong>Component</strong>, <strong>New component</strong> and <strong>Figure</strong>.</li>
-<li>Pick the data collection <strong>ancombc_results</strong>, the differential abundance results, then <strong>Next Step</strong>.</li>
-<li>Set <strong>X axis</strong> to <code>lfc</code>, <strong>Y axis</strong> to <code>neg_log10_qval</code> and <strong>Color by</strong> to <code>contrast</code>, then <strong>Create component</strong>.</li>
-<li>The figure lands on the tab you are on: scroll to find it.</li>
+<li>Pick the data collection <strong>alpha_diversity_multi_canonical</strong>, then <strong>Next Step</strong>. It has one row per sample: its habitat and four diversity indices, among them <code>observed_features</code>, the number of ASVs found in the sample, and <code>shannon</code>.</li>
+<li>Keep <strong>Scatter Plot</strong>. Set <strong>X axis</strong> to <code>observed_features</code>, <strong>Y axis</strong> to <code>shannon</code> and <strong>Color by</strong> to <code>habitat</code>.</li>
+<li>Open <strong>Styling &amp; Layout</strong> and set <strong>Hover title</strong> to <code>sample_id</code>: pointing at a dot will name the sample.</li>
+<li>Open <strong>Placement</strong> and pick the <strong>Section</strong> <code>Group comparison</code>. Then click <strong>Create component</strong>: the figure lands in that section, under <em>Shannon diversity per group</em>.</li>
 </ol>
-<p>Prefer code? Edit your figure and switch to <strong>Code Mode</strong>: Depictio wrote the same figure as one line of Python. See the Bonus at the end.</p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop/hands_figure.webp" data-desc-position="bottom"><img alt="Adding a figure in edit mode" class="ws-shot" src="../../../images/tutorials/workshop/hands_figure.webp"></a></p>
-<h2 id="step-4-save"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V7zm2 16H5V5h11.17L19 7.83zm-7-7c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3M6 6h9v4H6z"></path></svg></span> Step 4: save<a class="headerlink" href="#step-4-save" title="Permanent link">¶</a></h2>
+<p>Time left? Open <strong>Scatter Plot Options</strong> and set <strong>Marginal X</strong> to <code>box</code>: above the plot, one small box per habitat sums up its ASVs.</p>
+<p>Prefer code? Edit your figure and switch to <strong>Code Mode</strong>: Depictio wrote the same figure as one line of Python, <code>px.scatter(df, x="observed_features", y="shannon", color="habitat", hover_name="sample_id", marginal_x="box")</code>. See the Bonus at the end.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop/hands_figure.webp" data-desc-position="bottom"><img alt="The figure builder: Scatter Plot, X observed_features, Y shannon, Color by habitat, Hover title sample_id; the preview shows three dots per habitat and, above, one box per habitat (Marginal X, optional)" class="ws-shot" src="../../../images/tutorials/workshop/hands_figure.webp"></a></p>
+<h2 id="add-an-advanced-figure"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1c0-.21-.07-.41-.18-.57L13 8.35V4h-2v4.35L5.18 18.43c-.11.16-.18.36-.18.57m1 3a3 3 0 0 1-3-3c0-.6.18-1.16.5-1.63L9 7.81V6a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1v1.81l5.5 9.56c.32.47.5 1.03.5 1.63a3 3 0 0 1-3 3zm7-6 1.34-1.34L16.27 18H7.73l2.66-4.61zm-.5-4a.5.5 0 0 1 .5.5.5.5 0 0 1-.5.5.5.5 0 0 1-.5-.5.5.5 0 0 1 .5-.5"></path></svg></span> Step 4: add an advanced figure<a class="headerlink" href="#add-an-advanced-figure" title="Permanent link">¶</a></h2>
+<p>A <strong>figure</strong> is yours to draw: you pick the type and the columns. An <strong>advanced figure</strong> is a ready-made analysis plot for a type of result, such as a volcano plot: you say which column plays which role, and Depictio draws it, with <strong>controls</strong> of its own. Depictio ranks the kinds by how well they fit your data collection.</p>
+<ol>
+<li>In the left panel, open the tab <strong>Differential Abundance</strong>. Click <strong>+</strong> in the bottom toolbar, then <strong>Component</strong>, <strong>New component</strong> and <strong>Advanced viz</strong>.</li>
+<li>Pick the data collection <strong>ancombc_results</strong>, then <strong>Next Step</strong>. It has one row per taxon and contrast: the log fold change <code>lfc</code> and the q-value <code>q_val</code> of ANCOM-BC.</li>
+<li>Under <strong>Recommended for this data collection</strong> you see <strong>Differential-abundance bars (tool)</strong>, <strong>Volcano plot</strong>, <strong>Parallel coordinates</strong> and <strong>Scatter (X/Y)</strong>. <strong>Other visualisations</strong> has 45 more kinds. Click <strong>Volcano plot</strong>.</li>
+<li>Under <strong>Column bindings</strong>, the three required roles are already filled: <code>feature_id</code> is <code>id</code>, <code>effect_size</code> is <code>lfc</code> and <code>significance</code> is <code>q_val</code>. The optional roles are <code>label</code>, <code>category</code>, <code>p_value</code> and <code>avg_log_intensity</code>: leave them empty. Click <strong>Create component</strong>.</li>
+</ol>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop/ep2_bonus_advviz_kinds.webp" data-desc-position="bottom"><img alt="The Advanced viz step: the four recommended kinds for ancombc_results, Volcano plot among them" class="ws-shot" src="../../../images/tutorials/workshop/ep2_bonus_advviz_kinds.webp"></a></p>
+<p>The volcano plot counts the taxa that go up (UP: 54), go down (DN: 43) or do not change (NS: 80), and draws the labels of the strongest ones. On the dashboard, the <strong>Controls</strong> panel on its right sets the thresholds: <strong>p / padj</strong> (0.05) and <strong>|effect|</strong> (1). Move one and the counts follow.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop/ep2_bonus_advviz_volcano.webp" data-desc-position="bottom"><img alt="The volcano plot on the dashboard: 177 rows, UP 54, DN 43, NS 80, the labelled taxa and the Controls panel with the thresholds" class="ws-shot" src="../../../images/tutorials/workshop/ep2_bonus_advviz_volcano.webp"></a></p>
+<h2 id="step-5-save"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V7zm2 16H5V5h11.17L19 7.83zm-7-7c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3M6 6h9v4H6z"></path></svg></span> Step 5: save<a class="headerlink" href="#step-5-save" title="Permanent link">¶</a></h2>
 <p>Click <strong>Save</strong> in the bottom toolbar. Every save is kept as a version of your dashboard; you go back to one on Day 2.</p>
 <div class="admonition question">
 <p class="admonition-title">Check your understanding</p>
-<p>Who owns <strong>nf-core/ampliseq (copy)</strong>, and what happened to the shared <strong>nf-core/ampliseq</strong> when you added a figure? Did you change the data?</p>
+<p>Who owns <strong>nf-core/ampliseq (copy)</strong>, and what happened to the shared <strong>nf-core/ampliseq</strong> when you added your figures? Did you change the data?</p>
 <details class="solution">
 <summary>Answer</summary>
 <p>You own the copy, and only you can edit it. The shared dashboard is as it was, and so is the data: a designer changes a dashboard, never the data.</p>
@@ -8472,10 +8229,18 @@
 </div>
 <div class="admonition challenge">
 <p class="admonition-title">Challenge: read your figure</p>
-<p>What does each point stand for, and where are the taxa that differ the most?</p>
+<p>Point at the dot at the top right: which sample is it, and from which habitat? Which habitat has the most ASVs and the highest Shannon, and which the fewest? Do the two indices agree?</p>
 <details class="solution">
 <summary>Solution</summary>
-<p>One point per phylum and contrast, each habitat against groundwater. The phyla that differ the most are high (small q-value) and far from 0 on x (large log fold change). This is a volcano plot: the Differential Abundance tab draws the same data.</p>
+<p>The top-right dot is <strong>SRR10070150</strong>, a Sediment sample: 1,207 ASVs and a Shannon of 9.42. Sediment is highest on both axes, Groundwater lowest on both (about 260 ASVs, Shannon below 6); Riverwater and Soil sit between. The two indices agree here, but they do not measure the same thing: <code>observed_features</code> counts the ASVs, Shannon also weighs how evenly the reads spread over them.</p>
+</details>
+</div>
+<div class="admonition challenge">
+<p class="admonition-title">Challenge: read your volcano</p>
+<p>In the <strong>Controls</strong> panel, raise <strong>|effect|</strong> from 1 to 2. How do UP, DN and NS change, and what stays the same?</p>
+<details class="solution">
+<summary>Solution</summary>
+<p>UP and DN fall and NS rises: a taxon must now change twice as much to count. The total stays 177, one dot per taxon. The thresholds only change how the dots are counted and coloured, never the data. Put <strong>|effect|</strong> back to 1 to find 54, 43 and 80.</p>
 </details>
 </div>
 <div class="admonition keypoints">
@@ -8483,13 +8248,14 @@
 <ul>
 <li>Duplicate a shared dashboard to change it: the copy is yours, the original stays as it was.</li>
 <li>A figure is a data collection plus a few choices (x, y, colour); Code mode gives the same in Python.</li>
+<li>An advanced figure is a ready-made analysis plot (volcano, heatmap, Manhattan...): you bind columns to roles, and its controls set thresholds on the dashboard.</li>
 <li>Annotations, versions and <strong>Export</strong> (a dashboard as one HTML file that opens without a server) are on Day 2.</li>
 </ul>
 </div>
 <details class="note">
 <summary>Bonus · More component types</summary>
-<p><strong>Goal:</strong> add a table, two kinds of MultiQC plot, a card with several numbers and an advanced figure to your copy. Each one starts the same way: click <strong>+</strong>, then <strong>Component</strong>, then <strong>New component</strong>. Click the type you want: the page moves on to <strong>Data Source</strong>. Pick the data collection and click <strong>Next Step</strong>, then design the component and click <strong>Create component</strong>. The new component lands on the tab you are on: scroll to find it.</p>
-<p>The list has ten types: <strong>Figure</strong>, <strong>Card</strong>, <strong>Interactive</strong> (filters), <strong>Table</strong>, <strong>MultiQC</strong>, <strong>Image</strong>, <strong>Map</strong>, <strong>Genome browser</strong>, <strong>Text</strong> (a heading or a note) and <strong>Advanced viz</strong>.</p>
+<p><strong>Goal:</strong> add a table, two kinds of MultiQC plot and a card with several numbers to your copy. Each one starts the same way: click <strong>+</strong>, then <strong>Component</strong>, then <strong>New component</strong>. Click the type you want: the page moves on to <strong>Data Source</strong>. Pick the data collection and click <strong>Next Step</strong>, then design the component and click <strong>Create component</strong>. The new component lands on the tab you are on: scroll to find it.</p>
+<p>The list has ten types: <strong>Figure</strong>, <strong>Card</strong>, <strong>Interactive</strong> (filters), <strong>Table</strong>, <strong>MultiQC</strong>, <strong>Image</strong>, <strong>Map</strong>, <strong>Genome browser</strong>, <strong>Text</strong> (a heading or a note) and <strong>Advanced viz</strong>, which you used in Step 4.</p>
 <h3 id="1-a-table"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2m0 4v4h6V8zm8 0v4h6V8zm-8 6v4h6v-4zm8 0v4h6v-4z"></path></svg></span> 1. A table<a class="headerlink" href="#1-a-table" title="Permanent link">¶</a></h3>
 <ol>
 <li>Click <strong>Table</strong>, pick the data collection <code>read_tracking</code> (the reads kept at each step, one row per sample), then <strong>Next Step</strong>.</li>
@@ -8529,68 +8295,59 @@
 <li><strong>Link &amp; help</strong>: <strong>Link to a tab</strong> makes the card open that tab when you click it.</li>
 <li><strong>Colours &amp; icon</strong>: background, title colour, icon and title size.</li>
 </ul>
-<h3 id="4-an-advanced-figure"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1c0-.21-.07-.41-.18-.57L13 8.35V4h-2v4.35L5.18 18.43c-.11.16-.18.36-.18.57m1 3a3 3 0 0 1-3-3c0-.6.18-1.16.5-1.63L9 7.81V6a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1v1.81l5.5 9.56c.32.47.5 1.03.5 1.63a3 3 0 0 1-3 3zm7-6 1.34-1.34L16.27 18H7.73l2.66-4.61zm-.5-4a.5.5 0 0 1 .5.5.5.5 0 0 1-.5.5.5.5 0 0 1-.5-.5.5.5 0 0 1 .5-.5"></path></svg></span> 4. An advanced figure<a class="headerlink" href="#4-an-advanced-figure" title="Permanent link">¶</a></h3>
-<p><strong>Advanced viz</strong> holds ready-made figures for a type of result, such as a volcano plot. Depictio ranks them by how well they fit your data collection.</p>
+</details>
+<details class="note">
+<summary>Bonus · More from the figure builder</summary>
+<p><strong>Goal:</strong> dress up your figure with options of the builder. Edit your figure and stay in <strong>UI Mode</strong>.</p>
 <ol>
-<li>Click <strong>Advanced viz</strong>, pick the data collection <code>ancombc_results</code>, then <strong>Next Step</strong>.</li>
-<li>Under <strong>Recommended for this data collection</strong> you see <strong>Differential-abundance bars (tool)</strong>, <strong>Volcano plot</strong>, <strong>Parallel coordinates</strong> and <strong>Scatter (X/Y)</strong>. <strong>Other visualisations</strong> has 45 more kinds. Click <strong>Volcano plot</strong>.</li>
-<li>Under <strong>Column bindings</strong>, the three required roles are already filled: <code>feature_id</code> is <code>id</code>, <code>effect_size</code> is <code>lfc</code> and <code>significance</code> is <code>q_val</code>. The optional roles are <code>label</code>, <code>category</code>, <code>p_value</code> and <code>avg_log_intensity</code>: leave them empty.</li>
-<li>Click <strong>Create component</strong>.</li>
+<li><strong>Styling &amp; Layout</strong> › <strong>Axis labels (JSON)</strong>: <code>{"observed_features": "ASVs per sample", "shannon": "Shannon diversity"}</code>. The axes get readable names.</li>
+<li><strong>Styling &amp; Layout</strong> › <strong>Color map (JSON)</strong>: one colour per habitat, for example <code>{"Groundwater": "#1c7ed6", "Riverwater": "#15aabf", "Sediment": "#a0522d", "Soil": "#2f9e44"}</code>. Write the habitat names exactly as in the legend.</li>
+<li><strong>Scatter Plot Options</strong> › <strong>Size by</strong>: <code>faith_pd</code>, the phylogenetic diversity. Bigger dots, more distinct lineages.</li>
+<li><strong>Scatter Plot Options</strong> › <strong>Marginal Y</strong>: <code>rug</code>, one tick per sample along the Shannon axis. <strong>Marginal X</strong> also offers <code>histogram</code>, <code>rug</code> and <code>violin</code>.</li>
 </ol>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop/ep2_bonus_advviz_kinds.webp" data-desc-position="bottom"><img alt="The Advanced viz step: the four recommended kinds for ancombc_results, Volcano plot among them" class="ws-shot" src="../../../images/tutorials/workshop/ep2_bonus_advviz_kinds.webp"></a></p>
-<p>The volcano plot counts the taxa that go up (UP: 54), go down (DN: 43) or do not change (NS: 80), and draws the labels of the strongest ones. On the dashboard, the <strong>Controls</strong> panel on its right sets the thresholds: <strong>p / padj</strong> (0.05) and <strong>|effect|</strong> (1).</p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop/ep2_bonus_advviz_volcano.webp" data-desc-position="bottom"><img alt="The volcano plot on the dashboard: 177 rows, UP 54, DN 43, NS 80, the labelled taxa and the Controls panel with the thresholds" class="ws-shot" src="../../../images/tutorials/workshop/ep2_bonus_advviz_volcano.webp"></a></p>
-<p>Click <strong>Save</strong> to keep your new components.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop/ep2_bonus_marginals.webp" data-desc-position="bottom"><img alt="The figure with axis labels, one colour per habitat, dots sized by faith_pd, boxes above, and the tooltip of SRR10070150: Sediment, 1207 ASVs, Shannon 9.42" class="ws-shot" src="../../../images/tutorials/workshop/ep2_bonus_marginals.webp"></a></p>
+<p>Click <strong>Save</strong> to keep it.</p>
 </details>
 <details class="note">
 <summary>Bonus · The same figure as code (Python, optional)</summary>
-<p><strong>Goal:</strong> build a richer figure with clicks, then read it as one call of Plotly Express.</p>
-<h3 id="a-richer-figure"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 2h2v18h18v2H2zm7 8a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3m4-8a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3m5 10a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3"></path></svg></span> A richer figure<a class="headerlink" href="#a-richer-figure" title="Permanent link">¶</a></h3>
-<ol>
-<li>Click <strong>+</strong>, <strong>Component</strong>, <strong>New component</strong> and <strong>Figure</strong>. Pick <code>ancombc_results</code>, then <strong>Next Step</strong>.</li>
-<li>Set <strong>X axis</strong> to <code>lfc</code>, <strong>Y axis</strong> to <code>neg_log10_qval</code> and <strong>Color by</strong> to <code>contrast</code>. Stay in <strong>UI Mode</strong>.</li>
-<li>Open <strong>Styling &amp; Layout</strong>. Set <strong>Hover title</strong> to <code>Phylum</code>. In <strong>Hover fields</strong>, pick <code>q_val</code> and <code>Kingdom</code>.</li>
-<li>Open <strong>Advanced Options</strong>. Set <strong>Facet columns by</strong> to <code>contrast</code>.</li>
-<li>Open <strong>Scatter Plot Options</strong>. Set <strong>Size by</strong> to <code>se</code> (the standard error of the log fold change).</li>
-</ol>
-<p>You get one panel per contrast, and a bigger dot where the estimate is less sure. Point at a dot: the tooltip shows the phylum, then <code>contrast</code>, <code>lfc</code>, <code>neg_log10_qval</code>, <code>se</code>, <code>q_val</code> and <code>Kingdom</code>.</p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop/ep2_bonus_code_result.webp" data-desc-position="bottom"><img alt="The figure in three panels, one per contrast, with dots sized by se and a tooltip on a dot: the phylum Bdellovibrionota_B and its values" class="ws-shot" src="../../../images/tutorials/workshop/ep2_bonus_code_result.webp"></a></p>
-<h3 id="read-it-as-code"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8 3a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2H3v2h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h2v-2H8v-5a2 2 0 0 0-2-2 2 2 0 0 0 2-2V5h2V3m6 0a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1v2h-1a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-2v-2h2v-5a2 2 0 0 1 2-2 2 2 0 0 1-2-2V5h-2V3z"></path></svg></span> Read it as code<a class="headerlink" href="#read-it-as-code" title="Permanent link">¶</a></h3>
+<p><strong>Goal:</strong> read the figure of Step 3 as one call of Plotly Express.</p>
 <ol>
 <li>
-<p>Above the form, click <strong>Code Mode</strong>. Depictio wrote your settings as Python:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">fig</span> <span class="o">=</span> <span class="n">px</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">"lfc"</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">"neg_log10_qval"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"contrast"</span><span class="p">,</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>                 <span class="n">hover_name</span><span class="o">=</span><span class="s2">"Phylum"</span><span class="p">,</span> <span class="n">hover_data</span><span class="o">=</span><span class="p">[</span><span class="s2">"q_val"</span><span class="p">,</span> <span class="s2">"Kingdom"</span><span class="p">],</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>                 <span class="n">facet_col</span><span class="o">=</span><span class="s2">"contrast"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"se"</span><span class="p">)</span>
+<p>Build the figure of Step 3 again, up to the optional <strong>Marginal X</strong> setting, but do not click <strong>Create component</strong>. Above the form, click <strong>Code Mode</strong>. Depictio wrote your settings as Python:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">fig</span> <span class="o">=</span> <span class="n">px</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">"observed_features"</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">"shannon"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"habitat"</span><span class="p">,</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>                 <span class="n">hover_name</span><span class="o">=</span><span class="s2">"sample_id"</span><span class="p">,</span> <span class="n">marginal_x</span><span class="o">=</span><span class="s2">"box"</span><span class="p">)</span>
 </code></pre></div>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop/ep2_bonus_code_editor.webp" data-desc-position="bottom"><img alt="Code Mode with the figure written as one px.scatter call" class="ws-shot" src="../../../images/tutorials/workshop/ep2_bonus_code_editor.webp"></a></p>
 </li>
 <li>
-<p>Read it. <code>px.scatter</code> draws the dots, and <code>df</code> is your data collection. <strong>Hover title</strong> became <code>hover_name</code>, <strong>Hover fields</strong> became <code>hover_data</code>, <strong>Facet columns by</strong> became <code>facet_col</code> and <strong>Size by</strong> became <code>size</code>.</p>
+<p>Read it. <code>px.scatter</code> draws the dots, and <code>df</code> is your data collection. <strong>X axis</strong> became <code>x</code>, <strong>Y axis</strong> <code>y</code>, <strong>Color by</strong> <code>color</code>, <strong>Hover title</strong> <code>hover_name</code> and <strong>Marginal X</strong> <code>marginal_x</code>.</p>
 </li>
 <li>
-<p>Click <strong>Execute Code</strong> to run it. Code runs on the server, and only for <strong>editors</strong> of the project. If you are a viewer, you see this message instead, and your UI Mode figure is not affected:</p>
+<p>Click <strong>Execute Code</strong>: the figure is the one you built with clicks.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop/ep2_bonus_code_same.webp" data-desc-position="bottom"><img alt="Code Mode: the figure of Step 3 written as one px.scatter call, and the same figure on the right" class="ws-shot" src="../../../images/tutorials/workshop/ep2_bonus_code_same.webp"></a></p>
+</li>
+<li>
+<p>Code runs on the server, and only for <strong>editors</strong> of the project. If you are a viewer, you see this message instead, and your UI Mode figure is not affected:</p>
 <p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop/ep2_bonus_code_error.webp" data-desc-position="bottom"><img alt="Execute Code as a viewer: Running figure code requires editor rights on this project" class="ws-shot" src="../../../images/tutorials/workshop/ep2_bonus_code_error.webp"></a></p>
 </li>
 </ol>
 <p><strong>Good to know:</strong> Depictio writes the code the first time you open <strong>Code Mode</strong> on a figure. Set the options first, then switch. A later change in <strong>UI Mode</strong> does not rewrite code you already have.</p>
 <div class="admonition challenge">
 <p class="admonition-title">Challenge (optional): two more arguments</p>
-<p>Make a new figure with <code>lfc</code>, <code>neg_log10_qval</code> and <code>contrast</code> like above. In <strong>Styling &amp; Layout</strong>, write a <strong>Title</strong> and set an <strong>Opacity</strong> of 0.6, then open <strong>Code Mode</strong>. Which two arguments did Depictio add?</p>
+<p>Make a new figure with <code>observed_features</code>, <code>shannon</code> and <code>habitat</code>. In <strong>Styling &amp; Layout</strong>, write a <strong>Title</strong> and set an <strong>Opacity</strong> of 0.6, then open <strong>Code Mode</strong>. Which two arguments did Depictio add?</p>
 <details class="solution">
 <summary>Solution</summary>
 <p><code>title</code> and <code>opacity</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">fig</span> <span class="o">=</span> <span class="n">px</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">"lfc"</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">"neg_log10_qval"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"contrast"</span><span class="p">,</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>                 <span class="n">title</span><span class="o">=</span><span class="s2">"Differential abundance by habitat"</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">fig</span> <span class="o">=</span> <span class="n">px</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">"observed_features"</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">"shannon"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"habitat"</span><span class="p">,</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>                 <span class="n">title</span><span class="o">=</span><span class="s2">"Diversity by habitat"</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
 </code></pre></div>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop/ep2_bonus_code_chal_code.webp" data-desc-position="bottom"><img alt="Code Mode with title and opacity added to the px.scatter call" class="ws-shot" src="../../../images/tutorials/workshop/ep2_bonus_code_chal_code.webp"></a></p>
-<p>The figure has a heading, and the dots are a little see-through where they overlap:</p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop/ep2_bonus_code_chal_result.webp" data-desc-position="bottom"><img alt="The figure with the title Differential abundance by habitat and see-through dots" class="ws-shot" src="../../../images/tutorials/workshop/ep2_bonus_code_chal_result.webp"></a></p>
+<p>The figure has a heading, and the dots are a little see-through:</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../images/tutorials/workshop/ep2_bonus_code_chal.webp" data-desc-position="bottom"><img alt="Code Mode with title and opacity added to the px.scatter call, and the figure with its title" class="ws-shot" src="../../../images/tutorials/workshop/ep2_bonus_code_chal.webp"></a></p>
 </details>
 </div>
 </details>
-<div class="ws-next">
-<p><a class="ws-go ws-ep3" href="../from-nf-core-run/"><span class="ws-k">Next episode</span><span class="ws-t">3. Create a project from an nf-core run</span></a></p>
+<div class="ws-next ws-pn">
+<p><a class="ws-prev ws-ep1" href="../view/"><span class="ws-k">Previous</span><span class="ws-t">1. Read a shared dashboard</span></a>
+<a class="ws-go ws-ep3" href="../from-nf-core-run/"><span class="ws-k">Next episode</span><span class="ws-t">3. Create a project from an nf-core run</span></a></p>
 </div>
 
 
