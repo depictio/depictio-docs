@@ -1,6 +1,6 @@
 ---
 title: "1. Read a shared dashboard"
-description: "Hands-on 1: open the Guide, filter a dashboard on a habitat, read the filtered values and check the run in MultiQC, then compare two groups of samples. Two Bonus exercises and a Going further list follow."
+description: "Hands-on 1: open the Guide, filter a dashboard on a habitat, read the filtered values and check the run in MultiQC, then compare two groups of samples. A Going further list follows."
 glightbox: true
 ---
 
@@ -14,6 +14,11 @@ glightbox: true
 <span class="ws-chip" markdown="span">:material-account-eye-outline: **Reader**</span> <span class="ws-chip" markdown="span">:material-database-outline: **nf-core/ampliseq**</span> <span class="ws-chip" markdown="span">:material-timer-outline: **Hands-on 1 · 10 min**</span> <span class="ws-chip" markdown="span">:material-flag-outline: **After episode 0**</span>
 </div>
 
+!!! callout "You are a reader"
+    - You open a dashboard shared with you, or a public one, as a collaborator, a PI, a reviewer or a public visitor would after it is published.
+    - nf-core/ampliseq ran on 12 samples from 4 habitats, and the dashboard is shared with you.
+    - You change nothing in the project: filters and groups stay with you.
+
 !!! overview "Overview"
     **Questions**
 
@@ -24,11 +29,10 @@ glightbox: true
     **Objectives**
 
     - Open the Guide of a dashboard and use its **Show me** buttons.
-    - Filter the dashboard on a habitat.
     - Read the filtered values, and find a MultiQC value with the dashboard search.
     - Optional: save two groups in **Analysis** mode and compare them.
 
-Open **nf-core/ampliseq** from **Dashboards**. You are a **reader**: you cannot change the dashboard or its data, and what you do changes only your own view.
+Open **nf-core/ampliseq** from **Dashboards**.
 
 ## :material-book-open-variant: Hands-on 1 · Step 1: open the Guide { #guide }
 
@@ -43,7 +47,7 @@ Every dashboard comes with a **Guide**: one page that explains how to move aroun
 ## :material-filter-variant: Step 2: filter the samples { #filter }
 
 1. Click **Filters** in the left sidebar. The panel is the same on every tab: **Sample filters**, **Campaign design** (date, site) and **Environment** (collapsed: click to open).
-2. Set **Habitat** to *Soil*. Open the tabs one after the other: the filter comes with you.
+2. Set **Habitat** to *Soil*. Open the tabs one after the other: the filter comes with you. To reset, click the red eraser in the panel header.
 
 ![The Overview tab of the nf-core/ampliseq dashboard, with the Filters panel on the left](../../../images/tutorials/workshop/app_community.webp){ .ws-shot }
 
@@ -68,6 +72,12 @@ Now that the dashboard is filtered, read what it says.
     ??? solution "Solution"
         Only *Soil*: 3 samples (SRR10102392, SRR10102393, SRR10102394) and 26 phyla, as with **Habitat** = *Soil*. Filters add up: a sample must pass all of them.
 
+!!! question "Check your understanding"
+    You set a filter on **Habitat**, a column of the metadata. Why did the **Phyla** card, which reads the taxonomy, change too?
+
+    ??? solution "Answer"
+        The metadata is linked to the other data collections, so the filter reaches them. **Sample filters** carries a pin :material-pin:, so its filters reach every tab. A box selection on a figure (Step 4) acts on its own tab only.
+
 ## :material-chart-scatter-plot: Step 4 (optional): Analysis mode, two groups, then Compare { #groups .ws-analysis }
 
 If you have time left. **Analysis** (bottom toolbar) keeps selections as named groups and compares them; groups stay in your browser. Clear all filters first. Use **Water** (*Riverwater*, *Groundwater*) and **Solid** (*Sediment*, *Soil*), so your results match the challenge.
@@ -78,12 +88,6 @@ If you have time left. **Analysis** (bottom toolbar) keeps selections as named g
 4. Turn on **Compare groups in cards**, then open **Alpha Diversity**: each card shows one value per group beside **All**.
 
 ![Two saved groups, Water and Solid, colour the PCoA and the distance matrix](../../../images/tutorials/workshop/hands_groups.webp){ .ws-shot }
-
-!!! question "Check your understanding"
-    You filtered on **Habitat**, a column of the sample metadata, yet the **Phyla** card, which reads the taxonomy, changed. Why? Which of your two actions, the filter or a selection on a figure, reached the other tabs?
-
-    ??? solution "Answer"
-        The metadata is linked to the other data collections: the link carries the picked samples to every component that reads them. **Sample filters** carries a pin :material-pin:, so its filters reach every tab. A selection, such as a box on the PCoA, acts on its own tab only.
 
 !!! challenge "Challenge: compare two groups"
     With your groups **Water** and **Solid**, read the **Shannon** and **Observed ASVs** cards of **Alpha Diversity**. Which group is the more diverse, and by how much?
@@ -98,52 +102,11 @@ If you have time left. **Analysis** (bottom toolbar) keeps selections as named g
     - **Analysis** keeps selections as groups and compares them in the cards; groups stay in your browser.
     - As a reader, the dashboard and its data are read only. Others see your view only through a view link.
 
-??? note "Bonus · Label samples in Metadata mode, on the ampliseq dashboard"
-    Label the 12 samples, then colour the ampliseq figures by your labels. Labels are yours alone.
-
-    1. On the **nf-core/ampliseq** dashboard, click **Metadata** in the dock at the bottom: the table `metadata`, one row per sample (key: `sample`).
-    2. Download [my_group.tsv](my_group.tsv) (`water` for the six *Riverwater* and *Groundwater* samples, `solid` for the six others) and drop it on the panel, as **As labels**, then **Apply**. A teal column `my_group` appears, with its 12 labels. To label by hand, use the green **+**, then double-click a cell.
-    3. In the header of `my_group`, click the chart icon: the **Analysis** button reads **2 groups**.
-    4. Click **Analysis**, then **Color figures by** › **My groups**, and pick `my_group` as **Label column**: `solid` and `water`, 6 samples each.
-    5. Open **Ordination & Clustering**: the PCoA and the heatmap are coloured by your two groups.
-
-    ![The Metadata panel: the table metadata with the new column my_group, water on six rows and solid on six rows](../../../images/tutorials/workshop/ep1_bonus_metadata.jpg){ .ws-shot }
-
-    ![The Analysis panel: Color figures by My groups, label column my_group, two groups solid and water with 6 samples each](../../../images/tutorials/workshop/ep1_bonus_metadata_analysis.jpg){ .ws-shot }
-
-    ![Ordination and Clustering: the PCoA legend reads water and solid, and the Bray-Curtis heatmap has a Group legend with solid and water](../../../images/tutorials/workshop/ep1_bonus_metadata_ordination.jpg){ .ws-shot }
-
-    The labels stay on your account; the colouring stays in this browser. **Alpha Diversity** (rarefaction curves) also takes the groups, the taxon bar charts do not.
-
-??? note "Bonus · Whose project is it?"
-    You read the dashboard of a project. Find out whose it is. On **Dashboards**, find the nf-core/ampliseq dashboard you read and note its **Project**. Open that project from **Projects**. Who owns it? Is it **Public** or **Private**? How many data collections does it hold, and which one has the most links?
-
-    ??? solution "Solution"
-        The project is *ampliseq-demo*. Its owner is the instructor's account, it is **Public**, and it holds 23 data collections, the ones of the nf-core/ampliseq template. `metadata` has the most links, 15. This is why you can open the dashboard and read its data without owning either.
-
-        ![The Projects page: one row per project, with ampliseq-demo, its contents, Public, the pipeline and its owner](../../../images/tutorials/workshop/ep1_reader_projects.webp){ .ws-shot }
-
-        ![The Cross-DC links map of ampliseq-demo: metadata in the middle, linked to 15 data collections](../../../images/tutorials/workshop/ep1_basics_project_links.webp){ .ws-shot }
-
-??? note "Bonus · Pick samples from a table"
-    Here you pick samples in a table instead of a filter, and watch the cards follow.
-
-    1. Open the **Overview** tab. At the bottom, expand the collapsed **Sample sheet** section.
-    2. Tick the three samples of the habitat *Groundwater*.
-    3. Read the cards at the top: **Samples**, **Phyla**, **Shannon diversity**, **Reads kept (%)**. Each reads a different data collection. **Clear selection**, in the table's action row, drops the selection.
-
-    What does the **Shannon diversity** card show, before and after?
-
-    ??? solution "Solution"
-        About 7.7 before (the card shows the median of the twelve samples), and about 5.4 after: groundwater is the least diverse habitat of the run. The **Samples** card counts 3 and the **Phyla** card falls to 29.
-
-        ![The four cards of Overview with the three Groundwater samples ticked: Samples 3, Phyla 29, Shannon diversity 5.44, Reads kept 48.3](../../../images/tutorials/workshop/ep1_bonus_table.webp){ .ws-shot }
-
 !!! further "Going further"
     - Building and editing dashboards: [Dashboards](../../../features/dashboards.md).
     - How a filter reaches the other data collections: [Cross-DC filtering](../../../features/cross-dc-filtering.md).
     - Selecting points, rows and markers: [Interactive selection](../../../features/interactive-selection-filtering.md).
-    - Labelling samples: [Metadata panel](../../../features/metadata-panel.md). Comments on a figure: Day 2, [Collaborate and export](../day2/collaborate-and-export.md).
+    - Comments on a figure: Day 2, [Collaborate and export](../day2/collaborate-and-export.md).
 
 <div class="ws-next ws-pn" markdown>
 [<span class="ws-k">Previous</span><span class="ws-t">0. Setup</span>](get-started.md){ .ws-prev .ws-ep0 }

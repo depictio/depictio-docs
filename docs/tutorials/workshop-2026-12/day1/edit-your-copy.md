@@ -1,6 +1,6 @@
 ---
 title: "2. Make your own copy and edit it"
-description: "Hands-on 2: duplicate the shared nf-core/ampliseq dashboard, edit your copy, add a figure and an advanced figure (a volcano plot), and save. More component types and figures as code are in Bonus blocks."
+description: "Hands-on 2: duplicate the shared nf-core/ampliseq dashboard, edit your copy, add a figure and an advanced visualisation (a volcano plot), and save. More component types and figures as code are in Bonus blocks."
 glightbox: true
 ---
 
@@ -14,21 +14,26 @@ glightbox: true
 <span class="ws-chip" markdown="span">:material-pencil-outline: **Designer**</span> <span class="ws-chip" markdown="span">:material-database-outline: **Your copy of nf-core/ampliseq**</span> <span class="ws-chip" markdown="span">:material-timer-outline: **Hands-on 2 · 10 min**</span> <span class="ws-chip" markdown="span">:material-flag-outline: **After episode 1**</span>
 </div>
 
+!!! callout "You are a designer"
+    - You build and edit dashboards on a project's data.
+    - The shared dashboard is close to what you need, but one figure is missing.
+    - You change a dashboard, never the data.
+
 !!! overview "Overview"
     **Questions**
 
     - Can I change a dashboard someone shared with me?
     - How do I add a figure, and keep it?
-    - What is an advanced figure, and how is it different from a figure?
+    - What is an advanced visualisation, and how is it different from a figure?
 
     **Objectives**
 
     - Duplicate a dashboard into a copy of your own.
     - Open your copy in **Edit** mode and add a figure.
-    - Add an advanced figure: a volcano plot, with its own controls.
+    - Add an advanced visualisation: a volcano plot, with its own controls.
     - Save it.
 
-The shared dashboard almost suits you. You cannot change it, since others use it as it is. You make a **copy**: the copy belongs to you, and you are its **owner**. As a **designer**, you change the dashboard, never the data.
+The shared dashboard almost suits you. You cannot change it, since others use it as it is. You make a **copy**: the copy belongs to you, and you are its **owner**.
 
 ## :material-content-copy: Hands-on 2 · Step 1: make your copy { #make-your-copy }
 
@@ -50,17 +55,16 @@ Open your copy and click **Edit**, the pencil icon in the bottom toolbar. Then o
 2. Pick the data collection **alpha_diversity_multi_canonical**, then **Next Step**. It has one row per sample: its habitat and four diversity indices, among them `observed_features`, the number of ASVs found in the sample, and `shannon`.
 3. Keep **Scatter Plot**. Set **X axis** to `observed_features`, **Y axis** to `shannon` and **Color by** to `habitat`.
 4. Open **Styling & Layout** and set **Hover title** to `sample_id`: pointing at a dot will name the sample.
-5. Open **Placement** and pick the **Section** `Group comparison`. Then click **Create component**: the figure lands in that section, under *Shannon diversity per group*.
-
-Time left? Open **Scatter Plot Options** and set **Marginal X** to `box`: above the plot, one small box per habitat sums up its ASVs.
+5. Open **Scatter Plot Options** and set **Marginal X** to `box`: above the plot, one small box per habitat sums up its ASVs.
+6. Open **Placement** and pick the **Section** `Group comparison`. Then click **Create component**: the figure lands in that section, under *Shannon diversity per group*.
 
 Prefer code? Edit your figure and switch to **Code Mode**: Depictio wrote the same figure as one line of Python, `px.scatter(df, x="observed_features", y="shannon", color="habitat", hover_name="sample_id", marginal_x="box")`. See the Bonus at the end.
 
-![The figure builder: Scatter Plot, X observed_features, Y shannon, Color by habitat, Hover title sample_id; the preview shows three dots per habitat and, above, one box per habitat (Marginal X, optional)](../../../images/tutorials/workshop/hands_figure.webp){ .ws-shot }
+![The figure builder: Scatter Plot, X observed_features, Y shannon, Color by habitat, Hover title sample_id; the preview shows three dots per habitat and, above, one box per habitat (Marginal X)](../../../images/tutorials/workshop/hands_figure.webp){ .ws-shot }
 
-## :material-flask-outline: Step 4: add an advanced figure { #add-an-advanced-figure }
+## :material-flask-outline: Step 4: add an advanced visualisation { #add-an-advanced-visualisation }
 
-A **figure** is yours to draw: you pick the type and the columns. An **advanced figure** is a ready-made analysis plot for a type of result, such as a volcano plot: you say which column plays which role, and Depictio draws it, with **controls** of its own. Depictio ranks the kinds by how well they fit your data collection.
+A **figure** is yours to draw: you pick the type and the columns. An **advanced visualisation** is a ready-made analysis plot for a type of result, such as a volcano plot: you say which column plays which role, and Depictio draws it, with **controls** of its own. Depictio ranks the kinds by how well they fit your data collection.
 
 1. In the left panel, open the tab **Differential Abundance**. Click **+** in the bottom toolbar, then **Component**, **New component** and **Advanced viz**.
 2. Pick the data collection **ancombc_results**, then **Next Step**. It has one row per taxon and contrast: the log fold change `lfc` and the q-value `q_val` of ANCOM-BC.
@@ -84,10 +88,10 @@ Click **Save** in the bottom toolbar. Every save is kept as a version of your da
         You own the copy, and only you can edit it. The shared dashboard is as it was, and so is the data: a designer changes a dashboard, never the data.
 
 !!! challenge "Challenge: read your figure"
-    Point at the dot at the top right: which sample is it, and from which habitat? Which habitat has the most ASVs and the highest Shannon, and which the fewest? Do the two indices agree?
+    On your scatter plot of Step 3, point at the dot at the top right: which sample is it, and from which habitat? Which habitat has the highest values on both axes, which the lowest?
 
     ??? solution "Solution"
-        The top-right dot is **SRR10070150**, a Sediment sample: 1,207 ASVs and a Shannon of 9.42. Sediment is highest on both axes, Groundwater lowest on both (about 260 ASVs, Shannon below 6); Riverwater and Soil sit between. The two indices agree here, but they do not measure the same thing: `observed_features` counts the ASVs, Shannon also weighs how evenly the reads spread over them.
+        The top-right dot is **SRR10070150**, a Sediment sample (1,207 ASVs, Shannon 9.42). Sediment is highest on both axes, Groundwater lowest.
 
 !!! challenge "Challenge: read your volcano"
     In the **Controls** panel, raise **|effect|** from 1 to 2. How do UP, DN and NS change, and what stays the same?
@@ -98,7 +102,7 @@ Click **Save** in the bottom toolbar. Every save is kept as a version of your da
 !!! keypoints "Key points"
     - Duplicate a shared dashboard to change it: the copy is yours, the original stays as it was.
     - A figure is a data collection plus a few choices (x, y, colour); Code mode gives the same in Python.
-    - An advanced figure is a ready-made analysis plot (volcano, heatmap, Manhattan...): you bind columns to roles, and its controls set thresholds on the dashboard.
+    - An advanced visualisation is a ready-made analysis plot (volcano, heatmap, Manhattan...): you bind columns to roles, and its controls set thresholds on the dashboard.
     - Annotations, versions and **Export** (a dashboard as one HTML file that opens without a server) are on Day 2.
 
 ??? note "Bonus · More component types"
@@ -164,7 +168,7 @@ Click **Save** in the bottom toolbar. Every save is kept as a version of your da
 ??? note "Bonus · The same figure as code (Python, optional)"
     **Goal:** read the figure of Step 3 as one call of Plotly Express.
 
-    1. Build the figure of Step 3 again, up to the optional **Marginal X** setting, but do not click **Create component**. Above the form, click **Code Mode**. Depictio wrote your settings as Python:
+    1. Build the figure of Step 3 again, up to the **Marginal X** setting, but do not click **Create component**. Above the form, click **Code Mode**. Depictio wrote your settings as Python:
 
         ```python
         fig = px.scatter(df, x="observed_features", y="shannon", color="habitat",
@@ -181,21 +185,6 @@ Click **Save** in the bottom toolbar. Every save is kept as a version of your da
         ![Execute Code as a viewer: Running figure code requires editor rights on this project](../../../images/tutorials/workshop/ep2_bonus_code_error.webp){ .ws-shot }
 
     **Good to know:** Depictio writes the code the first time you open **Code Mode** on a figure. Set the options first, then switch. A later change in **UI Mode** does not rewrite code you already have.
-
-    !!! challenge "Challenge (optional): two more arguments"
-        Make a new figure with `observed_features`, `shannon` and `habitat`. In **Styling & Layout**, write a **Title** and set an **Opacity** of 0.6, then open **Code Mode**. Which two arguments did Depictio add?
-
-        ??? solution "Solution"
-            `title` and `opacity`:
-
-            ```python
-            fig = px.scatter(df, x="observed_features", y="shannon", color="habitat",
-                             title="Diversity by habitat", opacity=0.6)
-            ```
-
-            The figure has a heading, and the dots are a little see-through:
-
-            ![Code Mode with title and opacity added to the px.scatter call, and the figure with its title](../../../images/tutorials/workshop/ep2_bonus_code_chal.webp){ .ws-shot }
 
 <div class="ws-next ws-pn" markdown>
 [<span class="ws-k">Previous</span><span class="ws-t">1. Read a shared dashboard</span>](view.md){ .ws-prev .ws-ep1 }

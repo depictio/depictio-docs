@@ -74,7 +74,7 @@ Pick the tab that suits you. You end up with the Depictio CLI and the folder `~/
         cd ~/depictio-workshop
         python3 -m venv depictio-env
         source ~/depictio-workshop/depictio-env/bin/activate
-        pip install "depictio[multiqc,builder]==1.24.10"
+        pip install "depictio[multiqc,builder]==1.24.11"
         ```
 
     === "uv"
@@ -86,7 +86,7 @@ Pick the tab that suits you. You end up with the Depictio CLI and the folder `~/
         cd ~/depictio-workshop
         uv venv --python 3.12 depictio-env
         source ~/depictio-workshop/depictio-env/bin/activate
-        uv pip install "depictio[multiqc,builder]==1.24.10"
+        uv pip install "depictio[multiqc,builder]==1.24.11"
         ```
 
     `[multiqc]` adds ![MultiQC](../../../images/tutorials/workshop/multiqc-icon.svg){ .ws-logo .ws-logo-mono .off-glb } MultiQC, which reads the reports of episodes 1 and 2. `[builder]` adds the Project Builder server of episode 1. The environment takes about 1.2 GB.
@@ -95,10 +95,10 @@ Pick the tab that suits you. You end up with the Depictio CLI and the folder `~/
 
     ```console
     $ depictio --version
-    Depictio CLI version: 1.24.10
+    Depictio CLI version: 1.24.11
     ```
 
-    The version must be **1.24.10**. If it differs, run the install line again.
+    The version must be **1.24.11**. If it differs, run the install line again.
 
     !!! callout "A new terminal"
         In every new terminal, run:
@@ -193,7 +193,7 @@ s3_storage:                      # where the CLI writes your tables [[3]]
 
 ```console
 $ depictio --version
-Depictio CLI version: 1.24.10
+Depictio CLI version: 1.24.11
 $ depictio config check
 • Server: https://… (configuration ~/.depictio/CLI.yaml)
 • Checking server accessibility...
@@ -203,7 +203,7 @@ $ depictio config check
 ✓ S3 storage configuration is valid [[3]]
 ```
 
-The version must be **1.24.10**. The three ✓ lines mean that:
+The version must be **1.24.11**. The three ✓ lines mean that:
 
 1. the file is complete;
 2. the server knows your account;
@@ -218,7 +218,7 @@ If a line starts with ✗, or the CLI answers *Change your password first*, set 
         `expire_datetime` is one year after you created the configuration. The tokens and the storage password are masked, so `config show` is safe to share on screen; `CLI.yaml` is not.
 
 !!! keypoints "Key points"
-    - The CLI must be at the server's version, 1.24.10.
+    - The CLI must be at the server's version, 1.24.11.
     - `~/.depictio/CLI.yaml` is created once in **Account settings → CLI agents**.
     - `depictio config check` tests the file, the server and the storage.
 
