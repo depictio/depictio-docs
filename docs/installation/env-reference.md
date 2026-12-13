@@ -364,6 +364,9 @@ Redis cache configuration settings.
     `volatile-lru` rather than `allkeys-lru` because the policy is server-wide: cache
     entries are written with a TTL and broker keys are not, so only the cache is evicted.
 
+    The Helm chart sets this cap itself <small>(v1.24.4+)</small>:
+    see [Redis memory cap](kubernetes.md#redis-maxmemory).
+
 ---
 
 ## Celery Task Queue
