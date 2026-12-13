@@ -71,7 +71,14 @@ DEPICTIO_BOOTSTRAP_ADMIN_PASSWORD=$(openssl rand -base64 24)
 
 # S3 password must be ≥ 8 chars and not a known default
 DEPICTIO_S3_ROOT_PASSWORD=$(openssl rand -base64 12)
+
+# Publish the viewer beyond this machine (ideally behind TLS)
+DEPICTIO_BIND_ADDRESS=0.0.0.0
 ```
+
+The viewer port is published on `127.0.0.1` by default: single-user mode makes whoever reaches
+it the admin, and the viewer also proxies the API. Set `DEPICTIO_BIND_ADDRESS=0.0.0.0` only in
+multi-user mode.
 
 Users can then register accounts and log in via the Depictio UI.
 
@@ -83,17 +90,17 @@ Users can then register accounts and log in via the Depictio UI.
 
 ### Custom Credentials (.env file)
 
-To change the S3 credentials or pin a specific version, copy the example file:
+To change the S3 credentials or pin a specific version, download the example file as `.env`:
 
 ```bash
-cp .env.example .env
+curl -L -o .env https://raw.githubusercontent.com/depictio/depictio/stable/.env.example
 ```
 
 Edit `.env`:
 
 ```bash
 # Image tag. Unset: the release the compose file pins; `next` follows main
-DEPICTIO_VERSION=1.21.0
+DEPICTIO_VERSION=1.24.14
 
 # First admin: required in multi-user mode on an empty database (single-user mode seeds its own)
 DEPICTIO_BOOTSTRAP_ADMIN_EMAIL=admin@example.com
@@ -178,6 +185,24 @@ renders and dashboard thumbnails run on it. Size it in `.env` with `DEPICTIO_CEL
 are offloaded is set by the `DEPICTIO_CELERY_OFFLOAD_*` variables: see
 [Celery Task Queue](env-reference.md#celery-task-queue).
 
+### Export worker <small>(v1.23.0+)</small> { #export-worker }
+
+`depictio-export-worker` renders the [offline exports](../features/offline-exports.md): the
+headless-browser passes and the Quarto reports. It is behind the `export` Compose profile,
+so reports need it started:
+
+```bash
+docker compose --profile export up -d
+```
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `DEPICTIO_EXPORT_WORKER_CONCURRENCY` | `3` | Slots on the `export` and `report` queues |
+
+Its image also defaults to an older tag (`1.21.0-b6`): set `DEPICTIO_VERSION` as for the
+ingestion worker below. To keep `depictio-celery-worker` off these queues, set
+`DEPICTIO_CELERY_QUEUES=celery` on it.
+
 ### Ingestion worker <small>(v1.15.0+)</small> { #ingestion-worker }
 
 `depictio-ingestion-worker` is a second Celery worker for long ingestion tasks: profiling
@@ -200,10 +225,10 @@ and only this Compose file has the worker: the Helm chart and `depictio local up
 start one.
 
 !!! warning "Set `DEPICTIO_VERSION` before starting the profile"
-    In the v1.15.0 `docker-compose.yaml`, this service defaults to the `1.14.0` image
-    while the others default to `1.15.0`. That image ignores the queue setting, reads the
+    In the current `docker-compose.yaml`, this service still defaults to the `1.14.0` image
+    while the core services default to `1.24.14`. That image ignores the queue setting, reads the
     dashboard queue instead of `ingestion`, and never reports healthy. Set
-    `DEPICTIO_VERSION=1.15.0` in `.env`.
+    `DEPICTIO_VERSION=1.24.14` (the release you run) in `.env`.
 
 Start the worker before turning either feature on. With nothing reading the `ingestion`
 queue, jobs stay pending.

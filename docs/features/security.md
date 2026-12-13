@@ -582,7 +582,7 @@ addressed to a non-local host (once per host, never blocking).
 | JWT Keys | Generate unique keys per environment |
 | Database Credentials | Use strong passwords, rotate regularly |
 | API Keys | Use environment variables, not config files |
-| MinIO Credentials | Separate credentials per environment; root password is a `SecretStr` with a ≥16-character validator and no default — the server refuses to start if the value is absent or matches a known-default string |
+| S3 Credentials | Separate credentials per environment; the root password is a `SecretStr` of at least 8 characters. In multi-user mode the server refuses to start if it is absent or matches a known default |
 | Project storage secrets | Encrypted at rest with `secrets_key.bin` in `DEPICTIO_AUTH_KEYS_DIR`; back the keys volume up with the JWT key pair and mount it on the worker too, see [Per-project storage credentials](#per-project-storage-credentials) |
 
 ### Secrets in logs and responses <small>(v1.23.0+)</small> { #secrets-in-logs }

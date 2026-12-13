@@ -315,8 +315,8 @@ its pages are listed down the side, in four groups:
 |-------|-------|
 | **People** | **Users**: every account, its role (standard or system admin), deletion and, since v1.19.0, [Add user](#add-a-user). **Groups** <small>(v1.18.0+)</small>: see [Groups](../administration/groups.md#managing-a-group) |
 | **Content** | **Projects** and **Dashboards**: every one of them, whoever owns it. Admins can delete any |
-| **Activity** | **Tasks**, **Ingestion**, **Watchers**, **Logs** and **Health**, see [Monitoring](../administration/monitoring.md) |
-| **Instance** | [**Branding**](../administration/branding.md), [**Backups**](../administration/backup.md), **Maintenance** and **Settings** |
+| **Activity** | **Tasks**, **Ingestion**, **Watchers**, **Logs** and **Health**, see [Monitoring](../administration/monitoring.md); **Usage** <small>(v1.23.1+)</small>: [usage statistics](../administration/usage-stats.md) |
+| **Instance** | [**Branding**](../administration/branding.md), [**Backups**](../administration/backup.md), [**Migrations**](../administration/migrate.md) (projects sent to and received from other instances), **Maintenance** (removes the bundled example projects) and **Settings** (the instance-wide release check) |
 
 ### <span style="color: #E53935;">:material-account-plus-outline:</span> Adding a user <small>(v1.19.0+)</small> { #add-a-user }
 

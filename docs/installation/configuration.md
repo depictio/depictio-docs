@@ -248,7 +248,7 @@ Off or bounded by default. Each link goes to the variables.
 ## Version and development { #development }
 
 ```bash
-DEPICTIO_VERSION=1.22.0       # image tag; unset uses the release the compose file pins, `next` follows main
+DEPICTIO_VERSION=1.24.14      # image tag; unset uses the release the compose file pins, `next` follows main
 DEPICTIO_DEV_MODE=true        # API reload, worker restart on code change, no telemetry, tours or landing card
 DEPICTIO_WALKTHROUGH_DISABLED=true   # no guided tours or dashboard landing card, for every user
 ```

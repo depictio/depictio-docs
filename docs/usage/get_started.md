@@ -22,13 +22,13 @@ http://localhost:5080
 
 ### <span style="color: #8BC34A;">:material-login:</span> Logging In
 
-When you first access Depictio, you'll be prompted to log in with the admin credentials you set before starting the service.
+In single-user mode (the Docker Compose default) there is no login page. In multi-user mode, you'll be prompted to log in with the admin credentials you set before starting the service.
 
 !!! info "Admin credentials are set at installation time"
     The initial admin account is created from two environment variables that must be configured **before the first start**:
 
     - `DEPICTIO_BOOTSTRAP_ADMIN_EMAIL` — the admin email address
-    - `DEPICTIO_BOOTSTRAP_ADMIN_PASSWORD` — the admin password (≥ 16 characters; the server refuses to start if this is absent or too short)
+    - `DEPICTIO_BOOTSTRAP_ADMIN_PASSWORD`: the admin password (at least 8 characters; the server refuses to start if this is absent or too short in multi-user mode)
 
     See the [installation configuration guide](../installation/configuration.md) for details on where and how to set these variables.
 
@@ -120,11 +120,11 @@ With no `~/.depictio/CLI.yaml`, the CLI uses the [local server](../installation/
 
 <div class="asciinema-cast" data-cast="assets/casts/depictio-ingest-detect.cast" data-poster="npt:0:51" data-idle-time-limit="2.5"></div>
 
-In that get started guide, you can use the **palmer penguins dataset** to test the CLI tool. This dataset mimics the [palmer penguins dataset](https://allisonhorst.github.io/palmerpenguins/), which is a popular dataset for testing data visualization tools.
+In that get started guide, you can use the **palmer penguins dataset** to test the CLI tool. This dataset mimics the [palmer penguins dataset](https://allisonhorst.github.io/palmerpenguins/), which is a popular dataset for testing data visualization tools. `depictio local up` already seeds it, with Iris. To ingest it by hand, use its [`project.yaml`](https://github.com/depictio/depictio/blob/main/depictio/projects/init/penguins/project.yaml), whose data location is the `/app/depictio/projects/init/penguins/data` folder of the Docker image:
 
 ```bash
 depictio ingest \
-    --project-config-path ../api/v1/configs/penguins_dataset/penguins_project.yaml
+    --project-config-path depictio/projects/init/penguins/project.yaml
 ```
 
 This command will run the CLI tool with the default configuration file and the specified project configuration file. This will create a new project in Depictio with the palmer penguins dataset, including 2 data collections: `physical_features` and `demographic_data`.
@@ -164,7 +164,7 @@ Now that you understand the basics, you can:
 - <span style="color: #F68B33;">:material-view-dashboard:</span> [Learn more about dashboard creation](guides/dashboard_creation.md)
 - <span style="color: #6495ED;">:material-widgets:</span> [Explore the dashboard components](guides/dashboard_usage.md)
 - <span style="color: #7A5DC7;">:octicons-terminal-24:</span> [Set up the CLI for your own data](../depictio-cli/usage.md)
-- <span style="color: #8BC34A;">:material-api:</span> [Understand the API for integration](../api/overview.md)
+- <span style="color: #8BC34A;">:material-api:</span> [Understand the API for integration](../api/README.md)
 
 ## <span style="color: #E53935;">:material-help-circle:</span> Troubleshooting
 
