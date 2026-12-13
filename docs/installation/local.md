@@ -103,7 +103,7 @@ depictio local up
 ![Terminal output of a first depictio local up: it installs MongoDB, Redis and SeaweedFS from conda-forge, starts the services, then prints "Depictio is ready" with the dashboards URL, the data and log folders, and the next steps](../images/installation/local/terminal_local_up.svg)
 
 The first run downloads MongoDB, Redis and SeaweedFS from conda-forge into
-`~/.depictio/local/env` (about 170 MB, once), seeds the Iris and Penguins
+`~/.cache/depictio/env` (about 170 MB, once, shared by every local home), seeds the Iris and Penguins
 example projects, and waits for them to load so that their dashboards open with
 data. It then opens the dashboards page in your browser,
 `http://127.0.0.1:8058/dashboards` unless that port was taken (see
@@ -166,6 +166,11 @@ in the viewer (see
 | `depictio local status` | Show each process with its port, and whether the API answers. Exits with code 1 unless every process runs and the API answers |
 | `depictio local down` | Stop every process. The data and the ports are kept for the next `up` |
 | `depictio local wipe` | Stop the server and delete all its data. The downloaded binaries are kept. `--yes` skips the prompt |
+| `depictio local list` | List the local homes with port, running state, size and last use (`--json`) <small>(v1.24.5+)</small> |
+| `depictio local prune --older-than 14d` | Delete stopped homes unused for longer than that. A dry run unless `--yes` |
+| `depictio local clone <src> <dst>` | Fork a stopped, ingested home into a new folder without ingesting again, copy-on-write where the filesystem allows |
+| `depictio local cache list\|prune` | List, or prune, the services envs and viewer bundles that homes [share](#files) |
+| `depictio local dev [WORKTREE]` | Start a worktree's own server: one home per branch, cloned from a reference home when there is one, running the worktree's code with `--reload` |
 | `depictio local export` | Stop the server and copy its data into a directory that Docker Compose runs, see [Move to Docker Compose](#move-to-docker-compose). Formerly `export-compose`, which still works |
 
 Here a first `up`, which downloads the services, then `status`, `open` and `down`:
@@ -197,6 +202,9 @@ Here a first `up`, which downloads the services, then `status`, `open` and `down
 | `--open` / `--no-open` | `--open` | Open the dashboards page in a browser |
 | `--screenshots` / `--no-screenshots` | off | Dashboard thumbnails through Playwright. Installs Chromium (about 150 MB) if needed |
 | `--data-root-allow PATH` | | Also let the web UI read run folders under `PATH`, an existing absolute folder outside `~/.depictio/local` with no comma in its path. Repeatable. Your home folder is always allowed. See [From a run folder](../usage/projects/remote-data.md#from-a-run-folder) (v1.16.0+) |
+| `--code CHECKOUT` <small>(v1.24.5+)</small> | | Run the code of this clone or worktree, with its own viewer bundle, on the installed dependencies |
+| `--reload` <small>(v1.24.5+)</small> | off | Restart the API and the worker when a `.py` file changes (needs `watchfiles`) |
+| `--base-url PATH` <small>(v1.24.13+)</small> | detected | URL path the app is served under, behind a proxy. `''` for none. See [Behind a notebook proxy](#behind-a-notebook-proxy) |
 
 - Examples are seeded on the first run of a local home only: `up` warns when
   `--examples` names one the home was created without.
@@ -209,6 +217,10 @@ Here a first `up`, which downloads the services, then `status`, `open` and `down
 - Ctrl-C during startup stops what that run started, and exits with code 130.
   SIGTERM and SIGHUP, as when the terminal is closed, do the same, with code 128
   plus the signal number.
+
+### Behind a notebook proxy <small>(v1.24.13+)</small> { #behind-a-notebook-proxy }
+
+Under JupyterHub, code-server or Codespaces, `up` detects the proxy and serves the app under its path prefix. `up` and `status` print the address to open in your browser. `--base-url ''` turns the detection off, and `--base-url PATH` sets the prefix by hand.
 
 ### Upgrade
 
@@ -262,7 +274,6 @@ names:
 
 | Path | Content |
 |------|---------|
-| `env/` | MongoDB, Redis and SeaweedFS binaries |
 | `mongo/`, `redis/`, `s3/` | Service data, kept between runs |
 | `logs/` | One log per process: `api.log`, `worker.log`, `mongo.log`, `redis.log`, `s3.log`, and `viewer-build.log` for a viewer built from a clone |
 | `keys/` | Token signing keys |
@@ -273,6 +284,8 @@ names:
 | `ports.json` | Ports kept for the next `up` |
 | `state.json` | Process IDs of the running server, deleted by `down` |
 | `.depictio-local-home` | Marks the folder as a local home: `wipe` deletes nothing in a folder without it, and `up` refuses a folder that holds other files |
+
+The MongoDB, Redis and SeaweedFS binaries, and the viewer bundles of clones, are cached outside the home, in `~/.cache/depictio` (`$XDG_CACHE_HOME/depictio`, or `DEPICTIO_CACHE_DIR`), and shared by every local home: manage them with `depictio local cache`.
 
 The local home, `keys/` and `cli/` are owner-only (`0700`); `secrets.json` and
 the CLI configuration file are owner-only too (`0600`).
