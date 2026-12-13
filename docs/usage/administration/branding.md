@@ -44,6 +44,13 @@ The admin form groups them as below, and a dashboard override offers the same se
 | Typography and shape | `font_family`, `headings_font_family`, `default_radius` (a Mantine token, `xs` to `xl`) |
 | Figures | `plots.template` for figures whose component picks none, unset meaning *follow the UI colour scheme*; `plots.colorway` and `plots.sequential` for the categorical and continuous palettes; `plots.palette` and `plots.overflow` for a [plot palette](#plot-palettes) (v1.24.0+) |
 
+??? note "All `brand_theme` keys"
+
+    Every key, with its type and default, from the Depictio models. The same set applies to
+    `DEPICTIO_BRANDING_THEME`, the admin form and a dashboard's `brand_theme:` block.
+
+    --8<-- "_model-reference/branding.md"
+
 !!! warning "Fonts are not fetched for you"
     A named font has to be installed on the viewer's machine or served by the deployment. An unavailable font fails silently, so the admin form renders a live sample of what you typed.
 
