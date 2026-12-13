@@ -22,8 +22,8 @@
 | `secondary_layout` | `vertical` \| `compact` \| `grid` \| `box_plot` \| `top_n` \| `coverage` \| `gauge` \| `concentration` \| `composition` \| `donut` \| `histogram` \| `threshold` \| `completeness` \| `uniqueness` \| `attrition` \| `trend` | `"vertical"` | Layout of the secondary strip |
 | `breakdown_col` | `str` | - | Column to group by when ``secondary_layout`` is ``top_n``, ``concentration``, ``composition`` or ``donut`` |
 | `top_n_count` | `int` | `3` | Number of values to surface in the secondary strip when ``secondary_layout`` is ``top_n``, ``concentration``, ``composition`` or ``donut`` |
-| `coverage_max` | `float` | - | Denominator for ``secondary_layout: coverage`` and ``gauge`` — the theoretical maximum the hero value can reach (e.g. 44 samples in the cohort, 11 SARS-CoV-2 ORFs) |
-| `trend_col` | `str` | - | Ordered column the ``secondary_layout: trend`` sparkline is bucketed along — a date, a timestamp, or any sortable number (a run index, a year) |
+| `coverage_max` | `float` | - | Denominator for ``secondary_layout: coverage`` and ``gauge`` - the theoretical maximum the hero value can reach (e.g. 44 samples in the cohort, 11 SARS-CoV-2 ORFs) |
+| `trend_col` | `str` | - | Ordered column the ``secondary_layout: trend`` sparkline is bucketed along - a date, a timestamp, or any sortable number (a run index, a year) |
 | `threshold_value` | `float` | - | QC cut-off for ``secondary_layout: threshold`` |
 | `threshold_direction` | `min` \| `max` | `"min"` | Which side of ``threshold_value`` passes |
 | `threshold_warn` | `float` | - | Optional softer cut-off between pass and fail |

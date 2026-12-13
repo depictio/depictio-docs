@@ -145,10 +145,10 @@ Read-depth / signal coverage along a coordinate axis.
 | `chromosome_col` | `str` | `"chromosome"` | Column with the chromosome / contig label |
 | `position_col` | `str` | `"position"` | Column with the bin centre or single-base position (integer) |
 | `value_col` | `str` | `"value"` | Column with the coverage / signal value |
-| `end_col` | `str` | - | Optional bin end column — when set with position_col, treated as interval |
+| `end_col` | `str` | - | Optional bin end column - when set with position_col, treated as interval |
 | `sample_col` | `str` | - | Optional column for per-sample faceting (stacked subplots) |
 | `category_col` | `str` | - | Optional categorical annotation column (gene region, peak class, …) |
-| `y_scale` | `linear` \| `log` | `"linear"` | Display defaults — editable from the viz Settings popover |
+| `y_scale` | `linear` \| `log` | `"linear"` | Display defaults - editable from the viz Settings popover |
 | `smoothing_window` | `int` | `5` | Rolling-mean window in bins (0 disables smoothing) |
 | `color_by` | `single` \| `category` \| `sample` | `"single"` | Trace colour assignment mode |
 | `show_annotation_lane` | `bool` | `true` | Render a thin annotation strip below the coverage when category_col is bound |
@@ -166,7 +166,7 @@ Read-depth / signal coverage along a coordinate axis.
 
 ## `da_barplot` { #da-barplot }
 
-Differential-abundance barplot — single panel or faceted across contrasts.
+Differential-abundance barplot - single panel or faceted across contrasts.
 
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -276,7 +276,7 @@ Single-cell marker-gene dot plot.
 
 ## `embedding` { #embedding }
 
-2D/3D embedding scatter — supports two modes:.
+2D/3D embedding scatter - supports two modes:
 
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -786,7 +786,7 @@ A family tree from a PED-like table, drawn with the standard symbols.
 
 ## `phylogenetic` { #phylogenetic }
 
-Phylogenetic tree (Microreact-style) — Newick tree + tip metadata.
+Phylogenetic tree (Microreact-style) - Newick tree + tip metadata.
 
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -809,7 +809,7 @@ Phylogenetic tree (Microreact-style) — Newick tree + tip metadata.
 | `show_internal_labels` | `bool` | `false` | Annotate internal nodes with their labels |
 | `collapse_rank` | `str` | - | Tip-metadata column to collapse the tree to (e.g. 'Phylum'): one tip per value, placed at the largest clade whose classified tips all carry it, drawn as a cladogram |
 | `top_n` | `int` | `10` | Summary mode: how many values of collapse_rank to draw, by share |
-| `size_by` | `tips` \| `abundance` | `"tips"` | Summary mode: what a tip's dot measures — its share of the tree's tips (ASVs), or its mean share of a sample's reads from the abundance table |
+| `size_by` | `tips` \| `abundance` | `"tips"` | Summary mode: what a tip's dot measures - its share of the tree's tips (ASVs), or its mean share of a sample's reads from the abundance table |
 | `show_shares` | `bool` | - | Summary mode: print each lineage's share (%) beside it |
 | `abundance_wf_id` | `str` | - | Workflow id of the abundance table DC |
 | `abundance_dc_id` | `str` | - | Data-collection id of the abundance table DC |
@@ -1035,7 +1035,7 @@ Sankey / categorical-flow diagram across N ordered categorical levels.
 | `value_col` | `str` | - | Optional numeric weight column; null → each row counts as 1 |
 | `value_label` | `str` | - | Human-readable label for the value column shown in hover tooltips |
 | `value_format` | `raw` \| `fraction` \| `count` | `"raw"` | Hover display mode: 'fraction' multiplies by 100 and appends '%'; 'count' uses thousands separators; 'raw' adapts decimal precision to magnitude |
-| `sort_mode` | `alphabetical` \| `total_flow` \| `input` | `"total_flow"` | Display defaults — editable from the Settings popover |
+| `sort_mode` | `alphabetical` \| `total_flow` \| `input` | `"total_flow"` | Display defaults - editable from the Settings popover |
 | `color_mode` | `source` \| `target` \| `step` | `"source"` |  |
 | `link_opacity` | `float` | `0.4` |  |
 | `min_link_value` | `float` | `0.0` | Hide links whose aggregated value is below this threshold |

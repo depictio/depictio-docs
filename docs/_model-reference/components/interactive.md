@@ -8,7 +8,7 @@
 | `column_name` | `str` | required | Column to filter on |
 | `column_type` | `str` | - | Data type of column (int64, float64, bool, datetime, timedelta, category, object) |
 | `filter_expr` | `str` | - | Polars filter expression to pre-filter data before computing component options/ranges (e.g. "col('sepal.length') &gt; 5") |
-| `placement` | `str` | `"left"` | Where to render this component in the React viewer: 'left' (default — left filters sidebar) or 'top' (top panel above the grid) |
+| `placement` | `str` | `"left"` | Where to render this component in the React viewer: 'left' (default - left filters sidebar) or 'top' (top panel above the grid) |
 | `group` | `str` | - | Optional group identifier |
 | `timescale` | `str` | - | Default timescale for the Timeline component ('year' \| 'month' \| 'day' \| 'hour' \| 'minute') |
 | `show_marks` | `bool` | - | Whether the component renders tick marks (Slider / RangeSlider / Timeline) |

@@ -29,6 +29,6 @@
 | `range_color` | `list[float]` | - | [min, max] for continuous color scale |
 | `selection_enabled` | `bool` | `false` | Enable click/lasso selection filtering |
 | `selection_column` | `str` | - | Column to extract from selected points |
-| `placement` | `str` | `"grid"` | Where to render this map: 'grid' (default — a normal dashboard tile) or 'floating' (a collapsible panel reachable from every tab of the dashboard) |
+| `placement` | `str` | `"grid"` | Where to render this map: 'grid' (default - a normal dashboard tile) or 'floating' (a collapsible panel reachable from every tab of the dashboard) |
 | `floating_initial_state` | `str` | `"compact"` | How that panel presents itself on a viewer's first visit: 'compact' or 'expanded' (a draggable card), 'docked' (pinned below the filter panel) or 'hidden' (reachable from the header) |
 | `dict_kwargs` | `dict[str, Any]` | `{}` | Additional parameters passed to Plotly Express map function |
