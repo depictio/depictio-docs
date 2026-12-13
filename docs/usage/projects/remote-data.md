@@ -162,7 +162,7 @@ depictio manifest from-table samplesheet.csv --id-col sample --base-url s3://my-
 | `s3://bucket/prefix` | The server may read the bucket ([rules](#reading-s3-buckets)), or you give its keys ([Private bucket](#private-bucket-at-creation)) |
 | `/path/to/run` | Only on a [`depictio local`](../../installation/local.md) server, below your home folder or a folder added with [`--data-root-allow`](../../installation/local.md#up-options) |
 
-The variables and collection locations must stay inside the run folder; the CLI has no such limit. `METADATA_FILE` may also be a public `https` URL <small>(v1.24.13+)</small>, when the server's remote-fetch rules accept it: `GROUP_COL` and `ANNOTATION_COLS` are then read from it.
+The variables and collection locations must stay inside the run folder; the CLI has no such limit. `METADATA_FILE` may also be a public `https` URL <small>(v1.24.7+)</small>, when the server's remote-fetch rules accept it: `GROUP_COL` and `ANNOTATION_COLS` are then read from it.
 
 **Checks** compares the run with the template, one line each: **Pipeline**, **Version**, **Engine**, **Tasks**, **Folder**, **Input files**, **Samples**, **Collections**. The verdict is **Exact match**, **Closest available version** or **Different version**. Each collection then shows where it **Looks in** and what it found: **Found**, **Not found**, **Optional, not found**. The eye beside a file previews its first rows. When nothing matched, **Nothing to ingest in this folder** blocks the next step.
 
