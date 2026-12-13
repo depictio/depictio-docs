@@ -49,7 +49,7 @@ docker compose up -d
 
 ## :material-server: Run the server
 
-The same server, three ways to run its services.
+The same server, four ways to run its services.
 
 <div class="grid cards" markdown>
 
@@ -76,6 +76,14 @@ The same server, three ways to run its services.
     `depictio local up` runs every service as a process, no containers.
 
     [:octicons-arrow-right-24: Python package](local.md)
+
+-   :material-package-variant-closed:{ .lg .middle .dp-orange } **All-in-one image**
+
+    ---
+
+    One container with the whole single-user stack, to reopen a pipeline's results.
+
+    [:octicons-arrow-right-24: All-in-one image](allinone.md)
 
 </div>
 

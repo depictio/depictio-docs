@@ -186,6 +186,7 @@ plugins:
           - installation/docker.md
           - installation/kubernetes.md
           - installation/local.md
+          - installation/allinone.md
           - installation/cli.md
           - installation/configuration.md
           - installation/env-reference.md
@@ -344,6 +345,7 @@ nav:
           - Docker Compose: installation/docker.md
           - Kubernetes: installation/kubernetes.md
           - Python package: installation/local.md
+          - All-in-one image: installation/allinone.md
       - Upgrade guides:
           - "v1.12.0: MinIO → SeaweedFS": installation/upgrade/v1.12.0-seaweedfs.md
       - CLI:

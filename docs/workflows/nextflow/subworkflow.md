@@ -141,4 +141,4 @@ results/depictio/
     DEPICTIO_LOCAL_HOME=results/depictio/<run>_depictio depictio local up
     ```
 
-Take `<version>` from the module's `versions.yml`. The artifact holds the stack's keys and admin token: share it as you would the data. An earlier run's artifact in the same `<outdir>/depictio/` is skipped, never ingested as data.
+Take `<version>` from the module's `versions.yml`. The image's settings, `docker exec` ingestion and clean shutdown are on the [All-in-one image](../../installation/allinone.md) page. The artifact holds the stack's keys and admin token: share it as you would the data. An earlier run's artifact in the same `<outdir>/depictio/` is skipped, never ingested as data.
