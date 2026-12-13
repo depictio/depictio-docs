@@ -51,7 +51,7 @@ A version larger than 8 MiB is not recorded. The save itself always goes through
 | The editor's own saves, about half a second after you stop editing | **Autosave** |
 | Renaming the dashboard, editing or reordering tabs, branding | **Autosave** |
 | The **Save** button | **Saved** |
-| Creating or duplicating a dashboard, adding or deleting a tab | **Saved** |
+| Creating or duplicating a dashboard, adding or deleting a tab | **Saved**. A copy saves one version, not one per tab <small>(v1.24.4+)</small> |
 | [**Bookmark the current state**](#bookmarks) in Settings → History | **Saved**, bookmarked |
 | A restore | **Saved** for the state it replaces, then **Restored** |
 | Importing a dashboard (YAML or JSON, including the dashboards `depictio ingest` imports or tops up) | **Imported**. An import over an existing dashboard first records the state it replaces as **Saved** |
