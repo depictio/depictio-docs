@@ -13,13 +13,177 @@ hide:
     Every release publishes four images, tagged with the version without its `v`:
 
     ```bash
-    ghcr.io/depictio/depictio-api:1.24.3
-    ghcr.io/depictio/depictio-viewer:1.24.3
-    ghcr.io/depictio/depictio-worker:1.24.3
-    ghcr.io/depictio/depictio-cli:1.24.3     # from v1.10.0
+    ghcr.io/depictio/depictio-api:1.24.14
+    ghcr.io/depictio/depictio-viewer:1.24.14
+    ghcr.io/depictio/depictio-worker:1.24.14
+    ghcr.io/depictio/depictio-cli:1.24.14     # from v1.10.0
     ```
 
     Before v1.0.0, a single `ghcr.io/depictio/depictio:<version>` image shipped, with `latest`, `stable` and `edge` tags.
+
+---
+
+## **[v1.24.14](https://github.com/depictio/depictio/releases/tag/v1.24.14)** (December 13, 2026)
+
+!!! success "Patch: public visitors read only cached protein structures, catalog previews behind sign-in"
+
+### **🔒 Security**
+
+* **Temporary visitors of a public instance read only cached protein structures**: no ESMFold or AlphaFold call, no bucket write; a signed-in user opens a structure once first. [Security](../features/security.md) ([#1568](https://github.com/depictio/depictio/pull/1568))
+
+### **🐛 Bug Fixes**
+
+* **Catalog previews load on instances that require sign-in.** ([#1572](https://github.com/depictio/depictio/pull/1572))
+* **Manhattan categories take the shared palette** when no brand colorway is set. ([#1573](https://github.com/depictio/depictio/pull/1573))
+
+---
+
+## **[v1.24.13](https://github.com/depictio/depictio/releases/tag/v1.24.13)** (December 13, 2026)
+
+!!! success "Patch: the local server behind a proxy path, Runs for flat S3 prefixes, real paths in the lineage card"
+
+### **🚀 Improvements**
+
+* **`depictio local up` serves under a proxy path** (JupyterHub, code-server, Codespaces detected; `--base-url ''` turns it off), with `DEPICTIO_FASTAPI_BASE_PATH`; `up` and `status` print the address to open. [Local install](../installation/local.md) ([#1565](https://github.com/depictio/depictio/pull/1565))
+* **A flat `s3://` prefix fills the Runs tab**: one run per workflow; existing projects need a refresh or a new ingest. [Runs](../features/runs.md) ([#1569](https://github.com/depictio/depictio/pull/1569))
+* **The lineage card lists the files a `glob_pattern` recipe was built from** (up to 200 per source), instead of "Not recorded". ([#1567](https://github.com/depictio/depictio/pull/1567))
+
+### **🐛 Bug Fixes**
+
+* **Refreshing an unchanged MultiQC collection succeeds**, instead of a 404. ([#1570](https://github.com/depictio/depictio/pull/1570))
+
+---
+
+## **[v1.24.12](https://github.com/depictio/depictio/releases/tag/v1.24.12)** (December 11, 2026)
+
+!!! success "Patch: filter and builder fixes"
+
+### **🐛 Bug Fixes**
+
+* **A filter's clear cross stays under the pointer**; the Project Builder offers the workflow picker from one real workflow. ([#1561](https://github.com/depictio/depictio/pull/1561))
+
+### **🧬 Pipeline Templates**
+
+* **nf-core/ampliseq**: the UpSet tile says it follows the group filter, not a sample pick. [ampliseq](../pipeline-templates/nf-core/ampliseq.md) ([#1562](https://github.com/depictio/depictio/pull/1562), [#1566](https://github.com/depictio/depictio/pull/1566))
+
+---
+
+## **[v1.24.11](https://github.com/depictio/depictio/releases/tag/v1.24.11)** (December 11, 2026)
+
+!!! success "Patch: one Export modal for every output, exact link checks in the Project Builder"
+
+### **🚀 Improvements**
+
+* **One Export modal for every output**: Dashboard only is its fourth card, and a bundle waits behind a Download button instead of closing the modal. [Offline exports](../features/offline-exports.md) ([#1555](https://github.com/depictio/depictio/pull/1555))
+* **The Project Builder link check reads wildcard columns from every file name** (up to 5000); content columns past 20 files show "At least N of M". [Project Builder](../usage/projects/guide.md#project-builder) ([#1557](https://github.com/depictio/depictio/pull/1557), [#1571](https://github.com/depictio/depictio/pull/1571))
+* **MultiQC prerenders run once per collection**, and prewarm skips collections already prerendered or under build. ([#1558](https://github.com/depictio/depictio/pull/1558))
+
+---
+
+## **[v1.24.10](https://github.com/depictio/depictio/releases/tag/v1.24.10)** (December 11, 2026)
+
+!!! success "Patch: the Project Builder reworked around the run"
+
+### **🚀 Improvements**
+
+* **Project Builder**: one stepper with the workflow as a step, a Runs panel with **Add all as collections**, a link check with suggested links, a Columns preview, reader options sniffed from the file and honoured at ingest; the project file it writes is shown. [Project Builder](../usage/projects/guide.md#project-builder) ([#1550](https://github.com/depictio/depictio/pull/1550))
+* **Workflow logos** on project cards and the project list. ([#1550](https://github.com/depictio/depictio/pull/1550))
+
+---
+
+## **[v1.24.9](https://github.com/depictio/depictio/releases/tag/v1.24.9)** (December 10, 2026)
+
+!!! success "Patch: UpSet annotation colours"
+
+### **🐛 Bug Fixes**
+
+* **UpSet annotation tracks keep their category colours** under `color_intersections_by: set`. ([#1553](https://github.com/depictio/depictio/pull/1553))
+
+---
+
+## **[v1.24.8](https://github.com/depictio/depictio/releases/tag/v1.24.8)** (December 10, 2026)
+
+!!! success "Patch: code-mode figures on many-core hosts"
+
+### **🐛 Bug Fixes**
+
+* **Code-mode figures no longer abort on many-core hosts**: malloc arenas capped at 2 with `DEPICTIO_CODE_MODE_MALLOC_ARENAS` (0 turns it off). [Environment reference](../installation/env-reference.md) ([#1548](https://github.com/depictio/depictio/pull/1548))
+
+### **🧬 Pipeline Templates**
+
+* **nf-core/ampliseq**: habitat colours as on the showcases, phylum colours on the Overview tree. ([#1549](https://github.com/depictio/depictio/pull/1549))
+
+---
+
+## **[v1.24.7](https://github.com/depictio/depictio/releases/tag/v1.24.7)** (December 10, 2026)
+
+!!! success "Patch: template ingests are Private by default, the Project Builder writes project.yaml"
+
+### **♻️ Migration**
+
+* **`depictio ingest --template` creates a Private project**; add `--public` for the old behaviour (refused with `--user`). Project files keep their `is_public`. [Project Templates](../usage/projects/templates.md) ([#1516](https://github.com/depictio/depictio/pull/1516))
+
+### **🚀 Improvements**
+
+* **The CLI Project Builder writes `project.yaml` next to the data.** [Project Builder](../usage/projects/guide.md#project-builder) ([#1512](https://github.com/depictio/depictio/pull/1512))
+* **`depictio catalog`**: `gallery` and `preview` fall back to the published catalog, and `info` prints a readable summary (`--brief`, `--json`). [Command reference](../depictio-cli/usage.md#catalog) ([#1518](https://github.com/depictio/depictio/pull/1518))
+
+### **🐛 Bug Fixes**
+
+* **An https `METADATA_FILE` works in the from-run flow**, `GROUP_COL` included; column specs refresh after a table replace or append. ([#1538](https://github.com/depictio/depictio/pull/1538))
+* **Metadata mode finds tables linked by tag**; the genome browser and seed tiles are left out when their collection is absent. ([#1521](https://github.com/depictio/depictio/pull/1521), [#1544](https://github.com/depictio/depictio/pull/1544))
+
+### **🧬 Pipeline Templates**
+
+* **nf-core/viralrecon 3.0.0** (template 2.6.0): optional `METADATA_FILE`, `METADATA_ID_COL` and `GROUP_COL` add a metadata table and a group filter; genome tracks optional. [viralrecon](../pipeline-templates/nf-core/viralrecon.md) ([#1547](https://github.com/depictio/depictio/pull/1547))
+* **nf-core/ampliseq 3.1.0**: text tiles read `primer_fwd` and `primer_rev`. ([#1545](https://github.com/depictio/depictio/pull/1545))
+
+---
+
+## **[v1.24.6](https://github.com/depictio/depictio/releases/tag/v1.24.6)** (December 3, 2026)
+
+!!! success "Patch: the Project Builder behind notebook proxies"
+
+### **🐛 Bug Fixes**
+
+* **The Project Builder opens behind code-server, Codespaces and JupyterHub proxies.** ([#1511](https://github.com/depictio/depictio/pull/1511))
+
+---
+
+## **[v1.24.5](https://github.com/depictio/depictio/releases/tag/v1.24.5)** (December 3, 2026)
+
+!!! success "Patch: more `depictio local` commands, the Project Builder behind a proxy"
+
+### **🚀 Improvements**
+
+* **`depictio local`**: `list`, `prune --older-than`, `clone`, `cache list|prune`, `dev` and `up --code --reload`, sharing one native environment across homes. [Command reference](../depictio-cli/usage.md#local) ([#1508](https://github.com/depictio/depictio/pull/1508))
+* **`depictio project-builder --base-url`** for a JupyterHub proxy. ([#1510](https://github.com/depictio/depictio/pull/1510))
+
+### **🐛 Bug Fixes**
+
+* **Box plots honour Color by**, grouped legends hide the internal group column, grouped gauges fit their card. ([#1503](https://github.com/depictio/depictio/pull/1503), [#1430](https://github.com/depictio/depictio/pull/1430), [#1431](https://github.com/depictio/depictio/pull/1431))
+
+---
+
+## **[v1.24.4](https://github.com/depictio/depictio/releases/tag/v1.24.4)** (December 2, 2026)
+
+!!! success "Patch: Analysis Split reaches every figure, clearer Project Builder terms, a Redis memory cap"
+
+### **🚀 Improvements**
+
+* **Analysis Split reaches heatmaps, MultiQC, General Stats, maps, phylogeny and code figures**; samples in no group get an Other panel. [Interactive selection](../features/interactive-selection-filtering.md) ([#1500](https://github.com/depictio/depictio/pull/1500))
+* **Project Builder**: each collection lists its matched files, and "Remote file / Table" become "Linked file / Computed table". [Project Builder](../usage/projects/guide.md#project-builder) ([#1504](https://github.com/depictio/depictio/pull/1504))
+* **`catalog info` links each recipe to its source** at the release tag. ([#1504](https://github.com/depictio/depictio/pull/1504))
+* **Helm: Redis `maxmemory` defaults to 75% of its memory limit** (`redis.maxmemory`, `redis.maxmemoryPolicy`); the Redis pod restarts on upgrade. [Kubernetes](../installation/kubernetes.md) ([#1499](https://github.com/depictio/depictio/pull/1499))
+
+### **🐛 Bug Fixes**
+
+* **Copying a dashboard saves one version**, not one per tab; `auto` colours fill once a run ingest ends; figure builder symbol, dash and trendline options work again. ([#1504](https://github.com/depictio/depictio/pull/1504))
+* **CLI dry run lists only the template's variables**, optional absent inputs apart; `GROUP_COL` falls back to a column that really groups samples. ([#1505](https://github.com/depictio/depictio/pull/1505), [#1485](https://github.com/depictio/depictio/pull/1485), [#1492](https://github.com/depictio/depictio/pull/1492))
+
+### **🧬 Pipeline Templates**
+
+* **nf-core/ampliseq** (template 1.8.0): code figures facet by group and PCoA and UpSet follow `GROUP_COL`. [ampliseq](../pipeline-templates/nf-core/ampliseq.md) ([#1500](https://github.com/depictio/depictio/pull/1500))
 
 ---
 
