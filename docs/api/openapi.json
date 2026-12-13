@@ -2,9 +2,9 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Depictio API",
-    "version": "1.24.3",
-    "x-generated-at": "2026-11-27T18:56:21Z",
-    "x-depictio-version": "v1.24.3"
+    "version": "1.24.14",
+    "x-generated-at": "2026-12-13T18:41:48Z",
+    "x-depictio-version": "v1.24.14"
   },
   "paths": {
     "/depictio/api/v1/projects/builder/capabilities": {
@@ -225,6 +225,51 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/MatchBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      }
+    },
+    "/depictio/api/v1/projects/builder/links_check": {
+      "post": {
+        "tags": [
+          "Project Builder"
+        ],
+        "summary": "Post Links Check",
+        "description": "Whether the values of the draft's collections meet: the links worth making\nand, for each link of the draft, how many source values reach its target.\n\nRead from a bounded sample of each collection's matched files (see\n:mod:`link_check`); nothing is stored.",
+        "operationId": "post_links_check_depictio_api_v1_projects_builder_links_check_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LinksCheckBody"
               }
             }
           },
@@ -18647,13 +18692,8 @@
           "Catalog"
         ],
         "summary": "Preview Output Html",
-        "description": "Serve the standalone catalog-preview HTML for an output (uses fixture data).\n\nThe HTML embeds the pre-built catalog-preview bundle with the real\nComponentRenderer and the pre-computed payload — no live API calls inside.\nPass ``?render_id=<output_id>-<idx>`` to preview a single component in isolation.",
+        "description": "Serve the standalone catalog-preview HTML for an output (uses fixture data).\n\nNo authentication: the page is an ``<iframe>`` source, so the browser sends no\ntoken, and it holds only the catalog and fixtures shipped with the package.\n\nThe HTML embeds the pre-built catalog-preview bundle with the real\nComponentRenderer and the pre-computed payload — no live API calls inside.\nPass ``?render_id=<output_id>-<idx>`` to preview a single component in isolation.",
         "operationId": "preview_output_html_depictio_api_v1_catalog_output__output_id__preview_html_get",
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
         "parameters": [
           {
             "name": "output_id",
@@ -27433,7 +27473,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b09d24e81f6a9c4973ff892"
+            "default": "6b1ee6d958428a5782a52f3a"
           },
           "description": {
             "anyOf": [
@@ -27992,7 +28032,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b09d24e81f6a9c4973ff892"
+            "default": "6b1ee6d958428a5782a52f3a"
           },
           "description": {
             "anyOf": [
@@ -28055,7 +28095,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b09d24e81f6a9c4973ff892"
+            "default": "6b1ee6d958428a5782a52f3a"
           },
           "description": {
             "anyOf": [
@@ -28855,7 +28895,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b09d24e81f6a9c4973ff892"
+            "default": "6b1ee6d958428a5782a52f3a"
           },
           "description": {
             "anyOf": [
@@ -29861,6 +29901,17 @@
                 "type": "null"
               }
             ]
+          },
+          "dc_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dc Type"
           }
         },
         "type": "object",
@@ -30540,7 +30591,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b09d24e81f6a9c4973ff892"
+            "default": "6b1ee6d958428a5782a52f3a"
           },
           "description": {
             "anyOf": [
@@ -32786,6 +32837,27 @@
         "title": "LassoRegion",
         "description": "The polygon a lasso selection traced, one vertex per ``x``/``y`` pair."
       },
+      "LinkCollectionBody": {
+        "properties": {
+          "collection": {
+            "$ref": "#/components/schemas/DcDraft"
+          },
+          "files": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 500,
+            "title": "Files"
+          }
+        },
+        "type": "object",
+        "required": [
+          "collection"
+        ],
+        "title": "LinkCollectionBody",
+        "description": "A collection of the draft and the files it matched (root-relative)."
+      },
       "LinkConfig": {
         "properties": {
           "resolver": {
@@ -33138,6 +33210,72 @@
         "title": "LinkMappingPreviewRow",
         "description": "One source value's resolution outcome, for the mapping-inspection UI."
       },
+      "LinkRefBody": {
+        "properties": {
+          "source_tag": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Source Tag"
+          },
+          "source_column": {
+            "type": "string",
+            "title": "Source Column"
+          },
+          "target_tag": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Target Tag"
+          },
+          "resolver": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "direct",
+                  "sample_mapping",
+                  "pattern",
+                  "regex",
+                  "wildcard"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolver"
+          },
+          "target_field": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Field"
+          },
+          "pattern": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pattern"
+          }
+        },
+        "type": "object",
+        "required": [
+          "source_tag",
+          "source_column",
+          "target_tag"
+        ],
+        "title": "LinkRefBody"
+      },
       "LinkResolutionRequest": {
         "properties": {
           "source_dc_id": {
@@ -33447,6 +33585,68 @@
         ],
         "title": "LinkValueExample",
         "description": "One source value and what a link would reach with it (nothing: not found)."
+      },
+      "LinksCheckBody": {
+        "properties": {
+          "root": {
+            "$ref": "#/components/schemas/RootSpec"
+          },
+          "collections": {
+            "items": {
+              "$ref": "#/components/schemas/LinkCollectionBody"
+            },
+            "type": "array",
+            "maxItems": 60,
+            "title": "Collections"
+          },
+          "links": {
+            "items": {
+              "$ref": "#/components/schemas/LinkRefBody"
+            },
+            "type": "array",
+            "maxItems": 60,
+            "title": "Links"
+          },
+          "suggest": {
+            "type": "boolean",
+            "title": "Suggest",
+            "default": true
+          },
+          "columns_of": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 128
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Columns Of"
+          },
+          "compare": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Compare"
+          }
+        },
+        "type": "object",
+        "required": [
+          "root",
+          "collections"
+        ],
+        "title": "LinksCheckBody"
       },
       "LocalDirEntry": {
         "properties": {
@@ -33985,7 +34185,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b09d24e81f6a9c4973ff892"
+            "default": "6b1ee6d958428a5782a52f3a"
           },
           "description": {
             "anyOf": [
@@ -35114,7 +35314,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b09d24e81f6a9c4973ff892"
+            "default": "6b1ee6d958428a5782a52f3a"
           },
           "description": {
             "anyOf": [
@@ -36287,6 +36487,45 @@
               }
             ],
             "title": "Decimal Comma"
+          },
+          "skip_rows_after_header": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Skip Rows After Header"
+          },
+          "new_columns": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "maxItems": 2000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "New Columns"
+          },
+          "truncate_ragged_lines": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Truncate Ragged Lines"
           }
         },
         "additionalProperties": false,
@@ -36349,6 +36588,31 @@
               }
             ],
             "title": "Path"
+          },
+          "files": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/RecipeInputFile"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Files"
+          },
+          "files_total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Files Total"
           }
         },
         "type": "object",
@@ -36357,7 +36621,63 @@
           "name"
         ],
         "title": "RecipeInput",
-        "description": "One input of a derived collection: another collection, or a file."
+        "description": "One input of a derived collection: another collection, a file, or the\nfiles a glob pattern matches."
+      },
+      "RecipeInputFile": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "path": {
+            "type": "string",
+            "title": "Path"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "path"
+        ],
+        "title": "RecipeInputFile"
+      },
+      "RecipeSourceFiles": {
+        "properties": {
+          "ref": {
+            "type": "string",
+            "title": "Ref"
+          },
+          "run_tag": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Run Tag"
+          },
+          "files": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Files",
+            "default": []
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "ref"
+        ],
+        "title": "RecipeSourceFiles",
+        "description": "The files one glob source of a recipe read from one run's folder.\n\nUnknown fields are ignored, not refused: a newer CLI may say more."
       },
       "RefLine": {
         "properties": {
@@ -37765,6 +38085,29 @@
               }
             ],
             "title": "Dtypes"
+          },
+          "skipped_lines": {
+            "type": "integer",
+            "title": "Skipped Lines",
+            "default": 0
+          },
+          "skipped_text": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Skipped Text"
+          },
+          "read_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Read Error"
           }
         },
         "type": "object",
@@ -37807,6 +38150,38 @@
             "type": "boolean",
             "title": "Infer Types",
             "default": false
+          },
+          "separator": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Separator"
+          },
+          "max_columns": {
+            "type": "integer",
+            "maximum": 1000.0,
+            "minimum": 1.0,
+            "title": "Max Columns",
+            "default": 30
+          },
+          "reader": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reader"
           }
         },
         "type": "object",
@@ -39184,6 +39559,14 @@
               }
             ],
             "title": "Runs Regex"
+          },
+          "samples": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 5000,
+            "title": "Samples"
           }
         },
         "type": "object",
@@ -40085,7 +40468,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b09d24e81f6a9c4973ff892"
+            "default": "6b1ee6d958428a5782a52f3a"
           },
           "description": {
             "anyOf": [
@@ -40214,7 +40597,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b09d24e81f6a9c4973ff892"
+            "default": "6b1ee6d958428a5782a52f3a"
           },
           "description": {
             "anyOf": [
@@ -40493,7 +40876,7 @@
             "format": "objectid",
             "title": "Sub",
             "description": "Subject of the token, typically the user ID",
-            "default": "6b09d24f81f6a9c4973ff893"
+            "default": "6b1ee6d958428a5782a52f3b"
           }
         },
         "type": "object",
@@ -40952,6 +41335,20 @@
             "title": "Inputs",
             "default": []
           },
+          "source_files": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/RecipeSourceFiles"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Files"
+          },
           "async_mode": {
             "type": "boolean",
             "title": "Async Mode",
@@ -41309,7 +41706,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b09d24e81f6a9c4973ff892"
+            "default": "6b1ee6d958428a5782a52f3a"
           },
           "description": {
             "anyOf": [
@@ -41482,7 +41879,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b09d24e81f6a9c4973ff892"
+            "default": "6b1ee6d958428a5782a52f3a"
           },
           "description": {
             "anyOf": [
@@ -41564,7 +41961,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b09d24e81f6a9c4973ff892"
+            "default": "6b1ee6d958428a5782a52f3a"
           },
           "description": {
             "anyOf": [
@@ -41649,7 +42046,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b09d24e81f6a9c4973ff892"
+            "default": "6b1ee6d958428a5782a52f3a"
           },
           "description": {
             "anyOf": [
@@ -41941,7 +42338,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b09d24e81f6a9c4973ff892"
+            "default": "6b1ee6d958428a5782a52f3a"
           },
           "description": {
             "anyOf": [
@@ -42116,7 +42513,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b09d24e81f6a9c4973ff892"
+            "default": "6b1ee6d958428a5782a52f3a"
           },
           "description": {
             "anyOf": [
@@ -42233,7 +42630,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b09d24e81f6a9c4973ff892"
+            "default": "6b1ee6d958428a5782a52f3a"
           },
           "description": {
             "anyOf": [
@@ -42509,7 +42906,7 @@
             "type": "string",
             "format": "objectid",
             "title": "Id",
-            "default": "6b09d24e81f6a9c4973ff892"
+            "default": "6b1ee6d958428a5782a52f3a"
           },
           "description": {
             "anyOf": [

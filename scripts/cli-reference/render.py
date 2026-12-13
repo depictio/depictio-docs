@@ -554,6 +554,14 @@ def render(data: dict) -> str:
                 out.extend(command_body(s, g["accent"], ids))
                 out.append(guide_line(SEE_ALSO.get(" ".join(s["path"]), [])))
                 out.extend(note(" ".join(s["path"])))
+                # A sub-group (`local cache`) lists its own commands one level down.
+                for t in commands:
+                    if t["path"][:2] != s["path"] or len(t["path"]) != 3 or t["hidden"]:
+                        continue
+                    tid = cmd_id(t["path"])
+                    ids.add(tid)
+                    out.append(heading(4, f"`{' '.join(t['path'])}`", tid, f".dp-cli-cmd .dp-{g['accent']}"))
+                    out.extend(command_body(t, g["accent"], ids))
         else:
             out.extend(command_body(c, g["accent"], ids))
             if g["guide"]:
