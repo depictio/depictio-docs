@@ -90,6 +90,12 @@ preview** toggle switches back to the full dataset. Applies to every type except
 Text and MultiQC, which have no row filtering. See
 [Dashboard creation](../usage/guides/dashboard_creation.md#previewing-with-active-filters-v152).
 
+### Keys every component accepts { #common-keys }
+
+Every component carries these keys, next to its own (listed in each section below).
+
+--8<-- "_model-reference/components/common.md"
+
 ---
 
 ## :material-chart-box: Figure Components <small>(v0.0.1+)</small> { #figure-components }
@@ -98,24 +104,14 @@ Figure components display data visualizations using Plotly charts. They support 
 
 ### Supported Chart Types
 
-**UI Mode** provides a curated selection of chart types through the visual interface:
-
-<!-- TODO: update when more UI types are re-enabled -->
+A UI-mode figure takes one of these `visu_type` values:
 
 | Category | Chart Types |
 |----------|-------------|
-| :material-chart-scatter-plot: **Basic Charts** | Scatter, Bar, Line |
-| :material-chart-box: **Statistical** | Histogram, Box |
-| :material-grid-large: **Matrix** | ComplexHeatmap (via [:material-open-in-new: plotly-complexheatmap](https://github.com/weber8thomas/plotly-complexheatmap){ target="_blank" }) |
-<!-- | :material-chart-bell-curve: **Distribution** | Density Heatmap, Density Contour |
-| :material-chart-tree: **Hierarchical** | Treemap, Sunburst | -->
-
-<!-- | Category | Chart Types |
-|----------|-------------|
-| :material-chart-scatter-plot: **Basic Charts** | Scatter, Bar, Line, Area, Pie, Donut |
-| :material-chart-box: **Statistical** | Histogram, Box, Violin, Strip |
-| :material-chart-bell-curve: **Distribution** | Density Heatmap, Density Contour |
-| :material-chart-tree: **Hierarchical** | Treemap, Sunburst | -->
+| :material-chart-scatter-plot: **Basic Charts** | `scatter`, `line`, `bar`, `area`, `funnel` |
+| :material-chart-box: **Statistical** | `histogram`, `box`, `violin`, `strip`, `ecdf` |
+| :material-chart-bell-curve: **Density** | `density_heatmap`, `density_contour` |
+| :material-grid-large: **Matrix** | `heatmap` (ComplexHeatmap, via [:material-open-in-new: plotly-complexheatmap](https://github.com/weber8thomas/plotly-complexheatmap){ target="_blank" }) |
 
 !!! tip "Unlimited Charts with Code Mode :material-code-tags:"
     **Code Mode** supports the entire Plotly library, giving you access to all chart types including 3D plots, maps, financial charts, and more. See the [:material-open-in-new: Plotly Python documentation](https://plotly.com/python/){ target="_blank" } for the complete reference.
@@ -251,6 +247,12 @@ Scatter plots can act as interactive filters. Enable selection to let users lass
 
 See [Interactive Selection Filtering](interactive-selection-filtering.md) for details.
 
+??? note "All figure keys"
+
+    Every key, with its type and default, from the Depictio models.
+
+    --8<-- "_model-reference/components/figure.md"
+
 ---
 
 ## :octicons-table-24: Table Components <small>(v0.0.2+)</small> { #table-components }
@@ -291,6 +293,12 @@ Tables can act as interactive filters. Enable row selection to let users click r
 | `row_selection_column` | Column to extract from selected rows |
 
 See [Interactive Selection Filtering](interactive-selection-filtering.md) for details.
+
+??? note "All table keys"
+
+    Every key, with its type and default, from the Depictio models.
+
+    --8<-- "_model-reference/components/table.md"
 
 ---
 
@@ -557,6 +565,12 @@ following its section, and `variant: default` opts a card out.
   # workflow_tag, data_collection_tag, column_type...
 ```
 
+??? note "All card keys"
+
+    Every key, with its type and default, from the Depictio models.
+
+    --8<-- "_model-reference/components/card.md"
+
 ---
 
 ## :material-text-box-edit: Text Components <small>(v0.2.0+)</small> { #text-components }
@@ -655,6 +669,12 @@ example of each syntax above except the colour dot, plus the headline figure.
 - :material-text-long: Short narrative intros above an analytical section
 - :material-view-dashboard-outline: A [landing tab](dashboards.md#landing-tabs): a study recap, a reading path through the tabs, findings that link to the tab showing each one
 
+??? note "All text keys"
+
+    Every key, with its type and default, from the Depictio models.
+
+    --8<-- "_model-reference/components/text.md"
+
 ---
 
 ## :material-star-four-points-outline: Highlight Components <small>(v1.14.0+)</small> { #highlight-components }
@@ -707,8 +727,10 @@ Interactive components let users filter data across the dashboard. These compone
 |-----------|------------|----------|
 | :material-ray-start-end: **RangeSlider** | Numeric range | Coverage: 0-100x |
 | :material-ray-vertex: **Slider** | Numeric threshold | Minimum depth: 10x |
+| :material-form-dropdown: **Select** | Single choice | One family or structure |
 | :material-format-list-checks: **MultiSelect** | Multiple choices | Sample types |
-| :material-calendar: **DatePicker** | Date range | Run dates |
+| :material-calendar: **DateRangePicker** | Date range | Run dates |
+| :material-timeline-clock-outline: **Timeline** | Date range on a timescale | Runs over months |
 | :material-toggle-switch: **SegmentedControl** | Single choice | Condition A/B |
 | :material-form-textbox: **TextInput** | Free text | Sample ID search |
 
@@ -730,6 +752,17 @@ Filter by a single numeric value. Since v1.13.0 a slider is a threshold: it keep
 at or above its value. `slider_mode` changes the comparison (`gt`, `lte`, `lt`, `eq`, `ne`);
 `eq` restores the exact-match filter earlier versions applied. See
 [Initial values and slider options](yaml-sync.md#interactive-defaults).
+
+### Select
+
+Filter by one value picked from a dropdown, on a categorical column.
+
+| Option | Description |
+|--------|-------------|
+| Column | Categorical column to filter |
+| `default_value` | The value the filter starts on |
+| `always_selected` <small>(v1.19.0+)</small> | The filter always holds one value and cannot be cleared; it falls back to the first option of its list |
+| `multiple` | With `always_selected`, the filter may hold several values, never none |
 
 ### MultiSelect
 
@@ -787,15 +820,35 @@ groups) can differ from a JavaScript console.
   placeholder: 'e.g. ^CCA|GG$'
 ```
 
-### DatePicker
+### DateRangePicker
 
-Filter by date range:
+Filter by date range. `interactive_component_type: DateRangePicker` on a `datetime` column.
 
 | Option | Description |
 |--------|-------------|
 | Column | Date/datetime column to filter |
 | Format | Date display format |
-| Default | Initial date range |
+| Default | Initial date range (`default_range`: two ISO dates) |
+
+### Timeline { #timeline }
+
+Filter a `datetime` column on a slider laid out along time. A Timeline needs a `timescale`:
+`year`, `month`, `day`, `hour` or `minute`. Like a SegmentedControl it can sit above the grid with
+`placement: top`.
+
+| Option | Description |
+|--------|-------------|
+| `timescale` | Required: `year`, `month`, `day`, `hour` or `minute` |
+| `placement` | `left` (default) or `top`, the panel above the grid |
+| `show_marks` | Tick marks on the slider. Unset: shown, except inside a `group` |
+
+```yaml
+- component_type: interactive
+  interactive_component_type: Timeline
+  column_name: run_date
+  timescale: month
+  placement: top
+```
 
 ### SegmentedControl
 
@@ -856,6 +909,12 @@ This is useful for:
 - :material-target: **Focused analysis** — restrict a slider's range to a meaningful subset
 
 See [Filter Expressions](filter-expressions.md) for the complete expression reference.
+
+??? note "All interactive keys"
+
+    Every key, with its type and default, from the Depictio models.
+
+    --8<-- "_model-reference/components/interactive.md"
 
 ---
 
@@ -1005,6 +1064,12 @@ the server uses. To upload a directory by hand, use
 
 !!! tip "Cross-DC Filtering"
     Image components support filtering via interactive components on the same Data Collection. Select samples using a MultiSelect filter, and the image gallery updates automatically.
+
+??? note "All image keys"
+
+    Every key, with its type and default, from the Depictio models.
+
+    --8<-- "_model-reference/components/image.md"
 
 ---
 
@@ -1158,6 +1223,12 @@ Ticking rows selects them on the map. Lasso, click and row-ticking all build the
   geojson_url: "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson"
 ```
 
+??? note "All map keys"
+
+    Every key, with its type and default, from the Depictio models.
+
+    --8<-- "_model-reference/components/map.md"
+
 ---
 
 ## :material-dna: Genome Browser Components <small>(v1.20.0+)</small> { #genome-browser-components }
@@ -1194,6 +1265,12 @@ collection through a [link](cross-dc-filtering.md#supported-target-types) change
 tracks are shown, and a click in the browser filters the rest of the dashboard.
 
 The genome browser has its own page: see [Genome browser](genome-browser/index.md).
+
+??? note "All genome browser keys"
+
+    Every key, with its type and default, from the Depictio models.
+
+    --8<-- "_model-reference/components/jbrowse.md"
 
 ---
 
