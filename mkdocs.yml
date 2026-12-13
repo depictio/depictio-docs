@@ -4,9 +4,11 @@ site_url: https://depictio.github.io/depictio-docs/
 site_description: "Documentation for Depictio"
 
 # Hand-written notes the CLI reference includes with pymdownx.snippets
-# (scripts/cli-reference/render.py): not pages of their own.
+# (scripts/cli-reference/render.py), and the generated key tables
+# (scripts/model-reference/render.py): not pages of their own.
 exclude_docs: |
   /depictio-cli/_notes/
+  /_model-reference/
 
 # Repository Information
 repo_url: https://github.com/depictio/depictio
