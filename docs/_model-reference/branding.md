@@ -21,7 +21,6 @@
 | `plots` | `BrandPlots` | - |  |
 | `palettes` | `dict[str, list[str]]` | - | Derived Mantine color tuples, keyed by role (primary, secondary, tertiary, success, warning, danger) |
 
-
 **`BrandSurfaces`** keys
 
 | Key | Type | Default | Description |
@@ -30,7 +29,6 @@
 | `section_bg` | `str` | - | Card / Paper / section-accordion background |
 | `nav_bg` | `str` | - | App shell navbar and header background |
 | `heading` | `str` | - | Title and section-title text color |
-
 
 **`BrandPlots`** keys
 

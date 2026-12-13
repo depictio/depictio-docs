@@ -16,7 +16,6 @@
 | `logo` | `str` | - | Image drawn in place of the title, e.g. a pipeline's wordmark (`/assets/images/workflows/ampliseq.png`) |
 | `logo_dark` | `str` | - | The logo for a dark page |
 
-
 **`TextValueSpec`** keys
 
 | Key | Type | Default | Description |

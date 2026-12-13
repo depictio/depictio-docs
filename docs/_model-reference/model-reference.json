@@ -9536,18 +9536,6 @@
               "description": "Derived Mantine color tuples, keyed by role (primary, secondary, tertiary, success, warning, danger). Filled in by `resolve_brand_theme`; authors never set this."
             }
           ]
-        },
-        {
-          "name": "InstanceLook",
-          "summary": "The instance-wide default chrome style, set from the /admin Branding panel.",
-          "fields": [
-            {
-              "name": "default_chrome",
-              "type": "glass | base",
-              "required": false,
-              "description": ""
-            }
-          ]
         }
       ],
       "nested": [

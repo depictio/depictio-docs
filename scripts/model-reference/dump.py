@@ -68,7 +68,7 @@ def _groups() -> dict[str, dict]:
         },
         "branding": {
             "base": None,
-            "models": [branding.BrandTheme, branding.InstanceLook],
+            "models": [branding.BrandTheme],
         },
     }
 

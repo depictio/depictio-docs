@@ -5,7 +5,7 @@ The key tables on the docs pages (advanced visualizations, components, report la
 | File | Role |
 | --- | --- |
 | `dump.py` | Runs where depictio is installed. Writes `docs/_model-reference/model-reference.json`: per model, every field with its readable type, default and description (the `description=` of the field, else the `#` comment above it), and the models it nests. |
-| `render.py` | Standard library only. Turns the JSON into the snippets under `docs/_model-reference/` (`advanced-viz.md`, `components/*.md`, `report/*.md`, `branding*.md`); the same JSON always gives the same bytes. Pages pull them in with pymdownx.snippets, and the folder is excluded from the build in `mkdocs.yml`. |
+| `render.py` | Standard library only. Turns the JSON into the snippets under `docs/_model-reference/` (`advanced-viz.md`, `components/*.md`, `report/*.md`, `branding.md`); the same JSON always gives the same bytes. Pages pull them in with pymdownx.snippets, and the folder is excluded from the build in `mkdocs.yml`. |
 
 Both scripts exit non-zero when the result looks wrong (too few models or fields, a missing viz kind).
 

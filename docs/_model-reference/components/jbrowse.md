@@ -39,7 +39,6 @@
 | `preset` | `str` | - | Named config preset (built-in, or from the DC's `presets`) |
 | `config_overrides` | `dict[str, Any]` | `{}` | Raw JBrowse config deep-merged last: keys 'formats' (per track format), 'tracks' (by trackId), 'extra_tracks' (full track configs), 'assembly', 'view' and 'configuration' |
 
-
 **`JBrowseLocusSource`** keys
 
 | Key | Type | Default | Description |
@@ -68,7 +67,6 @@
 | `columns` | `list[str]` | - | Extra columns shown in the region picker |
 | `search_columns` | `list[str]` | - | Columns the picker's search box matches, besides label_column |
 
-
 **`JBrowseMateSource`** keys
 
 | Key | Type | Default | Description |
@@ -76,7 +74,6 @@
 | `chrom_column` | `str` | required | Mate chromosome column |
 | `start_column` | `str` | required | Mate start column |
 | `end_column` | `str` | - | Mate end column (defaults to the mate start) |
-
 
 **`JBrowseDisplaySettings`** keys
 
@@ -112,7 +109,6 @@
 | `variant_row_height` | `int` | - | Row height of a multi-sample variant track |
 | `phased` | `bool` | - | Draw genotypes as phased haplotypes |
 
-
 **`JBrowseVariantColor`** keys
 
 | Key | Type | Default | Description |
@@ -122,7 +118,6 @@
 | `fallback_color` | `str` | - | Colour of a variant none of the categories matches (a CSS colour); unset = JBrowse's own default |
 | `fallback_label` | `str` | - | Name of that fallback in the tile's colour key; unset = 'other' |
 
-
 **`JBrowseVariantLabel`** keys
 
 | Key | Type | Default | Description |
@@ -130,7 +125,6 @@
 | `info_field` | `str` | `"CSQ"` | VCF INFO field read from each variant (VEP: 'CSQ', snpEff: 'ANN') |
 | `part` | `int` | `3` | Index of the '\|'-separated part shown (VEP CSQ SYMBOL: 3, snpEff ANN gene: 3) |
 | `score_field` | `str` | - | VCF INFO field whose value follows the name in brackets, e.g. 'RankScore' (``family:score``, the part after the colon) so the ranked variant reads 'GENE (14)'; a variant without it keeps the bare name |
-
 
 **`ColorScale`** keys
 

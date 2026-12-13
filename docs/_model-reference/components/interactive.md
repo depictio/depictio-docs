@@ -32,7 +32,6 @@
 | `strip_label` | `str` | - | Short label shown in a filter bar instead of the title (e.g. 'Habitat' for 'Sampling habitat') |
 | `strip_icon` | `bool` | - | Whether a filter bar draws the icon badge before the label |
 
-
 **`BannerFact`** keys
 
 | Key | Type | Default | Description |
@@ -41,7 +40,6 @@
 | `label` | `str` | required | Caption printed with the value |
 | `format` | `str` | - | `percent`, `integer`, `si` or `decimals:N` (N from 0 to 6) |
 | `icon` | `str` | - | Iconify icon name drawn beside the figure (e.g. `tabler:ruler-measure`) |
-
 
 **`OptionCard`** keys
 

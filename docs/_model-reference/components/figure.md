@@ -21,7 +21,6 @@
 | `reference_lines` | `list[ReferenceLine]` | `[]` | Guide lines drawn over a UI-mode figure: `{axis: x|y, value}` at a fixed place, or `{axis, stat: median|mean|p75|p90|p95|p99, column}` at a statistic of the rows on show, computed server-side after the filters and named as such on the... |
 | `annotations` | `FigureAnnotations` | - | The automatic marks the figure draws on itself, declared rather than drawn: `{bar_labels: value|percent, group_n: true, cell_values: false, hidden_note: true}` |
 
-
 **`ReferenceLine`** keys
 
 | Key | Type | Default | Description |
@@ -32,7 +31,6 @@
 | `column` | `str` | - | The numeric column `stat` is computed over |
 | `label` | `str` | - | Text naming the line on the plot |
 | `source` | `str` | - | Where the line's value comes from: a tool's default, a paper, the data on show |
-
 
 **`FigureAnnotations`** keys
 

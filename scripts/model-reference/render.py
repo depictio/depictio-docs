@@ -19,7 +19,7 @@ Files written (paths relative to docs/_model-reference/):
     components/<type>.md         one component's own keys, then the models it nests
     components/<Model>.md        a nested model on its own (JBrowseLocusSource...)
     report/settings.md, report/tile.md
-    branding.md                  the brand theme and the instance look
+    branding.md                  the brand theme, then BrandSurfaces and BrandPlots
 """
 
 from __future__ import annotations
@@ -159,7 +159,7 @@ def model_block(model: dict, group: dict, *, with_nested: bool = True) -> str:
     out = [GENERATED, table(model["fields"])]
     if with_nested:
         for nested in nested_for(model, group):
-            out.append(f"\n**`{nested['name']}`** keys\n")
+            out.append(f"**`{nested['name']}`** keys\n")
             out.append(table(nested["fields"]))
     return "\n".join(out)
 
@@ -189,9 +189,7 @@ def render(data: dict) -> dict[str, str]:
 
     branding = groups["branding"]
     theme = next(m for m in branding["models"] if m["name"] == "BrandTheme")
-    look = next(m for m in branding["models"] if m["name"] == "InstanceLook")
     files["branding.md"] = model_block(theme, branding)
-    files["branding-instance.md"] = plain(look)
 
     return {path: text.rstrip("\n") + "\n" for path, text in files.items()}
 
