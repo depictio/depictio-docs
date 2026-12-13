@@ -153,6 +153,10 @@ variables are dropped before the call, so the recipe falls back to its own defau
 | `--dashboard` | `path` | no | Override default dashboard(s); repeatable |
 | `--skip dashboards` | `flag` | no | Skip automatic dashboard import. Formerly `--skip-dashboard-import` |
 | `--project` | `string` | no | Custom project name. Formerly `--project-name` |
+| `--public` | `flag` | no | Make the new project public (v1.24.7+) |
+
+!!! note "Private by default <small>(v1.24.7+)</small>"
+    A template ingestion creates a **Private** project, whatever `is_public` the shipped template declares. Add `--public` to let every signed-in user read it; it is refused with `--user`. A project file (`--project-config-path`) keeps its own `is_public`, and an existing project keeps its visibility on update.
 
 ```bash
 depictio ingest /path/to/results --template nf-core/ampliseq/latest
