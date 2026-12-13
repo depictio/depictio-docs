@@ -21,7 +21,7 @@ cd depictio
 helm install depictio helm-charts/depictio \
   -f helm-charts/depictio/values.yaml \
   --set secrets.bootstrapAdminEmail=admin@example.org \
-  --set secrets.bootstrapAdminPassword='<at-least-16-characters>' \
+  --set secrets.bootstrapAdminPassword='<at-least-8-characters>' \
   -n depictio --create-namespace
 ```
 
