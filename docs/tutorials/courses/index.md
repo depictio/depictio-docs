@@ -9,7 +9,7 @@ description: "Two Depictio lessons in episodes, with challenges and solutions: D
 <p class="ws-lead">Two courses, in order. Each episode ends with exercises and their solutions.</p>
 
 <div class="ws-meta" markdown>
-<span class="ws-chip" markdown="span">![nf-core](../../images/pipeline-templates/nf-core/ampliseq/nf-core.png){ .ws-logo .off-glb } **nf-core/ampliseq**</span> <span class="ws-chip" markdown="span">:material-penguin: **Palmer penguins**</span>
+<span class="ws-chip" markdown="span">![nf-core](../../images/pipeline-templates/nf-core/ampliseq/nf-core.png){ .ws-logo .off-glb } **nf-core/ampliseq**</span> <span class="ws-chip" markdown="span">:material-penguin: **Palmer penguins**</span> <span class="ws-chip" markdown="span">![nf-core](../../images/pipeline-templates/nf-core/ampliseq/nf-core.png){ .ws-logo .off-glb } **nf-core/viralrecon**</span>
 </div>
 
 <div class="grid cards ws-episodes ws-courses" markdown>

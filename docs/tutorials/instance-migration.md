@@ -90,7 +90,6 @@ Send the project again with the same code. The target adds an `import` version i
 
 ## See also
 
-- [Publishing and migration reference](../usage/administration/publishing.md)
 - [Project migration (CLI and ZIP)](../usage/administration/migrate.md)
 - [Kubernetes ingress](../installation/kubernetes.md#ingress)
 - [Realtime events](../usage/guides/realtime-events.md)

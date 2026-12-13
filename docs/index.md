@@ -661,7 +661,7 @@ hide:
         <span class="feature-kicker"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M.005 4.424V0c6.228.259 11.227 5.268 11.477 11.506H7.058C6.828 7.715 3.786 4.673.005 4.424m7.082 8.089h4.424C11.251 18.741 6.242 23.741.005 23.99v-4.423c3.79-.231 6.832-3.273 7.082-7.054m9.826-1.036h-4.424C12.749 5.249 17.758.25 23.995 0v4.424c-3.79.23-6.832 3.263-7.082 7.053m7.082 8.099V24c-6.228-.259-11.227-5.268-11.477-11.506h4.424c.23 3.791 3.272 6.833 7.053 7.082"/></svg><span>Nextflow trigger</span></span>
         <h3>Or let the pipeline ingest itself</h3>
         <p>Install the trigger once on the machine that runs <code>nextflow</code>, and a pipeline that completes is ingested into Depictio on its own, with the template picked from the pipeline's name and version and not a line about Depictio in the pipeline. Install it opt-in with <code>--default-disabled</code> and only the runs that pass <code>--depictio_enabled true</code> are ingested. A failed run is never ingested, and a problem on Depictio's side leaves the pipeline's exit status alone.</p>
-        <a class="feature-link" href="depictio-cli/nextflow-trigger/">Nextflow trigger &rarr;</a>
+        <a class="feature-link" href="workflows/nextflow/trigger/">Nextflow trigger &rarr;</a>
       </div>
     </article>
 
