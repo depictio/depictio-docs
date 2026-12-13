@@ -63,6 +63,10 @@ Yes. You can make your dashboards public or private, and share projects with oth
 
 Depictio relies on [Polars](https://pola.rs/) and [Delta lake](https://delta.io/) for efficient data processing and storage. This allows it to handle large datasets efficiently, leveraging lazy evaluation and optimized query execution.
 
+### What is Code Mode, and is it safe?
+
+Code Mode builds a figure from Python and Plotly code instead of the UI. The code runs under RestrictedPython, with only pandas, numpy and Plotly available, and no file, network or system access. See [Figure components](../features/components.md#code-mode) and [Code execution security](../features/security.md#code-execution-security-code-mode).
+
 ### Can I integrate Depictio with my existing workflows?
 
 Yes, Depictio is designed to integrate with existing bioinformatics workflows. The [Depictio CLI](../depictio-cli/usage.md), `depictio ingest`, can be used to push data from your workflows to Depictio for visualization, and a Nextflow pipeline can run it itself when it completes ([Nextflow trigger](../workflows/nextflow/trigger.md)).

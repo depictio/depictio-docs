@@ -7,6 +7,8 @@ site_description: "Documentation for Depictio"
 # (scripts/cli-reference/render.py): not pages of their own.
 exclude_docs: |
   /depictio-cli/_notes/
+  # Agent notes beside the pages, in any folder: not pages.
+  CLAUDE.md
 
 # Repository Information
 repo_url: https://github.com/depictio/depictio
@@ -206,7 +208,7 @@ plugins:
           - workflows/nextflow/trigger.md
           - workflows/nextflow/subworkflow.md
         Features:
-          - features/*.md
+          - features/[!C]*.md
         API:
           - api/*.md
         # The per-pipeline template pages (140) and the changelog would make
@@ -214,7 +216,8 @@ plugins:
         Templates:
           - pipeline-templates/README.md: Every pipeline template, with links to each one
         Developer:
-          - developer/*.md
+          # [!C]* keeps developer/CLAUDE.md (excluded from the build) out of the glob.
+          - developer/[!C]*.md
         Optional:
           - FAQ/*.md
           - roadmap/README.md
@@ -247,6 +250,17 @@ plugins:
         tutorials/workshop-cli/own-tables.md: tutorials/workshop-2026-12/day2/own-tables.md
         tutorials/workshop-cli/project-builder.md: tutorials/workshop-2026-12/day2/project-builder.md
         tutorials/workshop-cli/setup.md: tutorials/workshop-2026-12/day2/setup.md
+        # Stub pages removed: their old addresses go to the real page.
+        developer/developer.md: developer/README.md
+        usage/special-modes/index.md: usage/guides/authentication-modes.md
+        FAQ/faq.md: FAQ/general.md
+        documentation/README.md: developer/README.md
+        documentation_outline.md: developer/README.md
+        api/endpoints.md: api/README.md
+        api/api_docs_integration.md: api/reference.md
+        api/overview.md: api/README.md
+        more/stories.md: more/README.md
+        installation/install.md: installation/README.md
   # Click a screenshot to open it full size. manual: true keeps this opt-in, so
   # a page only gets lightboxes when its front matter says `glightbox: true`
   # (or an image carries `.on-glb`); every other page renders as before. Images
@@ -337,7 +351,6 @@ nav:
   - index.md
   - Installation:
       - Overview: installation/README.md
-      # - Requirements: installation/install.md
       - Server:
           - Docker Compose: installation/docker.md
           - Kubernetes: installation/kubernetes.md
@@ -523,9 +536,7 @@ nav:
       - Contributing Templates: developer/contributing-templates.md
       - API:
           - Overview: api/README.md
-          # - Endpoints: api/endpoints.md
           - API Reference: api/reference.md
-          # - Integration: api/api_docs_integration.md
           - FastAPI Docs: api/fastapi_docs.md
   - Roadmap: roadmap/README.md
   - Changelog: changelog/README.md
@@ -533,7 +544,6 @@ nav:
       - blog/index.md
   - More:
       - Overview: more/README.md
-      # - Stories: more/stories.md
       - FAQ:
           - Overview: FAQ/README.md
           - General: FAQ/general.md
