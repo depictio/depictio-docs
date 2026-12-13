@@ -222,20 +222,20 @@ For a folder no shipped template fits, the Project Builder lets you define the c
 
 === "In the app"
 
-    [![Project Builder, Source & project step: the data root and the project fields](../../images/guides/project-creation/builder_source_light.webp#only-light)](../../images/guides/project-creation/builder_source_light.webp){target=_blank}
-    [![Project Builder, Source & project step: the data root and the project fields](../../images/guides/project-creation/builder_source_dark.webp#only-dark)](../../images/guides/project-creation/builder_source_dark.webp){target=_blank}
+    [![Project Builder, Workflow step: the workflow's name, engine and folder structure, with the workflows on the right](../../images/guides/project-creation/builder_workflow_light.webp#only-light)](../../images/guides/project-creation/builder_workflow_light.webp){target=_blank}
+    [![Project Builder, Workflow step: the workflow's name, engine and folder structure, with the workflows on the right](../../images/guides/project-creation/builder_workflow_dark.webp#only-dark)](../../images/guides/project-creation/builder_workflow_dark.webp){target=_blank}
 
     Pick **Custom workflows** for a folder, then **Open the Project Builder** (or go to `/projects/build`). One stepper, the workflow as its own step: **Source & project**, **Workflow**, **Data collections**, **Review & create**. A project name is required before leaving the first step. Start from scratch, from a folder or from a shipped template; a GitHub URL fills the workflow's metadata from its RO-Crate or Nextflow manifest.
 
-    [![Project Builder, Data collections step: a workflow tree, one collection with its path wildcard and the matching files](../../images/guides/project-creation/builder_collections_light.webp#only-light)](../../images/guides/project-creation/builder_collections_light.webp){target=_blank}
-    [![Project Builder, Data collections step: a workflow tree, one collection with its path wildcard and the matching files](../../images/guides/project-creation/builder_collections_dark.webp#only-dark)](../../images/guides/project-creation/builder_collections_dark.webp){target=_blank}
+    [![Project Builder, Data collections step: two collections added to main, their files tinted in the tree](../../images/guides/project-creation/builder_collections_light.webp#only-light)](../../images/guides/project-creation/builder_collections_light.webp){target=_blank}
+    [![Project Builder, Data collections step: two collections added to main, their files tinted in the tree](../../images/guides/project-creation/builder_collections_dark.webp#only-dark)](../../images/guides/project-creation/builder_collections_dark.webp){target=_blank}
 
-    <span class="ver-badge">v1.24.10+</span> A **Runs** panel has an **Add** button per file shape and **Add all as collections**. Each collection lists its matched files, and the file tree tints and jumps to them. Collections are **Table**, **Linked file** (formerly *Remote file*) or **Computed table** (formerly *Table*); wildcards, run detection by regular expression and links between collections are all set here.
+    <span class="ver-badge">v1.24.10+</span> A **Runs** panel has an **Add** button per file shape and **Add all as collections**. Each collection lists its matched files, and the file tree tints and jumps to them. Wildcards, run detection by regular expression and links between collections are all set here. When a template is adjusted, its recipe tables show as **Computed table** and its remote files as **Linked file**.
 
     The **link check** runs against the files and suggests links: wildcard columns are read from every file name (up to 5000), and content columns past 20 files show "At least N of M". The preview has a **Columns** view and **Compare columns**. Reader options (separator, header, ...) are sniffed and honoured at ingest.
 
-    [![Project Builder, Review & create step: the links, the generated YAML and the Create button](../../images/guides/project-creation/builder_review_light.webp#only-light)](../../images/guides/project-creation/builder_review_light.webp){target=_blank}
-    [![Project Builder, Review & create step: the links, the generated YAML and the Create button](../../images/guides/project-creation/builder_review_dark.webp#only-dark)](../../images/guides/project-creation/builder_review_dark.webp){target=_blank}
+    [![Project Builder, Review & create step: a suggested link, the project file and the ingest command](../../images/guides/project-creation/builder_review_light.webp#only-light)](../../images/guides/project-creation/builder_review_light.webp){target=_blank}
+    [![Project Builder, Review & create step: a suggested link, the project file and the ingest command](../../images/guides/project-creation/builder_review_dark.webp#only-dark)](../../images/guides/project-creation/builder_review_dark.webp){target=_blank}
 
     <span class="ver-badge">v1.24.1+</span> The review shows the written **Project file**, for `depictio ingest --project-config-path`, and **Download YAML** saves it as `<name>.yaml`. The **Template (any folder)** switch shows it as a template instead (`<name>.template.yaml`, for `depictio ingest <folder> --template`). Neither writes `project_type`. Joins are added on the project page, not in the YAML.
 

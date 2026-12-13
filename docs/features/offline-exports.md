@@ -49,8 +49,8 @@ them from there. Nothing in it can be saved back: it is a copy to send, not a wo
 
 ## What you get
 
-[![The export window on My view: 103 of 111 tiles stay interactive, 7 frozen, 1 omitted, and the estimated size](../images/features/offline-exports/static_export_window_light.webp#only-light){ width="780" }](../images/features/offline-exports/static_export_window_light.webp){target=_blank}
-[![The export window on My view: 103 of 111 tiles stay interactive, 7 frozen, 1 omitted, and the estimated size](../images/features/offline-exports/static_export_window_dark.webp#only-dark){ width="780" }](../images/features/offline-exports/static_export_window_dark.webp){target=_blank}
+[![The Export modal: four output cards, Dashboard only picked, its 44 tiles all interactive and the estimated size](../images/features/offline-exports/static_export_window_light.webp#only-light){ width="780" }](../images/features/offline-exports/static_export_window_light.webp){target=_blank}
+[![The Export modal: four output cards, Dashboard only picked, its 44 tiles all interactive and the estimated size](../images/features/offline-exports/static_export_window_dark.webp#only-dark){ width="780" }](../images/features/offline-exports/static_export_window_dark.webp){target=_blank}
 
 | Card | File | Who may export |
 |------|------|----------------|

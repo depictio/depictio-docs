@@ -40,6 +40,8 @@ from PIL import Image
 from playwright.sync_api import Locator, Page, sync_playwright
 
 BASE_URL = os.environ.get("BASE_URL", "http://127.0.0.1:8058").rstrip("/")
+# The standalone Project Builder (depictio project-builder ~/runs/ampliseq_megatest --port 8139).
+BUILDER_URL = os.environ.get("BUILDER_URL", "http://127.0.0.1:8139").rstrip("/")
 TARGET_URL = os.environ.get("TARGET_URL", "http://127.0.0.1:8059").rstrip("/")
 # TARGET_URL may name a host that only exists here (https://depictio.lab-b.org): TARGET_RESOLVE is the
 # address:port Chromium resolves it to (a TLS endpoint forwarding to the target), so its pages are
@@ -225,24 +227,28 @@ def import_dialog(page: Page, tab: str) -> Locator:
 
 
 def builder(page: Page, step: int) -> None:
-    """1: source; 2: a collection being defined (sequencing runs, sample_qc.tsv); 3: review."""
-    new_project(page, "QC study, read by the builder", "~/runs/qc_study")
-    page.get_by_role("button", name="Open the Project Builder").click()
-    page.wait_for_timeout(4000)
-    if step == 1:
+    """The standalone Project Builder at BUILDER_URL, started on the ampliseq megatest of the
+    workshop (`depictio project-builder ~/runs/ampliseq_megatest`). 2: the Workflow step;
+    3: two collections added (overall_summary.tsv, input/Metadata_full.tsv); 4: review."""
+    goto(page, "/projects/build", base=BUILDER_URL)
+    page.get_by_test_id("builder-project-name").fill("Soil microbiome 16S")
+    page.get_by_test_id("builder-next").click()
+    page.wait_for_timeout(1500)
+    if step == 2:
         return
-    page.get_by_role("button", name="Next").click()
-    page.get_by_role("textbox", name="Structure").click()
-    page.get_by_role("option", name="Sequencing runs").click()
-    page.get_by_text("run_01", exact=True).first.click()
-    page.get_by_text("sample_qc.tsv", exact=True).first.click()
-    page.get_by_text("Scan (pattern)", exact=True).click()
-    page.get_by_role("textbox", name="Tag").fill("sample_qc")
-    page.wait_for_timeout(2000)
-    if step == 3:
-        page.get_by_role("button", name="Add to main").click()
-        page.get_by_role("button", name="Review & create").last.click()
-        page.wait_for_timeout(4000)
+    page.get_by_test_id("builder-next").click()
+    page.wait_for_timeout(1500)
+    page.get_by_text("overall_summary.tsv", exact=True).click()
+    page.wait_for_timeout(1500)
+    page.get_by_role("button", name="Add to main").click()
+    page.get_by_text("input", exact=True).click()
+    page.get_by_text("Metadata_full.tsv", exact=True).click()
+    page.wait_for_timeout(1500)
+    page.get_by_role("button", name="Add to main").click()
+    page.wait_for_timeout(2500)
+    if step == 4:
+        page.get_by_test_id("builder-next").click()
+        page.wait_for_timeout(3000)
 
 
 @shot("project-creation", "read_in_place_url")
@@ -274,9 +280,9 @@ for _topic, _name, _flow in [
     ("project-creation", "export_zip", lambda p: settings(p, SOIL, "Export")),
     ("project-creation", "import_from_instance", lambda p: import_dialog(p, "From another instance")),
     ("project-creation", "import_from_zip", lambda p: import_dialog(p, "From a ZIP file")),
-    ("project-creation", "builder_source", lambda p: builder(p, 1)),
-    ("project-creation", "builder_collections", lambda p: builder(p, 2)),
-    ("project-creation", "builder_review", lambda p: builder(p, 3)),
+    ("project-creation", "builder_workflow", lambda p: builder(p, 2)),
+    ("project-creation", "builder_collections", lambda p: builder(p, 3)),
+    ("project-creation", "builder_review", lambda p: builder(p, 4)),
 ]:
     shot(_topic, _name)(_flow)
 
