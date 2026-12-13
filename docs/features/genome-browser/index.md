@@ -29,7 +29,7 @@ nf-core/chipseq, Locus tab: the lanes above are a `genome_view` tile (GenomeSpy)
 
 The lanes show every library's calls along the chromosome; the browser shows the tracks of one region. Each drives the other:
 
-- **Lanes to browser**: brush a region on the lanes and the browser opens on it. The browser does not filter on the region, so every track stays open ([Navigator](navigator.md)).
+- **Lanes to browser**: brush a region on the lanes and the browser opens on it. The browser moves to the region but does not filter its tracks on it, so every track stays open ([Navigator](navigator.md)).
 - **Browser to lanes**: the browser's window is drawn as a band on every lane.
 - **Browser to dashboard**: a click on a feature filters the dashboard on its track's sample, and the lanes keep that sample's calls ([Browser to dashboard](browser-to-dashboard.md)).
 - **Dashboard to browser**: filters pick the tracks, and a picked row moves the browser ([Table to browser](table-to-browser.md)).
@@ -276,6 +276,22 @@ A custom assembly has no gene search; type a locus instead.
 | `placement` | `grid`, or `floating` to keep the browser on screen across tabs |
 
 The component builder has a *Genome browser* type with the same settings.
+
+??? note "All `jbrowse` keys"
+
+    --8<-- "_model-reference/components/jbrowse.md"
+
+??? note "`locus_from` keys"
+
+    One source, or a list of them.
+
+    --8<-- "_model-reference/components/JBrowseLocusSource.md"
+
+??? note "`display` keys"
+
+    Defaults per kind of track. A reader's own choice in the tile menu wins.
+
+    --8<-- "_model-reference/components/JBrowseDisplaySettings.md"
 
 ---
 

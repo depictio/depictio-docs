@@ -247,6 +247,11 @@ as two ordinary filters on the track's own collection, both under the source
 - a chromosome multi-select on the track's chromosome column;
 - a `[start, end]` range on its position column, applied as `start <= position <= end`.
 
+Whether a brush publishes a region is the `region_filter_enabled` key of the
+[Genome view](advanced-visualizations.md#genome-view) and [Ideogram](advanced-visualizations.md#ideogram)
+(`true` by default). The [genome browser](genome-browser/index.md) can publish one too: its
+**Use this region** action sends the window on screen, on the columns of its `locus_from`.
+
 Other tiles on the same collection narrow straight away. Tiles on another collection follow
 through a [region link](cross-dc-filtering.md#region-links), which renames the two filters
 onto that collection's own coordinate columns. Clearing the brush clears both halves.
@@ -263,7 +268,10 @@ at 100 %. So the region is scoped:
 | Genome tracks and other genomic advanced visualizations, tables | Yes |
 | Figures | Only when an encoding (`x`, `y`, `color`, ...) names the region's chromosome or position column |
 | Cards | No, unless the card sets `follow_region_filter: true` |
-| Interactive filters | No: their options stay those of the whole collection, so a chromosome picker keeps offering every chromosome |
+| Interactive filters | No: their options stay those of the whole collection, so a chromosome picker keeps offering every chromosome, unless the filter sets `follow_region_filter: true` |
+| [Genome browser](genome-browser/index.md) | It moves to the region and filters none of its tracks |
+
+A figure, a card or an interactive filter opts in with `follow_region_filter: true`.
 
 Every other active filter (dropdowns, selections, groups) still applies to all of them as
 usual; only the region pair is held back. The same rule runs in the viewer and on the
