@@ -442,6 +442,7 @@ nav:
       - Components:
           - Component types: features/components.md
           - Advanced visualizations: features/advanced-visualizations.md
+          - Advanced visualization keys: features/advanced-visualizations-config.md
           - Export and embedding: features/component-export.md
       - Data and filtering:
           - Selection filtering: features/interactive-selection-filtering.md

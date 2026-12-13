@@ -401,6 +401,8 @@ entry. A role `x` binds through the `config` key `x_col`:
     significance_col: padj
 ```
 
+Every key a kind accepts, with its type and default, is listed on [Advanced visualization keys](advanced-visualizations-config.md).
+
 Every entry below follows the same layout: a version badge (<span class="ver-badge">v1.19.0+</span>
 means available since that release), a screenshot, its input table (one row per column:
 the **Column** name as in its YAML example, the **Config key** that binds it, its **Need**
