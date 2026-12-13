@@ -73,6 +73,14 @@ See [Performance & Scaling](../../features/performance.md) for the thresholds.
 
 From a project's **Runs** tab, **Compare** opens a dashboard with one run's changes marked. See [Runs and run comparison](../../features/runs.md).
 
+### Notes <small>(v0.2.0+)</small> { #notes }
+
+The round **edit note** button at the bottom right opens the dashboard's **Notes & Documentation**, a rich-text page kept with the dashboard (`notes_content`): what the data is, how to read it, who to ask. It opens as a drawer from the bottom, can go full screen, and remembers per dashboard whether it was open.
+
+Everyone who can see the dashboard can read the notes. Only its owners edit them, with a toolbar for headings, lists, quotes, code and links; the text saves on its own about a second after you stop, and the header says when (*Saved at ...*). Others see a *Read-only* badge. Each save is recorded as a [version](../../features/versioning.md), and the notes seed the intro of an [offline report](../../features/offline-exports.md#report-editor).
+
+The notes are not shown while you preview an earlier version.
+
 ### Catch up on what changed { #whats-new }
 
 The **What's new** key in the header counts the changes since your last visit: new data, edited components, new comments. Its panel shows them on the figures with **Off**, **Overlay** or **Split**, and **Before | Now** draws one tile as it was and as it is. The **Notifications** bell lists every dashboard and project that changed. See [What's new](../../features/whats-new.md).
