@@ -298,6 +298,12 @@ Keys, sign-in modes and OpenID Connect single sign-on. The modes are compared in
 | `DEPICTIO_AUTH_PASSWORD_LOGIN_DISABLED` | `false` | Close email and password sign-in so SSO is the only way in. Ignored unless at least one OIDC provider is enabled and configured. See [Password sign-in](../usage/guides/authentication-modes.md#password-login) |
 | `DEPICTIO_AUTH_PROVISIONING_API_KEY` | - | Shared secret for pipeline-side user provisioning (`POST /auth/provision_user`). Scoped to provisioning only, kept separate from the internal API key. Also accepted as `DEPICTIO_AUTH_PROVISIONING_API_KEY_ENV`. **The provisioning endpoints are disabled while this is unset.** See [Pipeline provisioning](../usage/guides/authentication-modes.md#pipeline-provisioning-and-magic-links-v113) |
 | `DEPICTIO_AUTH_MAGIC_LINK_EXPIRY_MINUTES` | `15` | Lifetime of a single-use magic-link login ticket |
+| `DEPICTIO_AUTH_ANONYMOUS_PUBLIC_PROJECTS_ENABLED` | `false` | Let project owners choose **Public** on an instance behind sign-in: anyone, without an account, reads such a project read-only. Ignored in public and single-user mode. See [Project visibility](../usage/administration/project-visibility.md#public-behind-sign-in) (v1.25.0+) |
+| `DEPICTIO_AUTH_INTERNAL_ANONYMOUS_ENABLED` | `false` | Let token-less visitors from the allowed networks read the projects whose owner opted in, read-only. Needs the two lists below; ignored in public and single-user mode. See [Internal read-only access](../usage/administration/internal-readonly-access.md) (v1.25.0+) |
+| `DEPICTIO_AUTH_INTERNAL_ANONYMOUS_ALLOWED_NETWORKS` | _(empty)_ | Visitors' networks as comma-separated CIDRs. Empty keeps the feature off; `/0` and malformed entries stop the server |
+| `DEPICTIO_AUTH_INTERNAL_ANONYMOUS_ALLOWED_HOSTS` | _(empty)_ | **Required with the switch.** Host names visitors use (the `Host` header), comma-separated. Empty keeps the feature off |
+| `DEPICTIO_AUTH_INTERNAL_ANONYMOUS_TRUSTED_PROXIES` | _(empty)_ | Reverse proxies, as comma-separated CIDRs, whose `X-Forwarded-For` and `X-Real-IP` are believed. A proxy left out that forwards those headers is refused |
+| `DEPICTIO_AUTH_INTERNAL_ANONYMOUS_EXPORTS_ENABLED` | `false` | Second opt-in: also allow offline copies and report renders to those visitors |
 
 !!! warning "`DEPICTIO_AUTH_SAML_*` was removed"
     SAML sign-in is gone. A server that still finds `DEPICTIO_AUTH_SAML_*` variables ignores them
@@ -558,11 +564,11 @@ pairing keys and do not belong in `backend.env`: pass them through a Secret. See
 
 The serverless dashboard file, the Quarto document and rendered report, the report editor and
 the files offered to visitors of public projects. All off by default. Set them on the API and
-the worker. See [Offline exports](../features/offline-exports.md).
+the worker; with Helm, under `backend.env`, which reaches both since v1.24.15. See [Offline exports](../features/offline-exports.md).
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `DEPICTIO_STATIC_EXPORT_ENABLED` | `false` | Serve the serverless dashboard export and the runtime a report embeds. Off, the routes answer `404` and the viewer hides the export. The CLI commands do not read it |
+| `DEPICTIO_STATIC_EXPORT_ENABLED` | `false` | Serve the serverless dashboard export and the runtime a report embeds. Off, the routes answer `404` and the viewer hides the export. `depictio dashboard export-static` and `combine-report` do not read it; `dashboard export --format static` goes through the API and does |
 | `DEPICTIO_STATIC_EXPORT_PUBLIC_DOWNLOAD_ENABLED` | `false` | Offer offline files to visitors of public projects. Needs `DEPICTIO_STATIC_EXPORT_ENABLED` (v1.24.1+) |
 | `DEPICTIO_STATIC_EXPORT_PUBLIC_DOWNLOAD_DEFAULT` | `true` | A public project offers them until its owner decides. `false`: each owner turns it on (v1.24.1+) |
 | `DEPICTIO_STATIC_EXPORT_PUBLIC_DOWNLOAD_PER_IP_PER_MINUTE` | `10` | Ready-copy downloads per address per minute. Refused (503) with Redis unreachable (v1.24.1+) |
