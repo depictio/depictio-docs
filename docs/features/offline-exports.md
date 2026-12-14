@@ -36,21 +36,21 @@ HTML, PDF), and **Report + dashboard** puts both in one file.
 [![Dashboard settings, Export: Ready to download with its three files, and Your own view folded below](../images/features/offline-exports/settings_export_light.webp#only-light){ width="860" }](../images/features/offline-exports/settings_export_light.webp){target=_blank}
 [![Dashboard settings, Export: Ready to download with its three files, and Your own view folded below](../images/features/offline-exports/settings_export_dark.webp#only-dark){ width="860" }](../images/features/offline-exports/settings_export_dark.webp){target=_blank}
 
-1. Open the dashboard and its **Settings** (the gear), then **Export**.
+1. Open the dashboard and its **Settings** (the gear), then **Export**: one window for every output <small>(v1.24.11+)</small>, **Dashboard only** being the fourth card. With the notebook export off on the server, only the dashboard alone is offered.
 2. Where the project keeps a ready copy (a public project, see
    [below](#public-visitors)), **Ready to download** comes first (v1.24.2+): each file
    downloads at once. Open **Your own view** for the format cards.
 3. Pick a format card. **Report + dashboard** is the one to send.
 4. Read the summary (which tiles stay interactive, the estimated size), then export.
-5. Download the file when the job is done.
+5. The window then shows "<file> is ready": click **Download**. The file is no longer downloaded by itself.
 
 The file opens on the filters you had when you clicked (v1.24.0+), and a reader can change
 them from there. Nothing in it can be saved back: it is a copy to send, not a workspace.
 
 ## What you get
 
-[![The export window on My view: 103 of 111 tiles stay interactive, 7 frozen, 1 omitted, and the estimated size](../images/features/offline-exports/static_export_window_light.webp#only-light){ width="780" }](../images/features/offline-exports/static_export_window_light.webp){target=_blank}
-[![The export window on My view: 103 of 111 tiles stay interactive, 7 frozen, 1 omitted, and the estimated size](../images/features/offline-exports/static_export_window_dark.webp#only-dark){ width="780" }](../images/features/offline-exports/static_export_window_dark.webp){target=_blank}
+[![The Export modal: four output cards, Dashboard only picked, its 44 tiles all interactive and the estimated size](../images/features/offline-exports/static_export_window_light.webp#only-light){ width="780" }](../images/features/offline-exports/static_export_window_light.webp){target=_blank}
+[![The Export modal: four output cards, Dashboard only picked, its 44 tiles all interactive and the estimated size](../images/features/offline-exports/static_export_window_dark.webp#only-dark){ width="780" }](../images/features/offline-exports/static_export_window_dark.webp){target=_blank}
 
 | Card | File | Who may export |
 |------|------|----------------|

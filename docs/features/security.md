@@ -441,7 +441,7 @@ is a disclosure.
 - Only the three configured hosts are contacted, redirects included and each re-checked.
 - A model is capped in size (`MAX_BYTES`), each call and each request in time, and a body
   with no `ATOM` record is refused.
-- Anonymous visitors of a public instance get a 403, so only signed-in users trigger calls.
+- In public mode, anonymous and temporary visitors <small>(v1.24.14+)</small> read only structures already cached: otherwise a 403, with no ESMFold or AlphaFold call and no bucket write. So only signed-in users trigger calls.
 - Models are cached in the instance bucket; failures are not.
 - The tile names the service it called, with the endpoint under *Technical details*, and
   credits the model.

@@ -53,7 +53,7 @@ The template is not modified. Each collection is pointed at the prefix:
 | `indexed_file` | Not supported yet: a required one stops the run, an optional one is skipped. `--bind` it to a local folder |
 
 ??? info "Limits and edge cases"
-    - A `sequencing-runs` workflow keeps its runs: each first-level folder matching `runs_regex` is a run. Elsewhere, files carry `remote` as `depictio_run_id`.
+    - A `sequencing-runs` workflow keeps its runs: each first-level folder matching `runs_regex` is a run. Elsewhere, files carry `remote` as `depictio_run_id`, and a flat `s3://` prefix stores one run per workflow so the [Runs tab](../../features/runs.md#the-runs-tab) fills <small>(v1.24.13+)</small>: refresh the data or ingest again for an existing project.
     - MultiQC reports are downloaded to a temporary copy within `DEPICTIO_REMOTE_MAX_DOWNLOAD_BYTES`; one that does not fit is skipped.
     - A `single` collection pointing at a local file (`--var METADATA_FILE=/data/meta.tsv`) becomes a `url` scan, which refuses it: `--bind metadata=/data/meta.tsv` instead.
     - The data root listing stops at 100,000 objects, and each `s3_prefix` scan at its `max_files` (10,000).
@@ -162,7 +162,7 @@ depictio manifest from-table samplesheet.csv --id-col sample --base-url s3://my-
 | `s3://bucket/prefix` | The server may read the bucket ([rules](#reading-s3-buckets)), or you give its keys ([Private bucket](#private-bucket-at-creation)) |
 | `/path/to/run` | Only on a [`depictio local`](../../installation/local.md) server, below your home folder or a folder added with [`--data-root-allow`](../../installation/local.md#up-options) |
 
-The variables and collection locations must stay inside the run folder; the CLI has no such limit.
+The variables and collection locations must stay inside the run folder; the CLI has no such limit. `METADATA_FILE` may also be a public `https` URL <small>(v1.24.7+)</small>, when the server's remote-fetch rules accept it: `GROUP_COL` and `ANNOTATION_COLS` are then read from it.
 
 **Checks** compares the run with the template, one line each: **Pipeline**, **Version**, **Engine**, **Tasks**, **Folder**, **Input files**, **Samples**, **Collections**. The verdict is **Exact match**, **Closest available version** or **Different version**. Each collection then shows where it **Looks in** and what it found: **Found**, **Not found**, **Optional, not found**. The eye beside a file previews its first rows. When nothing matched, **Nothing to ingest in this folder** blocks the next step.
 

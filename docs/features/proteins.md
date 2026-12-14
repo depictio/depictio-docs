@@ -130,6 +130,8 @@ and tries, first hit wins:
 3. UniProt, gene and taxon to an accession, then AlphaFold DB;
 4. ESMFold, for a sequence of at most 400 residues.
 
+In public mode, visitors (anonymous or temporary) <small>(v1.24.14+)</small> only read structures already in that cache, and get a 403 otherwise: a signed-in user must open a structure once before visitors see it.
+
 The tile credits the service it used. A `pae_matrix` has no resolver path. See
 [External structure services](security.md#structure-resolver) for what leaves the server and
 the [environment reference](../installation/env-reference.md#structure-resolver) for the settings.

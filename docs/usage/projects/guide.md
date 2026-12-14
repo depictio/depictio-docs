@@ -139,7 +139,7 @@ A YAML file describes the project and `depictio ingest` creates it.
     depictio ingest /data/my_ampliseq_run --template nf-core/ampliseq/2.16.0
     ```
 
-    One command resolves the template's variables, creates the project, runs its recipes and imports its dashboards. Without `--template`, the template is detected from the folder, and a folder none fits gets one [composed from the catalog](composed-dashboards.md). The folder can be an `s3://` prefix, see [Remote data](remote-data.md). Full reference: [Templates](templates.md).
+    One command resolves the template's variables, creates the project, runs its recipes and imports its dashboards. Without `--template`, the template is detected from the folder, and a folder none fits gets one [composed from the catalog](composed-dashboards.md). The folder can be an `s3://` prefix, see [Remote data](remote-data.md). Full reference: [Templates](templates.md). A template ingestion creates a **Private** project <small>(v1.24.7+)</small>: add `--public` to share it with every user.
 
 `--dry-run` previews without contacting the server, and `--skip STEP` leaves steps out (see [Skipping steps](../../depictio-cli/usage.md#skipping-steps)). Running the same command again with `--update-config` refreshes the project and keeps its dashboards ([Refreshing a project](../../depictio-cli/usage.md#refreshing-a-project)).
 
@@ -222,20 +222,22 @@ For a folder no shipped template fits, the Project Builder lets you define the c
 
 === "In the app"
 
-    [![Project Builder, Source & project step: the data root and the project fields](../../images/guides/project-creation/builder_source_light.webp#only-light)](../../images/guides/project-creation/builder_source_light.webp){target=_blank}
-    [![Project Builder, Source & project step: the data root and the project fields](../../images/guides/project-creation/builder_source_dark.webp#only-dark)](../../images/guides/project-creation/builder_source_dark.webp){target=_blank}
+    [![Project Builder, Workflow step: the workflow's name, engine and folder structure, with the workflows on the right](../../images/guides/project-creation/builder_workflow_light.webp#only-light)](../../images/guides/project-creation/builder_workflow_light.webp){target=_blank}
+    [![Project Builder, Workflow step: the workflow's name, engine and folder structure, with the workflows on the right](../../images/guides/project-creation/builder_workflow_dark.webp#only-dark)](../../images/guides/project-creation/builder_workflow_dark.webp){target=_blank}
 
-    Pick **Custom workflows** for a folder, then **Open the Project Builder** (or go to `/projects/build`). Three steps: **Source & project**, **Data collections**, **Review & create**. Start from scratch, from a folder or from a shipped template; a GitHub URL fills the workflow's metadata from its RO-Crate or Nextflow manifest.
+    Pick **Custom workflows** for a folder, then **Open the Project Builder** (or go to `/projects/build`). One stepper, the workflow as its own step: **Source & project**, **Workflow**, **Data collections**, **Review & create**. A project name is required before leaving the first step. Start from scratch, from a folder or from a shipped template; a GitHub URL fills the workflow's metadata from its RO-Crate or Nextflow manifest.
 
-    [![Project Builder, Data collections step: a workflow tree, one collection with its path wildcard and the matching files](../../images/guides/project-creation/builder_collections_light.webp#only-light)](../../images/guides/project-creation/builder_collections_light.webp){target=_blank}
-    [![Project Builder, Data collections step: a workflow tree, one collection with its path wildcard and the matching files](../../images/guides/project-creation/builder_collections_dark.webp#only-dark)](../../images/guides/project-creation/builder_collections_dark.webp){target=_blank}
+    [![Project Builder, Data collections step: two collections added to main, their files tinted in the tree](../../images/guides/project-creation/builder_collections_light.webp#only-light)](../../images/guides/project-creation/builder_collections_light.webp){target=_blank}
+    [![Project Builder, Data collections step: two collections added to main, their files tinted in the tree](../../images/guides/project-creation/builder_collections_dark.webp#only-dark)](../../images/guides/project-creation/builder_collections_dark.webp){target=_blank}
 
-    Every collection kind, path wildcards, run detection by regular expression and links between collections.
+    <span class="ver-badge">v1.24.10+</span> A **Runs** panel has an **Add** button per file shape and **Add all as collections**. Each collection lists its matched files, and the file tree tints and jumps to them. Wildcards, run detection by regular expression and links between collections are all set here. When a template is adjusted, its recipe tables show as **Computed table** and its remote files as **Linked file**.
 
-    [![Project Builder, Review & create step: the links, the generated YAML and the Create button](../../images/guides/project-creation/builder_review_light.webp#only-light)](../../images/guides/project-creation/builder_review_light.webp){target=_blank}
-    [![Project Builder, Review & create step: the links, the generated YAML and the Create button](../../images/guides/project-creation/builder_review_dark.webp#only-dark)](../../images/guides/project-creation/builder_review_dark.webp){target=_blank}
+    The **link check** runs against the files and suggests links: wildcard columns are read from every file name (up to 5000), and content columns past 20 files show "At least N of M". The preview has a **Columns** view and **Compare columns**. Reader options (separator, header, ...) are sniffed and honoured at ingest.
 
-    <span class="ver-badge">v1.24.1+</span> The review shows the **Project file**, for `depictio ingest --project-config-path`, and **Download YAML** saves it as `<name>.yaml`. The **Template (any folder)** switch shows it as a template instead (`<name>.template.yaml`, for `depictio ingest <folder> --template`). Neither writes `project_type`. Joins are added on the project page, not in the YAML.
+    [![Project Builder, Review & create step: a suggested link, the project file and the ingest command](../../images/guides/project-creation/builder_review_light.webp#only-light)](../../images/guides/project-creation/builder_review_light.webp){target=_blank}
+    [![Project Builder, Review & create step: a suggested link, the project file and the ingest command](../../images/guides/project-creation/builder_review_dark.webp#only-dark)](../../images/guides/project-creation/builder_review_dark.webp){target=_blank}
+
+    <span class="ver-badge">v1.24.1+</span> The review shows the written **Project file**, for `depictio ingest --project-config-path`, and **Download YAML** saves it as `<name>.yaml`. The **Template (any folder)** switch shows it as a template instead (`<name>.template.yaml`, for `depictio ingest <folder> --template`). Neither writes `project_type`. Joins are added on the project page, not in the YAML.
 
 === "Without a server"
 
@@ -246,11 +248,13 @@ For a folder no shipped template fits, the Project Builder lets you define the c
     depictio project-builder ./results            # --out DIR, --port 8129
     ```
 
-    It opens `http://127.0.0.1:8129/projects/build` and writes a template bundle to `<dir>/.depictio/template`. Run it against any server:
+    It opens `http://127.0.0.1:8129/projects/build` and writes `project.yaml`, with real paths, next to the data (`--out` changes the folder). Run it against any server:
 
     ```bash
-    depictio ingest ./results --template ./results/.depictio/template
+    depictio ingest --project-config-path ./results/project.yaml
     ```
+
+    Behind JupyterHub, code-server or Codespaces the proxy is detected, or pass `--base-url` <small>(v1.24.5+)</small>.
 
 ## Data collection types { #type-specific-data-collection-configuration }
 

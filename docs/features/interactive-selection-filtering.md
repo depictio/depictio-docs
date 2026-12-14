@@ -194,6 +194,8 @@ Each recoloured figure carries a `by <column>` badge.
 number of categories cannot be known ahead of time, both client and server fall back to an
 overlay rather than faceting an unbounded column.
 
+<span class="ver-badge">v1.24.4+</span> Split also reaches the complex heatmap, MultiQC plots, General Stats, maps, the phylogeny summary and code figures (drawn once per group). Samples in no group get an **Other** panel, and heatmap panels share one row order and colour range.
+
 Since **v1.11.0** every advanced visualization kind has a fixed answer to a group: it
 splits into panels, colours a single panel, or stays whole. A figure the groups cannot
 reach says so with a **not grouped** badge whose tooltip gives the reason, and groups

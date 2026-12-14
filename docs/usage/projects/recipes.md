@@ -374,6 +374,8 @@ Matched files are read individually and concatenated with
 `pl.concat([...], how="diagonal_relaxed")`. `glob_pattern` is mutually
 exclusive with `path` and `dc_ref`.
 
+The collection's lineage card lists the real files a `glob_pattern` source read under **Built from**, relative to the data root, up to 200 per source <small>(v1.24.13+)</small>. A project ingested earlier shows the pattern until its data is refreshed or ingested again.
+
 ### `source_path` (a key the file content lacks) { #source-path }
 
 Some tools write one file per sample and leave the sample out of the file itself: the only
