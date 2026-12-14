@@ -395,6 +395,8 @@ nav:
           - Backup & Restore: usage/administration/backup.md
           - Monitoring (Log & Task): usage/administration/monitoring.md
           - Usage statistics: usage/administration/usage-stats.md
+          - Project visibility: usage/administration/project-visibility.md
+          - Internal read-only access: usage/administration/internal-readonly-access.md
           - Branding: usage/administration/branding.md
           - Groups: usage/administration/groups.md
       - Special Modes:

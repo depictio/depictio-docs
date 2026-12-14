@@ -13,13 +13,50 @@ hide:
     Every release publishes four images, tagged with the version without its `v`:
 
     ```bash
-    ghcr.io/depictio/depictio-api:1.24.3
-    ghcr.io/depictio/depictio-viewer:1.24.3
-    ghcr.io/depictio/depictio-worker:1.24.3
-    ghcr.io/depictio/depictio-cli:1.24.3     # from v1.10.0
+    ghcr.io/depictio/depictio-api:1.25.0
+    ghcr.io/depictio/depictio-viewer:1.25.0
+    ghcr.io/depictio/depictio-worker:1.25.0
+    ghcr.io/depictio/depictio-cli:1.25.0     # from v1.10.0
     ```
 
     Before v1.0.0, a single `ghcr.io/depictio/depictio:<version>` image shipped, with `latest`, `stable` and `edge` tags.
+
+---
+
+## **[v1.25.0](https://github.com/depictio/depictio/releases/tag/v1.25.0)** (December 14, 2026)
+
+!!! success "Minor: export a dashboard from the CLI, a country map, several series and hierarchy charts, Excel sheets, project visibility in three positions"
+
+### **✨ New Features**
+
+* **`depictio dashboard export --format`**: a dashboard as `yaml`, `qmd`, `html`, `pdf`, `combined` or `static` from the command line, with `-o`, `--theme`, `--pdf-style`, `--timeout` and `--poll-interval`. It uses the export API, so the server's export switches still apply. [Offline exports](../features/offline-exports.md#cli-export), [CLI reference](../depictio-cli/usage.md#dashboard-export) ([#1517](https://github.com/depictio/depictio/pull/1517))
+* **Country-level world map without a GeoJSON**: `map_type: choropleth_country` reads ISO 3, ISO 2 or country names, with `geo_scope`, `geo_projection`, `choropleth_aggregation` (`mean`, or `mode` for categories) and `value_format`; a badge lists the values that match no country. [Country-level world map](../features/components.md#country-map) ([#1529](https://github.com/depictio/depictio/pull/1529))
+* **Several series in the figure builder**: a multi-select Y axis for bar, line, scatter and area, a secondary Y axis with its own chart type and statistic for bar, line and scatter, and new **sunburst** and **treemap** figures with ordered levels. [Several series and hierarchies](../features/components.md#series-and-hierarchies) ([#1531](https://github.com/depictio/depictio/pull/1531))
+* **Guided shapes for advanced visualizations**: the kind picker says why a kind does not fit and shows the expected table shape with an example CSV; the hierarchical heatmap accepts a long list as well as a matrix, with a method and a distance per axis; the Sankey has an optional flow-weight column. [Hierarchical heatmap](../features/advanced-visualizations.md#hierarchical-heatmap), [Sankey](../features/advanced-visualizations.md#sankey) ([#1530](https://github.com/depictio/depictio/pull/1530))
+* **Multi-sheet Excel upload**: dropping an `.xlsx` shows a sheet picker with a preview and creates one table per ticked sheet; Project Builder tables take a sheet name. A plain folder still reads only the first sheet. [Excel workbooks](../usage/projects/guide.md#excel-workbooks) ([#1528](https://github.com/depictio/depictio/pull/1528))
+* **Project visibility in three positions** (Private, Instance, Public): the Permissions page replaces the single public switch; **Public** behind sign-in is off by default and needs `DEPICTIO_AUTH_ANONYMOUS_PUBLIC_PROJECTS_ENABLED`. [Project visibility](../usage/administration/project-visibility.md) ([#1532](https://github.com/depictio/depictio/pull/1532))
+* **Internal read-only access** (off by default): visitors from allowed networks read the projects whose owner opted in, without signing in and read-only, with offline exports as a second opt-in; the chart gains an `extraIngresses` value. [Internal read-only access](../usage/administration/internal-readonly-access.md) ([#1532](https://github.com/depictio/depictio/pull/1532))
+
+### **🚀 Improvements**
+
+* **Inter everywhere**, with chart text slightly larger and set in one place; a brand font still wins. [Typography](../features/components.md#typography) ([#1535](https://github.com/depictio/depictio/pull/1535))
+* **Dashboard polish**: even 12 px gaps between tiles, evenly spread slider labels, the Sankey sort by total flow kept on the canvas, a donut that hides an "other" under 0.5 %, table headers that no longer collide with their filter icon, and text tiles that fit in the editor as in the viewer. ([#1536](https://github.com/depictio/depictio/pull/1536))
+
+---
+
+## **[v1.24.15](https://github.com/depictio/depictio/releases/tag/v1.24.15)** (December 14, 2026)
+
+!!! success "Patch: project access enforced on a deprecated export route, Helm forwards the export flags, a light HTML report, a daily security watch"
+
+### **🔒 Security**
+
+* **Project access is enforced on `GET /dashboards/{id}/yaml/family`** (deprecated): before, any signed-in user could export any dashboard family. ([#1534](https://github.com/depictio/depictio/pull/1534))
+* **A daily security watch** of the lockfiles and the published images feeds one rolling `security-watch` issue; Dependabot is limited to security updates. [Security](../features/security.md#dependency-monitoring) ([#1556](https://github.com/depictio/depictio/pull/1556))
+
+### **🐛 Bug Fixes**
+
+* **Helm forwards the export flags**: the `DEPICTIO_STATIC_EXPORT_*` and `DEPICTIO_NOTEBOOK_EXPORT_*` keys set in `backend.env` reach the API and the worker, and nothing is written for a key left unset. [Offline exports](../features/offline-exports.md) ([#1519](https://github.com/depictio/depictio/pull/1519))
+* **The exported HTML report opens in the light theme** on a dark system, with a sticky top bar holding the Dashboard and Code icons. ([#1520](https://github.com/depictio/depictio/pull/1520))
 
 ---
 

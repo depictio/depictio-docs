@@ -159,6 +159,17 @@ depictio dashboard import dash.yaml --overwrite
 
 `--overwrite` replaces the dashboard with the same title in the project. Keep the YAML in git and import it on any instance. See [Dashboard YAML](../features/yaml-sync.md).
 
+### Export a report or an offline file { #export-a-report }
+
+Since v1.25.0 the same command writes the formats the web interface's **Export** section offers:
+
+```bash
+depictio dashboard export DASHBOARD_ID --format pdf -o reports/
+depictio dashboard export DASHBOARD_ID --format static -o offline.html
+```
+
+`--format` takes `yaml` (the default), `qmd`, `html`, `pdf`, `combined` and `static`. Everything but `yaml` goes through the server's export API, so the server must have its [export switches](../features/offline-exports.md#cli-export) on. See the [command reference](usage.md#dashboard-export).
+
 ## Administer
 
 ### Back up and restore { #backup-and-restore }

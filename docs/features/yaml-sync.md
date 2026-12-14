@@ -206,7 +206,8 @@ depictio dashboard export <dashboard_id> [OPTIONS]
 | Option            | Description                                  |
 | ----------------- | -------------------------------------------- |
 | `--server`        | `local`, or a CLI configuration file. Default: the default server |
-| `--output`, `-o`  | Output file path (default: `dashboard.yaml`) |
+| `--output`, `-o`  | Output file path, or a directory (default: `dashboard.yaml`) |
+| `--format`, `-f`  | `yaml` (default), or since v1.25.0 `qmd`, `html`, `pdf`, `combined`, `static`: the [offline exports](offline-exports.md#cli-export) |
 
 **Examples:**
 

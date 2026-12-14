@@ -39,7 +39,7 @@ In public or demo mode, only admins can create projects.
 
 === "Upload"
 
-    Drop files or whole folders, up to 50 MB each. Tables (CSV, TSV, Parquet, Feather), MultiQC reports, phylogenetic trees, GeoJSON maps and images are recognised.
+    Drop files or whole folders, up to 50 MB each. Tables (CSV, TSV, Parquet, Feather, Excel), MultiQC reports, phylogenetic trees, GeoJSON maps and images are recognised. A workbook with several sheets asks which ones to read: see [Excel workbooks](#excel-workbooks).
 
 === "Read in place"
 
@@ -158,6 +158,14 @@ A YAML file describes the project and `depictio ingest` creates it.
 - A run whose MultiQC reports name samples already in the project is held back: the **Samples** row lists them. Rename them, or read the run as its own project. When not every report could be read, the check is partial: the row shows **Needs a look** and names the reports it skipped <small>(v1.22.0+)</small>. The **Checks** of a new project made from several runs do the same.
 - Only a project made from a pipeline template takes another run, and only when its collections walk a folder. A project read from an `s3://` run folder cannot.
 - Each run is listed on the project's [Runs](../../features/runs.md) page.
+
+### Excel workbooks <span class="ver-badge">v1.25.0+</span> { #excel-workbooks }
+
+Dropping an `.xlsx` or `.xls` workbook, in **Add data** or when you create a project, lists its sheets instead of reading only the first one. Each sheet has a checkbox, its name, its number of columns and rows, its first column names and an eye icon that previews its first rows. A hidden sheet or one with no rows is not ticked at first, and an empty or unreadable sheet cannot be picked. **Add** and **Next** wait, with the reason "Reading the sheets of the workbook.", while the workbook is being read.
+
+One table collection is created for each ticked sheet, named after the sheet. The picker belongs to the web interface: a plain folder read from disk or a bucket still reads only the first sheet of an `.xlsx` it holds.
+
+For a project written by hand or in the [Project Builder](#project-builder), a table of format `xlsx` or `xls` takes the sheet it reads. In the builder, **Sheet** is the sheet name, the workbook's first sheet when empty, and the project file records it as `polars_kwargs: {sheet_name: ...}` (`sheet_id` counts from 1 and is the alternative; not both). A collection holds one sheet: `sheet_id: 0` and lists of sheets are refused. The server lists a workbook's sheets with `POST /depictio/api/v1/datacollections/excel_sheets`.
 
 ### Edit a table { #edit-a-table }
 
@@ -389,6 +397,8 @@ Structures and PAE matrices are `indexed_file` collections with no index, one fi
 A role goes to a person or to a [group](../administration/groups.md) <small>(v1.18.0+)</small>, from the project's **Permissions** page; a person's role is the highest of their own and their groups'. Sharing goes through **Permissions** only.
 
 **Make this project public**, or `is_public: true`, lets every user read it; only owners and editors can change it.
+
+<span class="ver-badge">v1.25.0+</span> The Permissions page offers three positions instead of one switch: **Private**, **Instance** (every signed-in account) and **Public** (anyone, without an account, read-only, once an administrator allows it). It also has an **Internal read-only access** switch for visitors on the organisation's internal networks, off unless an administrator turns the feature on. See [Project visibility](../administration/project-visibility.md) and [Internal read-only access](../administration/internal-readonly-access.md).
 
 ### Everyone with access <small>(v1.19.0+)</small> { #everyone-with-access }
 

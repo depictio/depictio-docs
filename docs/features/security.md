@@ -114,6 +114,14 @@ Permissions are applied at multiple levels:
 | Manage project settings | Yes | No | No |
 | Manage project members | Yes | No | No |
 
+### Project visibility <span class="ver-badge">v1.25.0+</span> { #project-visibility }
+
+A project is **Private** (its members), **Instance** (every signed-in account) or **Public** (anyone, without an account, read-only). **Public** on an instance behind sign-in is off by default and needs `DEPICTIO_AUTH_ANONYMOUS_PUBLIC_PROJECTS_ENABLED`. The anonymous reader it creates has no write route, no account, admin or token route and no export, and a request that carries a token never becomes it. See [Project visibility](../usage/administration/project-visibility.md).
+
+### Internal read-only access <span class="ver-badge">v1.25.0+</span> { #internal-read-only-access }
+
+Off by default, for an instance behind SSO: visitors from allowed networks and host names can read the projects whose owner opted in, read-only, without signing in. It needs an administrator's networks, trusted proxies and host names, an owner's per-project switch, and the visitor's choice on the sign-in page. Offline exports are a second opt-in. The decision is made by address, so the trusted proxy list matters: a proxy that forwards `X-Forwarded-For` without being listed is refused. See [Internal read-only access](../usage/administration/internal-readonly-access.md) for the settings and the threat model.
+
 ### Group-Based Access <small>(v1.18.0+)</small> { #group-based-access }
 
 A project can be shared with [groups](../usage/administration/groups.md) as owner, editor
@@ -623,6 +631,10 @@ When deploying on Kubernetes:
 - Enable **Pod Security Standards**
 
 ---
+
+## Dependency monitoring { #dependency-monitoring }
+
+The Depictio repository watches what it ships for known vulnerabilities, daily. OSV-Scanner reads the Python and JavaScript lockfiles, Trivy scans the published images for HIGH and CRITICAL findings that have a fix, and a dependency review runs on pull requests that touch a lockfile. The results go to one rolling `security-watch` issue, split into what reaches a shipped artifact and what is development tooling only. Dependabot is limited to security updates, with no routine version pull requests. Nothing is upgraded automatically: each decision is a pull request. If you build your own images, scan them the same way.
 
 ## Security Reporting
 

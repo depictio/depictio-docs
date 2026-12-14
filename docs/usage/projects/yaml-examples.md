@@ -676,6 +676,9 @@ polars_kwargs:
   sheet_id: int            # Excel sheet number, 1-based
                           # Alternative to sheet_name
                           # Example: 1 (first sheet), 2 (second sheet)
+                          # A collection reads one sheet: name it with
+                          # sheet_name or sheet_id, not both; 0 and lists are
+                          # refused. One collection per sheet.
 ```
 
 ### File Scanning Patterns

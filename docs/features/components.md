@@ -106,6 +106,7 @@ Figure components display data visualizations using Plotly charts. They support 
 |----------|-------------|
 | :material-chart-scatter-plot: **Basic Charts** | Scatter, Bar, Line |
 | :material-chart-box: **Statistical** | Histogram, Box |
+| :material-chart-tree: **Hierarchical** <span class="ver-badge">v1.25.0+</span> | Sunburst, Treemap (under the **Advanced** group) |
 | :material-grid-large: **Matrix** | ComplexHeatmap (via [:material-open-in-new: plotly-complexheatmap](https://github.com/weber8thomas/plotly-complexheatmap){ target="_blank" }) |
 <!-- | :material-chart-bell-curve: **Distribution** | Density Heatmap, Density Contour |
 | :material-chart-tree: **Hierarchical** | Treemap, Sunburst | -->
@@ -171,6 +172,43 @@ none while no analysis group is active.
 | `max_points` | Point cap for scatter-family figures before downsampling (v1.3.0+) | Global default (10,000) |
 | `font_scale` | Font-size multiplier for the whole figure layout font: axis labels, ticks and legend. Set from the tile's edit menu, 0.7× to 2×, with a full lite-YAML round trip (v1.8.0+) | Unset (1×) |
 | Theme | Plotly template for this figure. `mantine_light` / `mantine_dark` mean *follow the UI colour scheme*. Unset falls back to the dashboard default, then to [instance branding](../usage/administration/branding.md) (v1.8.0+) | Unset |
+
+### Several series and hierarchies <span class="ver-badge">v1.25.0+</span> { #series-and-hierarchies }
+
+The figure builder draws several series on one chart, and two hierarchy charts. None needs a server setting.
+
+- **Several Y columns**: for Bar, Line, Scatter and Area, **Y axis** is a multi-select. Two or more columns draw one series per column, written as a list in `dict_kwargs.y`.
+- **Secondary Y axis**: for Bar, Line and Scatter, **Secondary Y axis** draws one more column on a right-hand axis, with its own chart type and its own statistic per X value, for example bars of counts with a line of a mean rate. The keys are `y2`, `y2_type` (`line`, `scatter` or `bar`) and `y2_agg` (`sum`, `mean`, `median`, `min`, `max` or `count`; unset draws the rows as they are, except a bar, which sums them). A text column cannot be summed or averaged on the secondary axis: that series is skipped rather than turning the figure into an error.
+- **Sunburst and treemap**: ordered **Levels** (`path`, outermost first), an optional **Size by** column (`values`) and an optional colour. Without a colour column, each top-level branch takes one colour of the dashboard palette, tinted by depth.
+
+```yaml
+- tag: applications-and-success
+  component_type: figure
+  visu_type: bar
+  workflow_tag: python/my_workflow
+  data_collection_tag: applications
+  dict_kwargs:
+    x: year
+    y: applications
+    y2: success_rate
+    y2_type: line
+    y2_agg: mean
+
+- tag: funding-by-continent
+  component_type: figure
+  visu_type: sunburst
+  workflow_tag: python/my_workflow
+  data_collection_tag: applications
+  dict_kwargs:
+    path: [continent, country]
+    values: funding
+```
+
+Where the author sets nothing, series figures and hierarchies get a default look: the shared [palette](../usage/administration/branding.md#plot-palettes) in order, thicker lines, a unified hover with one row per series, the legend in one row above the plot, and a title on each Y axis. With two Y axes, an axis that carries one series takes that series' colour. A rate between 0 and 1 on the right-hand axis starts at zero unless you set a range. See also [Figure style](#figure-style).
+
+### Typography <span class="ver-badge">v1.25.0+</span> { #typography }
+
+The app and its charts use the Inter font, with chart text sizes slightly larger than before, set in one place for every figure, card and advanced visualization. A brand font set under [Branding](../usage/administration/branding.md) still takes precedence. A standalone offline dashboard file does not embed Inter and falls back to the system font; a combined report does embed it.
 
 ### Figure style <small>(v1.14.0+)</small> { #figure-style }
 
@@ -1038,6 +1076,7 @@ When a table has columns that look like a latitude and longitude pair, its page 
 | :material-map-marker: `scatter_map` | Point markers at lat/lon coordinates | Sample locations, site maps |
 | :material-heat-wave: `density_map` | Heatmap overlay from point density | Concentration hotspots |
 | :material-map-legend: `choropleth_map` | Colored polygon regions from GeoJSON | Per-country/region statistics |
+| :material-earth: `choropleth_country` <span class="ver-badge">v1.25.0+</span> | Countries coloured from a column of country codes or names, no GeoJSON | [Country-level world map](#country-map) |
 
 ### Configuration Options
 
@@ -1060,6 +1099,35 @@ Choropleth maps require a GeoJSON FeatureCollection to define region boundaries.
 | URL | `geojson_url` | Public URL to a GeoJSON file |
 | Data Collection | `geojson_dc_tag` | Tag of a `geojson`-type Data Collection in the same project |
 | Inline | `geojson_data` | Embedded GeoJSON dict (large — prefer URL or DC) |
+
+### Country-level world map <span class="ver-badge">v1.25.0+</span> { #country-map }
+
+`map_type: choropleth_country` draws a world map from a table column of countries, with no GeoJSON file to supply: the outline comes with the viewer. The column may hold ISO 3 codes, ISO 2 codes or country names, and `color_column` is optional (without one, the rows of each country are counted).
+
+| Option | Values | Default | Description |
+|--------|--------|---------|-------------|
+| `locations_column` | column name | required | The column holding the countries |
+| `location_mode` | `iso3`, `iso2`, `country_names` | `iso3` | How that column is written |
+| `geo_scope` | `world`, `europe`, `africa`, `asia`, `north america`, `south america` | `world` | The region the map frames. Countries outside it are not drawn |
+| `geo_projection` | `auto`, `robinson`, `natural earth`, `equal earth`, `mercator` | `auto` | `auto` is Robinson for the world and the region's own projection for a region |
+| `choropleth_aggregation` | `count`, `sum`, `mean`, `min`, `max`, `mode` | none | How the rows of one country are combined. `mode` keeps each country's most frequent value and colours the map by category. Everything but `count` needs a `color_column` |
+| `value_format` | a d3 number format, such as `.0%` or `,.0f` | none | The format of the value on the colour bar and in the tooltip |
+
+A badge above the map lists the values that match no country, and the countries that match but are too small to draw on the world outline, so nothing is dropped silently. Selection filtering is not available on this map type. No server flag is needed.
+
+```yaml
+- tag: success-by-country
+  component_type: map
+  workflow_tag: python/my_workflow
+  data_collection_tag: applications
+  map_type: choropleth_country
+  locations_column: country
+  location_mode: country_names
+  geo_scope: europe
+  color_column: success_rate
+  choropleth_aggregation: mean
+  value_format: ".0%"
+```
 
 ### Selection Filtering
 

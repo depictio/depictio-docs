@@ -30,6 +30,9 @@ HTML, PDF), and **Report + dashboard** puts both in one file.
     ```
 
     With Helm they go in `backend.env`; `depictio local up` passes them on from your shell.
+    Since v1.24.15 the chart forwards the `DEPICTIO_STATIC_EXPORT_*` and
+    `DEPICTIO_NOTEBOOK_EXPORT_*` keys set there to both the API and the worker (it writes
+    nothing for a key left unset); before, they did not reach them.
 
 ## Export a dashboard
 
@@ -166,10 +169,44 @@ What a public file leaves out is under
 
 ## From the command line
 
+### Export from any machine <span class="ver-badge">v1.25.0+</span> { #cli-export }
+
+`depictio dashboard export <dashboard-id> --format <format>` does what the **Export** section
+does, from a terminal, against a server named with `--server`. It asks the server's export
+API with the CLI's token, follows the job and downloads the file.
+
+| `--format` | You get | Server switch it needs |
+|------------|---------|------------------------|
+| `yaml` (default) | The dashboard as YAML, for version control and re-import | none |
+| `qmd` | The Quarto document | `DEPICTIO_NOTEBOOK_EXPORT_ENABLED` |
+| `html` | The rendered report | `DEPICTIO_NOTEBOOK_EXPORT_ENABLED`, and `DEPICTIO_NOTEBOOK_EXPORT_RENDER_ENABLED` (on by default) |
+| `pdf` | The report as a PDF | the same two |
+| `combined` | Report + dashboard in one HTML file | the same two, and `DEPICTIO_STATIC_EXPORT_ENABLED` |
+| `static` | The offline dashboard file | `DEPICTIO_STATIC_EXPORT_ENABLED`; owners of the project only, as in the web interface |
+
+The command has no switch of its own: with the matching server flag off, the export is
+refused as it is in the viewer. Other options:
+
+- `-o`, `--output`: the file, or a directory to put it in. By default `dashboard.yaml` for
+  YAML, and otherwise the name the server gives, taken from the dashboard's title.
+- `--theme paper|classic`: the look of a report (`qmd`, `html`, `pdf`, `combined`).
+- `--pdf-style color|mono`: the colours of a PDF, `mono` for printing.
+- `--timeout` (600 seconds) and `--poll-interval` (2 seconds): how long to wait for a
+  rendered export, and how often to check its progress.
+
+```bash
+depictio dashboard export 6824cb3b89d2b72169309737 --server local --format html
+depictio dashboard export 6824cb3b89d2b72169309737 --format pdf --pdf-style mono -o reports/
+depictio dashboard export 6824cb3b89d2b72169309737 --format static -o offline.html
+```
+
+### On the instance host
+
 `depictio dashboard export-static` builds the same file on the instance host, with
 `--check` to print the tile verdicts first, and `depictio dashboard combine-report` turns a
 rendered report into a report + dashboard file. Neither reads the server switches. See the
-[CLI reference](../depictio-cli/usage.md#dashboard-export-static).
+[CLI reference](../depictio-cli/usage.md#dashboard-export-static) and, for `export`, its
+[reference entry](../depictio-cli/usage.md#dashboard-export).
 
 ## Further reading
 

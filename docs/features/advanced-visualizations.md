@@ -476,6 +476,8 @@ folded. A badge says what a suggestion rests on:
 | **Fits your selection** | Another tile on the tab emits a selection the kind can follow, as for a [Record card](#record-card) |
 | **Weak** | Pickable, but a required role has no good column |
 
+<span class="ver-badge">v1.25.0+</span> A kind that does not fit the table says why, in a line of text on its tile, instead of being left out without a word. Selecting a kind shows what it expects: a short description of the table shape, a preview of each example, and an **Example CSV** button that downloads a small file of that shape. The Hierarchical heatmap and the Sankey have one today.
+
 ---
 
 ## :material-scale-unbalanced: Differential analysis { #differential-analysis }
@@ -1952,7 +1954,7 @@ A clustered matrix with dendrograms and annotation tracks, computed on the serve
 ![Hierarchical heatmap](../images/guides/advanced-visualizations/complex_heatmap_light.webp#only-light){ data-title="Hierarchical heatmap" .viz-shot loading=lazy }
 ![Hierarchical heatmap](../images/guides/advanced-visualizations/complex_heatmap_dark.webp#only-dark){ data-title="Hierarchical heatmap" .viz-shot loading=lazy }
 
-**Input:** one row per sample, one numeric column per gene (wide format).
+**Input:** one row per sample, one numeric column per gene (wide format), or, since v1.25.0, a long list (see [Long list](#heatmap-long-list)).
 
 | Column | Config key | Need | Type | Example |
 |---|---|---|---|---|
@@ -1964,8 +1966,19 @@ A clustered matrix with dendrograms and annotation tracks, computed on the serve
 
 **Controls**
 
-- Primary: Normalisation, Clustering method, Cluster rows, Cluster columns
+- Primary: Normalisation, Clustering method, Distance, Cluster rows, Cluster columns
 - Cosmetic: Row annotations, column annotations
+
+**Per-axis clustering** <span class="ver-badge">v1.25.0+</span>: the tile settings have a **Per-axis clustering** group with a method and a distance for the rows and another pair for the columns. Each reads **Same as above** by default and then follows the general method and distance. Method: `ward`, `single`, `complete` or `average` (`cluster_method`, `row_cluster_method`, `col_cluster_method`). Distance: `euclidean`, `correlation` or `cosine` (`cluster_metric`, `row_cluster_metric`, `col_cluster_metric`).
+
+**Long list** { #heatmap-long-list } <span class="ver-badge">v1.25.0+</span>: a table with one line per (row, column) pair, such as funder, country and success rate, does not have to be pivoted first. In the builder, **Table shape** switches between **Matrix** and **Long list**. A long list takes a row column, a column column, a value column and an aggregation for the lines that share a pair (average, add, count or keep first). The server pivots it before drawing; a pair with no line is drawn as no data. With **count**, the value column can be left out. The row and column columns cannot be picked as annotations. In YAML:
+
+| Config key | Role |
+|---|---|
+| `long_row_column` | Column whose values become the rows |
+| `long_col_column` | Column whose values become the columns |
+| `long_value_column` | Numeric column that fills the cells; optional with `long_aggregation: count` |
+| `long_aggregation` | `mean` (default), `sum`, `count` or `first` |
 
 **Height** <span class="ver-badge">v1.19.3+</span>: `max_rows` (3 to 16) lets the tile grow to fit a large matrix, up to that many grid rows; unset, it keeps its layout height and only shrinks for a small matrix. `min_cell_px` (2 to 40, 12 when unset) is the shortest row height the tile asks the grid for.
 
@@ -2034,7 +2047,7 @@ Categorical flow across ordered levels, such as sample to lineage to clade.
 | Column | Config key | Need | Type | Example |
 |---|---|---|---|---|
 | `qc_status`, `lineage`, `clade` | `step_cols` | required, 2 or more, in order | String | `pass`, `XBB.1.5` |
-| `count` | `value_col` | optional, link weight; unset counts rows | Numeric | `12` |
+| `count` | `value_col` | optional, link weight (**Flow weight column** in the builder, v1.25.0+); unset counts rows | Numeric | `12` |
 
 **Compatible inputs:** Any tidy table with ordered categorical columns (nf-core/viralrecon QC, Pangolin and Nextclade).
 

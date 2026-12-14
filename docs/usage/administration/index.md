@@ -1,7 +1,7 @@
 ---
 title: Administration
 icon: material/shield-account
-description: Migration, backups, monitoring, usage statistics, branding, groups, admin tables and the Activity page.
+description: Migration, backups, monitoring, usage statistics, project visibility, internal read-only access, branding, groups, admin tables and the Activity page.
 glightbox: true
 ---
 
@@ -42,6 +42,22 @@ Running a Depictio deployment: moving and protecting its data, watching its work
     Who uses the instance and what they open, kept in your own database.
 
     [:octicons-arrow-right-24: Usage](usage-stats.md)
+
+-   :material-eye-outline:{ .lg .middle .dp-green } **Project visibility**
+
+    ---
+
+    Private, Instance or Public: who may read a project, and Public behind sign-in.
+
+    [:octicons-arrow-right-24: Visibility](project-visibility.md)
+
+-   :material-lan-connect:{ .lg .middle .dp-orange } **Internal read-only access**
+
+    ---
+
+    Let visitors on the internal network read opened projects without signing in.
+
+    [:octicons-arrow-right-24: Internal access](internal-readonly-access.md)
 
 -   :material-palette-outline:{ .lg .middle .dp-purple } **Branding**
 

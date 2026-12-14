@@ -364,5 +364,7 @@ code under `secrets.publicAccessCode`, which keeps it in the Secret.
 
 ## Related
 
+- [Project visibility](../administration/project-visibility.md): Private, Instance and Public, and Public behind sign-in (v1.25.0+)
+- [Internal read-only access](../administration/internal-readonly-access.md): read-only visitors from internal networks on an SSO instance (v1.25.0+)
 - [Configuration Guide](../../installation/configuration.md): full environment variable reference
 - [Environment Reference](../../installation/env-reference.md): all 160+ variables
