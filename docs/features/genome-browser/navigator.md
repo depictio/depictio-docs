@@ -11,7 +11,7 @@ glightbox: true
   <video preload="none" data-autoplay controls muted loop playsinline poster="../../../images/guides/genome-browser/chipseq_peaks.webp" src="../../../images/guides/genome-browser/chipseq_peaks.mp4"></video>
 </figure>
 
-A `genome_view` tile on the same tab draws the calls of every sample along the whole chromosome, with the browser's window as a band. Zoom on the calls, brush one: the browser opens on it. The browser does not filter on the region, so every track stays open.
+A `genome_view` tile on the same tab draws the calls of every sample along the whole chromosome, with the browser's window as a band. Zoom on the calls, brush one: the browser opens on it. The browser only moves to the region and does not filter its tracks on it, so every track stays open. Tiles that draw coordinates or rows of the same collection, such as tables and other genome tiles, do narrow to it ([which components follow a region](../interactive-selection-filtering.md#region-scope)). `region_filter_enabled: false` on the `genome_view` keeps the brush from filtering anything.
 
 ```yaml
 # a tile on the same tab as the browser

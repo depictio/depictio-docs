@@ -62,6 +62,7 @@ overrides that address (a reverse proxy or CDN).
 | `DEPICTIO_FASTAPI_EXTERNAL_PORT` | `8058` | Port for external access |
 | `DEPICTIO_FASTAPI_EXTERNAL_PROTOCOL` | `http` | `http` or `https` |
 | `DEPICTIO_FASTAPI_PUBLIC_URL` | - | Public URL of the API, overriding the three above |
+| `DEPICTIO_FASTAPI_BASE_PATH` | _(empty)_ | URL path prefix the app is served under behind a proxy, such as `/user/me/proxy/8058`. `depictio local up --base-url` sets it (detected on JupyterHub, code-server and Codespaces) (v1.24.13+) |
 | `DEPICTIO_FASTAPI_EXTERNAL_SERVICE` | `false` | `true` when the API runs outside the Compose network |
 | `DEPICTIO_FASTAPI_HOST` | `0.0.0.0` | Bind address of Gunicorn, read by the image's start script |
 | `DEPICTIO_FASTAPI_PORT` | `8058` | Bind port, read by the start script only |
@@ -405,6 +406,7 @@ The worker image's start script reads these, so set them on the **worker** conta
 | `DEPICTIO_CELERY_QUEUES` | `celery` | Queues the worker reads. The ingestion worker sets `ingestion` |
 | `DEPICTIO_CELERY_NODENAME` | `celery@%h` | Node name, so health checks reach one worker |
 | `DEPICTIO_INGESTION_WORKER_CONCURRENCY` | `2` | Compose only: `DEPICTIO_CELERY_WORKERS` of the ingestion worker |
+| `DEPICTIO_EXPORT_WORKER_CONCURRENCY` | `3` | Compose only: `DEPICTIO_CELERY_WORKERS` of the export worker, which reads the `export` and `report` queues (`export` profile) (v1.23.0+) |
 
 `DEPICTIO_CELERY_WORKER_CONCURRENCY`, `_WORKER_POOL`, `_WORKER_PREFETCH_MULTIPLIER`,
 `_WORKER_MAX_TASKS_PER_CHILD`, `_TASK_SOFT_TIME_LIMIT`, `_TASK_TIME_LIMIT`, `_DEFAULT_QUEUE`,
@@ -544,6 +546,7 @@ pairing keys and do not belong in `backend.env`: pass them through a Secret. See
 | `DEPICTIO_MIGRATION_PENDING_TTL_DAYS` | `14` | Days a received push waits for a decision |
 | `DEPICTIO_MIGRATION_INTERRUPTED_AFTER_MINUTES` | `60` | At startup, a push or import idle for longer is marked failed |
 | `DEPICTIO_MIGRATION_MAX_BUNDLE_BYTES` | `10737418240` (10 GiB) | Largest bundle accepted |
+| `DEPICTIO_MIGRATION_MAX_IMPORT_BODY_BYTES` | `52428800` (50 MiB) | Largest JSON body `POST /migrate/import-project` reads. A larger one answers `413` before it is parsed |
 | `DEPICTIO_MIGRATION_STAGING_PREFIX` | `_migration_staging` | Bucket prefix a received bundle is staged under. One path segment |
 | `DEPICTIO_MIGRATION_SPOOL_DIR` | - | Local folder a bundle is built in. Unset: the system temporary folder |
 | `DEPICTIO_MIGRATION_HTTP_TIMEOUT_S` | `60.0` | Timeout of a call to the other instance |
@@ -591,6 +594,12 @@ the worker. See [Offline exports](../features/offline-exports.md).
 | `DEPICTIO_PERFORMANCE_STATIC_BUNDLE_WARN_MB` | `25` | File size above which the export warns but still builds. `0` disables |
 | `DEPICTIO_PERFORMANCE_STATIC_BUNDLE_MAX_MB` | `100` | File size above which the export is refused. `0` disables |
 | `DEPICTIO_PERFORMANCE_STATIC_EXPORT_RETENTION_DAYS` | `7` | Days a built file is kept. `0` keeps it forever |
+| `DEPICTIO_STATIC_OBJECTS_MAX_MB` | `24` | Files a serverless file ships per bundle (structures, images), raw MB (v1.23.0+) |
+| `DEPICTIO_STATIC_OBJECT_MAX_MB` | `8` | Largest single file shipped, whatever budget is left (v1.23.0+) |
+| `DEPICTIO_STATIC_JBROWSE_MAX_MB` | `16` | Track bytes one genome browser tile may ship, inside the bundle's file budget (v1.23.0+) |
+| `DEPICTIO_SERVERLESS_COMPUTE_BUDGET_S` | `120` | Seconds one Celery-computed visualization (clustering, ...) may take during an export; past it the tile is left out of the file (v1.23.0+) |
+| `DEPICTIO_SERVERLESS_COMPUTE_TOTAL_BUDGET_S` | `300` | Seconds all of an export's computes may take together (v1.23.0+) |
+| `DEPICTIO_SERVERLESS_MULTIQC_WAIT_S` | `150` | Seconds an export waits, in all, for cold MultiQC pre-renders (v1.23.0+) |
 | `DEPICTIO_PYODIDE_CACHE` | `~/.cache/depictio/pyodide` | Where the optional Python runtime's files are cached (per version) after their first download |
 | `DEPICTIO_PYODIDE_DIR` | - | Air-gapped instances: a folder holding those files, read only |
 
@@ -812,6 +821,7 @@ Server-side limits and opt-ins for ingestion (v1.15.0+). Everything but the step
 | `DEPICTIO_INGESTION_ASYNC_DELTATABLE_UPSERT` | `false` | Hand the profiling of a written table to the ingestion worker when the CLI asks with `--async-upsert`. Needs `DEPICTIO_JOBS_ENABLED`, without which it stays inline. See [Offloading the table profile](docker.md#async-upsert) |
 | `DEPICTIO_INGESTION_BROWSER_TRIGGER` | `false` | Offer [**Run ingestion**](../features/dashboards.md#run-ingestion) on project pages to owners, editors and admins. Needs `DEPICTIO_JOBS_ENABLED` and `DEPICTIO_INGESTION_ALLOWED_DATA_ROOTS`. See [Starting an ingestion from the browser](docker.md#browser-trigger) |
 | `DEPICTIO_INGESTION_ALLOWED_DATA_ROOTS` | empty | Directories a browser-started ingestion may read, comma-separated or as a JSON list. Every path a project names, and every file its scan registers, must resolve inside one of them. Empty refuses every ingestion |
+| `DEPICTIO_INGEST_MULTIQC_PARSE_WORKERS` | `1` | CLI side: processes parsing MultiQC reports at once during `depictio ingest`. Each holds a whole parsed report in memory, so it is opt-in |
 
 ---
 
@@ -887,6 +897,18 @@ Top-level settings, plus the `DEPICTIO_` variables the server reads directly.
 | `DEPICTIO_DEV_MODE` | `false` | Development mode: the API runs under `uvicorn --reload`, the worker restarts on code changes, telemetry, the guided tours and the landing card are off, and the admin CLI config is re-exported at each start. Not a security switch |
 | `DEPICTIO_DELTA_CACHE_DIR` | `/app/cache/delta_cache` | Local cache of Delta tables read by the API |
 | `DEPICTIO_CODE_MODE_MAX_MEMORY_MB` | `1024` | Address-space budget (MB) for user code in code-mode figures, applied in Celery prefork children where one task runs per process. See [Security](../features/security.md#code-sent-with-a-render) (v1.23.0+) |
+| `DEPICTIO_CODE_MODE_MALLOC_ARENAS` | `2` | glibc malloc arenas for the process running code-mode figures, so that threads share them instead of reserving 64 MiB of address space each, which the memory budget above counts. `0` disables. An exported `MALLOC_ARENA_MAX` wins (v1.24.8+) |
+| `DEPICTIO_CATALOG_SITE_URL` | the release's copy of the [catalog site](../catalog/index.md) | Base URL `depictio catalog` opens and links to, as given (v1.24.7+) |
+
+### Local stack <small>(v1.24.5+)</small> { #local-stack }
+
+Read by `depictio local` on your machine, not by the server images.
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `DEPICTIO_CACHE_DIR` | `$XDG_CACHE_HOME/depictio`, else `~/.cache/depictio` | Where Depictio caches what it downloads, such as the shared services environment |
+| `DEPICTIO_KEYS_DIR` | - | Set by `depictio local up` to `<home>/keys`, next to `DEPICTIO_AUTH_KEYS_DIR`, which is the variable the server reads |
+| `DEPICTIO_LOCAL_REFERENCE_HOME` | - | The local home `depictio local dev` clones a new worktree stack from, so it starts with data. `--from` wins. Unset: `<homes root>/local-ref` when it is a home |
 
 ---
 

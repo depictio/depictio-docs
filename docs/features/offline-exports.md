@@ -103,6 +103,19 @@ on the report card. It opens a side-by-side page (`/dashboard-report/<id>`):
 
 The report layout is versioned with the dashboard, so a restore brings it back.
 
+??? note "Report settings and tile keys"
+
+    The editor stores the layer as `settings` (the whole document) and `tiles` (one entry
+    per tile, named by `tab_id` and `component_id`). A tile key left unset keeps the export's default.
+
+    **`settings`**
+
+    --8<-- "_model-reference/report/settings.md"
+
+    **`tiles`**
+
+    --8<-- "_model-reference/report/tile.md"
+
 ## Visitors of a public project <span class="ver-badge">v1.24.1+</span> { #public-visitors }
 
 [![The export window of a public dashboard on Ready copy: dashboard only, report + dashboard and the PDF, with their sizes](../images/features/offline-exports/visitor_ready_copy_light.webp#only-light){ width="780" }](../images/features/offline-exports/visitor_ready_copy_light.webp){target=_blank}

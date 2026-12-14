@@ -142,6 +142,43 @@ jobs:
 
           echo "CLI reference generated: $COMMAND_COUNT commands, $OPTION_COUNT options"
 
+      - name: Generate the YAML key reference
+        run: |
+          # Same image and same pattern as the CLI reference: dump.py imports the
+          # pydantic models (advanced viz configs, components, report layer,
+          # branding) and writes their fields to a mounted folder, not stdout.
+          mkdir -p "$RUNNER_TEMP/model-reference"
+          chmod 777 "$RUNNER_TEMP/model-reference"
+          docker run --rm \
+            -e DEPICTIO_TELEMETRY_ENABLED=false \
+            -v "$PWD/scripts/model-reference:/model-reference:ro" \
+            -v "$RUNNER_TEMP/model-reference:/out" \
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ steps.version.outputs.image_tag }} \
+            python /model-reference/dump.py -o /out/model-reference.json
+
+          # dump.py exits non-zero on too few models or fields; check the JSON
+          # here too before it replaces the committed one.
+          echo "Validating model reference..."
+          if ! jq empty "$RUNNER_TEMP/model-reference/model-reference.json" 2>/dev/null; then
+            echo "Error: Invalid JSON in model-reference.json"
+            exit 1
+          fi
+          MODEL_COUNT=$(jq '[.groups[] | (.models + .nested)[]] | length' "$RUNNER_TEMP/model-reference/model-reference.json")
+          FIELD_COUNT=$(jq '[.groups[] | (.models + .nested + [.base // empty])[] | .fields[]] | length' "$RUNNER_TEMP/model-reference/model-reference.json")
+          VIZ_COUNT=$(jq '.groups.advanced_viz.models | length' "$RUNNER_TEMP/model-reference/model-reference.json")
+          if [ "$MODEL_COUNT" -lt 55 ] || [ "$FIELD_COUNT" -lt 1200 ] || [ "$VIZ_COUNT" -lt 40 ]; then
+            echo "Error: model-reference.json has too few models ($MODEL_COUNT), fields ($FIELD_COUNT) or viz kinds ($VIZ_COUNT)"
+            exit 1
+          fi
+          cp "$RUNNER_TEMP/model-reference/model-reference.json" docs/_model-reference/model-reference.json
+
+          # Standard library only: renders the snippets in docs/_model-reference/
+          # from the JSON, then checks them as the pre-commit hook does.
+          python3 scripts/model-reference/render.py
+          python3 scripts/model-reference/render.py --check
+
+          echo "Model reference generated: $MODEL_COUNT models, $FIELD_COUNT fields, $VIZ_COUNT viz kinds"
+
       - name: Update pyproject.toml version
         run: |
           sed -i "s/^version = .*/version = \"${{ steps.version.outputs.image_tag }}\"/" pyproject.toml
@@ -162,6 +199,7 @@ jobs:
             ### Changes
             - Updated OpenAPI specification from released Docker image
             - Regenerated the CLI command reference (docs/depictio-cli/usage.md) from the same image
+            - Regenerated the YAML key tables (docs/_model-reference/) from the same image
             - Updated version in pyproject.toml
 
             ### Source
@@ -178,6 +216,7 @@ jobs:
             docs/api/openapi.json
             docs/depictio-cli/cli-reference.json
             docs/depictio-cli/usage.md
+            docs/_model-reference
             pyproject.toml
 
       - name: Summary

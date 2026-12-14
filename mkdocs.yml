@@ -4,9 +4,11 @@ site_url: https://depictio.github.io/depictio-docs/
 site_description: "Documentation for Depictio"
 
 # Hand-written notes the CLI reference includes with pymdownx.snippets
-# (scripts/cli-reference/render.py): not pages of their own.
+# (scripts/cli-reference/render.py), and the generated key tables
+# (scripts/model-reference/render.py): not pages of their own.
 exclude_docs: |
   /depictio-cli/_notes/
+  /_model-reference/
 
 # Repository Information
 repo_url: https://github.com/depictio/depictio
@@ -184,6 +186,7 @@ plugins:
           - installation/docker.md
           - installation/kubernetes.md
           - installation/local.md
+          - installation/allinone.md
           - installation/cli.md
           - installation/configuration.md
           - installation/env-reference.md
@@ -342,6 +345,7 @@ nav:
           - Docker Compose: installation/docker.md
           - Kubernetes: installation/kubernetes.md
           - Python package: installation/local.md
+          - All-in-one image: installation/allinone.md
       - Upgrade guides:
           - "v1.12.0: MinIO → SeaweedFS": installation/upgrade/v1.12.0-seaweedfs.md
       - CLI:
@@ -440,6 +444,7 @@ nav:
       - Components:
           - Component types: features/components.md
           - Advanced visualizations: features/advanced-visualizations.md
+          - Advanced visualization keys: features/advanced-visualizations-config.md
           - Export and embedding: features/component-export.md
       - Data and filtering:
           - Selection filtering: features/interactive-selection-filtering.md
