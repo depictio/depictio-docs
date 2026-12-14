@@ -164,7 +164,7 @@ Each child tab opens with a short intro and a strip of key numbers, then at most
 three open sections; tables and details follow, collapsed. The persistent *Sample
 filters* (the condition column, sample id, subject and sex) sit in the left panel
 and narrow every tab through the sample sheet's
-[cross-DC links](#cross-dc-links). The *Sample sheet* is pinned, collapsed, to the
+[cross-DC links](../../features/cross-dc-filtering.md). The *Sample sheet* is pinned, collapsed, to the
 bottom of every child tab. Clones are defined within a subject, so the subject
 colours the per-sample lines and annotates the heatmaps.
 

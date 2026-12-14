@@ -33,7 +33,7 @@ docker compose up -d
 
     ---
 
-    Copy `.env.example` to `.env` to change the S3 password.
+    Download [`.env.example`](https://raw.githubusercontent.com/depictio/depictio/stable/.env.example) as `.env` to change the S3 password.
 
     [:octicons-arrow-right-24: Advanced configuration](docker.md#advanced-configuration)
 

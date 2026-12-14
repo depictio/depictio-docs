@@ -20,8 +20,13 @@ cd depictio
 
 helm install depictio helm-charts/depictio \
   -f helm-charts/depictio/values.yaml \
+  --set secrets.bootstrapAdminEmail=admin@example.org \
+  --set secrets.bootstrapAdminPassword='<at-least-8-characters>' \
   -n depictio --create-namespace
 ```
+
+The chart requires the bootstrap admin: on an empty database the backend refuses to start
+without both values. [S3 credentials](#s3-credentials) shows them in a values file.
 
 ### Step 2 — Wait for pods
 
@@ -86,8 +91,6 @@ environment-specific files.
 |------|---------|
 | [`values-embl-demo-base.yaml`](https://github.com/depictio/depictio/blob/main/helm-charts/depictio/values-embl-demo-base.yaml) | Shared settings (storage, resources, auth, S3) |
 | [`values-embl-demo.yaml`](https://github.com/depictio/depictio/blob/main/helm-charts/depictio/values-embl-demo.yaml) | Demo overlay (ingress, image tags, replicas) |
-| [`values-embl-demo-dev.yaml`](https://github.com/depictio/depictio/blob/main/helm-charts/depictio/values-embl-demo-dev.yaml) | Dev overlay (debug flags, reduced resources) |
-| [`values-embl-auth.yaml`](https://github.com/depictio/depictio/blob/main/helm-charts/depictio/values-embl-auth.yaml) | Multi-user auth + Google OAuth |
 
 Usage pattern:
 
@@ -100,9 +103,8 @@ helm install depictio helm-charts/depictio \
 ```
 
 !!! note "Secrets file"
-    `values-embl-secrets.yaml` is gitignored — it holds the S3 passwords and OAuth
-    secrets that must be created locally. See `values-embl-auth.yaml` for the
-    expected key names.
+    `values-embl-secrets.yaml` holds the `secrets.*` keys (S3 password, bootstrap admin) and
+    is kept out of git. Create your own with the keys shown in [S3 credentials](#s3-credentials).
 
 ### Single-user vs Multi-user mode
 
@@ -322,10 +324,27 @@ Each ingress has its own `annotations` block, applied in isolation:
 # my-values.yaml
 ingress:
   enabled: true
-  host: depictio.yourdomain.com
+  ingressClassName: nginx
+  hosts:
+    - host: depictio.yourdomain.com
+      paths:
+        - path: /
+          pathType: Prefix
+          service:
+            name: depictio-viewer
+            portName: http
+    - host: api.depictio.yourdomain.com
+      paths:
+        - path: /
+          pathType: Prefix
+          service:
+            name: depictio-backend
+            portName: http
   tls:
-    enabled: true
-    secretName: depictio-tls
+    - hosts:
+        - depictio.yourdomain.com
+        - api.depictio.yourdomain.com
+      secretName: depictio-tls
   annotations:
     nginx.ingress.kubernetes.io/proxy-body-size: "100m"
     # OIDC annotations applied to the viewer ingress only
@@ -344,6 +363,10 @@ s3:
     inheritDefaultAnnotations: false
     annotations: {}                     # no auth — restrict at network policy
 ```
+
+`ingress.hosts` and `ingress.tls` are lists, as in
+[`values-embl-demo.yaml`](https://github.com/depictio/depictio/blob/main/helm-charts/depictio/values-embl-demo.yaml).
+With `hosts` empty, the chart derives the hostnames from `global.domain` and `global.urlPattern`.
 
 `inheritDefaultAnnotations` controls whether `ingress.annotations` are
 merged into the per-route ingress. Set `false` when the per-route ingress
@@ -444,6 +467,20 @@ celery:
     `DEPICTIO_INGESTION_ASYNC_DELTATABLE_UPSERT` and `DEPICTIO_INGESTION_BROWSER_TRIGGER`
     off on Kubernetes: with either on, the jobs they create are never picked up.
 
+### Redis memory cap <small>(v1.24.4+)</small> { #redis-maxmemory }
+
+Redis holds the DataFrame cache, the Celery broker and task results. The chart starts it with
+`--maxmemory`, by default 75% of `redis.resources.limits.memory` (Mi or Gi units), so the cache
+evicts instead of growing until the pod is OOM-killed.
+
+| Key | Default |
+|-----|---------|
+| `redis.maxmemory` | empty: 75% of the memory limit; `"768mb"` sets it, `"0"` removes the cap |
+| `redis.maxmemoryPolicy` | `volatile-lru`: evicts only keys with a TTL, never a queued task |
+
+The Redis pod restarts on the first upgrade to a chart with this setting. Outside Kubernetes, see
+[Cap Redis on the server](env-reference.md#redis-cache).
+
 ### Pod labels and internet egress <small>(v1.22.0+)</small> { #pod-labels }
 
 `backend.podLabels` and `celery.podLabels` add labels to the backend and worker pods (the pod
@@ -486,6 +523,24 @@ viewer:
     limits:
       memory: "2Gi"
       cpu: "1"
+```
+
+### Other chart values { #other-chart-values }
+
+| Key | Effect |
+|-----|--------|
+| `mongo.useOperator` | `false` (default): self-managed StatefulSet. `true`: a pre-installed Percona operator manages the replica set |
+| `mongo.auth` | `enabled`, `username`, `password`: SCRAM auth, required with the operator; supply the password from a secrets file |
+| `global.urlPattern` | Hostnames when `ingress.hosts` is empty: `type` `prefix` (`<release>-api.<domain>`), `subdomain` or `custom` templates |
+| `podDisruptionBudget` | `enabled` and `minAvailable`: a budget only for components running more than one replica |
+| `demo.autoWipeOnUpgrade` | `true` deletes the PVCs before each upgrade: demo instances only |
+| `storageClass`, `persistence.*` | Storage class (`standard` by default) and per-volume `size` and `accessMode` for mongo, s3, screenshots, keys, config and uploads |
+
+The chart is also published as an OCI artifact, to install without cloning (add the
+`secrets.bootstrapAdmin*` values from the Quick Start):
+
+```bash
+helm install depictio oci://ghcr.io/depictio/depictio-helm --version <chart-version> -n depictio --create-namespace
 ```
 
 ### Google Analytics

@@ -162,7 +162,7 @@ Each child tab opens with a short intro and a strip of four cards, then at most
 three open sections; tables and details follow, collapsed. The persistent *Sample
 filters* (your grouping column, then the sample id) sit in the left panel and narrow
 every tab through cross-DC links on the metadata `sample` column, see
-[Cross-DC links](#cross-dc-links). The *Sample sheet* is pinned, collapsed, to the
+[Cross-DC links](../../features/cross-dc-filtering.md). The *Sample sheet* is pinned, collapsed, to the
 bottom of every child tab.
 
 Where a tab names *your grouping column*, that is whichever metadata column the

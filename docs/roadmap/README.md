@@ -152,8 +152,14 @@ Three sections, one question each:
   key: "completed"
   sub_title: "v1.21.0 ✅"
 
-- title: "Imaging, AI & serverless"
-  content: "Bioimage collections, an AI assistant and MCP agents, a dashboard as a single file"
+- title: "Pipelines publish, offline exports"
+  content: "A Nextflow subworkflow publishes a run's dashboards, a dashboard as one offline file or a Quarto report, a shared figure palette, a local stack per worktree"
+  icon: ":fontawesome-solid-file-export:"
+  key: "completed"
+  sub_title: "v1.22.0 – v1.24.x ✅"
+
+- title: "Imaging & AI"
+  content: "Bioimage collections, an AI assistant and MCP agents"
   icon: ":fontawesome-solid-hammer:"
   key: "inprogress"
   sub_title: "In progress 🚧"
@@ -174,7 +180,21 @@ One row per capability, newest first, in sections that open on click. The
 [feature docs](../features/README.md) are the reference; these tables only say *when*
 something arrived.
 
-???+ success "v1.21: projects from the data, what's new, runs compared, Send / Receive"
+???+ success "v1.22 to v1.24: pipelines that publish, offline exports and reports, local worktrees"
+
+    | Capability | Since | Docs |
+    | ---------- | ----- | ---- |
+    | `depictio local` served under a proxy path prefix, such as JupyterHub | v1.24.13 | [Python package](../installation/local.md) |
+    | Project Builder rework: the builder flow with the catalog | v1.24.10 | [Project Builder](../usage/projects/guide.md#project-builder) |
+    | `depictio local dev`, `clone` and `cache`: one command per worktree, copy-on-write clones, shared caches | v1.24.5 | [Python package](../installation/local.md) |
+    | Offline copies for the visitors of a public project, ready to download | v1.24.1 | [Public visitors](../features/offline-exports.md#public-visitors) |
+    | A shared figure palette, automatic figure marks, a report editor | v1.24.0 | [Branding](../usage/administration/branding.md) · [Report editor](../features/offline-exports.md#report-editor) |
+    | A dashboard as one offline HTML file, and Quarto reports rendered for you | v1.23.0 | [Offline exports](../features/offline-exports.md) |
+    | Helm backups: a volume, a schedule and an off-cluster copy | v1.22.1 | [Backups](../installation/kubernetes.md#backups) |
+    | YAML and JSON samplesheets, read as the same CSV | v1.22.0 | [Remote data and manifests](../usage/projects/remote-data.md) |
+    | The `depictio/publish` Nextflow subworkflow: a pipeline ships its own dashboards | v1.22.0 | [Nextflow subworkflow](../workflows/nextflow/subworkflow.md) |
+
+??? success "v1.21: projects from the data, what's new, runs compared, Send / Receive"
 
     | Capability | Since | Docs |
     | ---------- | ----- | ---- |
@@ -184,6 +204,7 @@ something arrived.
     | Sample labels from the dashboard, saved to the table or exported as a sheet | v1.21.0 | [Metadata panel](../features/metadata-panel.md) |
     | A project sent to another instance with an invite code, served read-only there | v1.21.0 | [Send to another instance](../usage/administration/migrate.md#send-to-another-instance) |
     | OpenID Connect sign-in | v1.21.0 | [Single sign-on](../installation/sso/index.md) |
+    | Google Cloud Storage read through its S3 API | v1.21.0 | [Google Cloud Storage](../usage/projects/remote-data.md#google-cloud-storage) |
 
 ??? success "v1.17 to v1.20: embedding, groups and SAML, proteins, the genome browser"
 
@@ -195,7 +216,7 @@ something arrived.
     | Scope banner on one-unit tabs, linked views, zoom synced across residue tiles | v1.19.1 | [Scope banner](../features/dashboards.md#scope-banner) · [Linked view](../features/dashboards.md#linked-view) |
     | Protein tiles linked by residue, with structures from the run, AlphaFold DB or ESMFold | v1.19.0 | [Proteins](../features/proteins.md) |
     | Add user: an administrator creates an account with an initial password | v1.19.0 | [Adding a user](../usage/guides/web_ui.md#add-a-user) |
-    | SAML 2.0 sign-in, with groups from the identity provider | v1.18.0 | [Single sign-on (SAML)](../installation/sso/index.md) |
+    | Single sign-on with groups from the identity provider (SAML 2.0, replaced by OpenID Connect in v1.21.0) | v1.18.0 | [Single sign-on (OIDC)](../installation/sso/index.md) |
     | User groups: share a project with a whole lab | v1.18.0 | [Groups](../usage/administration/groups.md) |
     | Remembered filters, and filter links that carry the active filters | v1.18.0 | [Remembered filters](../usage/guides/dashboard_usage.md#remembered-filters) |
     | Viewers may comment | v1.17.2 | [Viewers can comment](../features/comments-annotations.md#viewers-can-comment) |
@@ -278,14 +299,6 @@ Grouped by theme. Each item links the pull request that implements it, so its
 real state is always one click away. The catalog picker, Tool Studio and composed dashboards
 that lowered the cost of a project have shipped.
 
-### :material-folder-plus-outline: Projects and data
-
-| Item | What it would give you | Pull request |
-| ---- | ---------------------- | ------------ |
-| :material-hammer-wrench: **Project builder** | Define the collections of a project yourself, on a server or without one | [#1182](https://github.com/depictio/depictio/pull/1182) |
-| :material-file-code-outline: **YAML and JSON samplesheets** | Samplesheets in YAML or JSON, next to the CSV and TSV ones | [#1289](https://github.com/depictio/depictio/pull/1289) |
-| :material-google-cloud: **Google Cloud Storage** | Read pipeline results from a GCS bucket through its S3 API | [#1291](https://github.com/depictio/depictio/pull/1291) |
-
 ### :material-microscope: Imaging and spatial
 
 | Item | What it would give you | Pull request |
@@ -302,13 +315,6 @@ that lowered the cost of a project have shipped.
 | :material-chat-processing-outline: **AI assistant** | Opt-in dashboard chat, component generation, typed suggestions and budgeted read-only analysis reports | [#964](https://github.com/depictio/depictio/pull/964) |
 | :material-auto-fix: **Generated dashboards** | A whole dashboard from a project, reviewed tile by tile, every generated component checked | [#1028](https://github.com/depictio/depictio/pull/1028) |
 | :material-server-network: **MCP server** | Scoped tokens and in-app agent teams (draft) | [#1125](https://github.com/depictio/depictio/pull/1125) |
-
-### :material-file-export-outline: Export and sharing
-
-| Item | What it would give you | Pull request |
-| ---- | ---------------------- | ------------ |
-| :material-file-export-outline: **Single-file dashboard** | A dashboard that opens without Depictio, deployed as one file | [#963](https://github.com/depictio/depictio/pull/963) |
-| :material-notebook-outline: **Notebook and Quarto** | A dashboard as a notebook, and a Quarto report rendered for you | [#1034](https://github.com/depictio/depictio/pull/1034) |
 
 ---
 
@@ -342,7 +348,7 @@ something up.
 | Idea | What it would give you | Link |
 | ---- | ---------------------- | ---- |
 | :material-file-document-edit-outline: **Report while exploring** | Assemble what you find into a report with a live Quarto preview, no re-execution | [#1148](https://github.com/depictio/depictio/issues/1148) |
-| :material-flask-outline: **Citable science** | Immutable, DOI-citable app releases on the public EMBL instance, and sample-to-viz provenance via [LabID](https://grp-gbcs.embl-community.io/labid-user-docs/). A [Quarto](https://quarto.org/) export is [in progress](#export-and-sharing) | [#1303](https://github.com/depictio/depictio/issues/1303) · [#931](https://github.com/depictio/depictio/issues/931) |
+| :material-flask-outline: **Citable science** | Immutable, DOI-citable app releases on the public EMBL instance, and sample-to-viz provenance via [LabID](https://grp-gbcs.embl-community.io/labid-user-docs/). A [Quarto](https://quarto.org/) report [has shipped](../features/offline-exports.md#reports) | [#1303](https://github.com/depictio/depictio/issues/1303) · [#931](https://github.com/depictio/depictio/issues/931) |
 ### :material-graph-outline: Workflow ecosystems and publishing
 
 | Idea | What it would give you | Link |

@@ -37,7 +37,7 @@ We recommend at least 8 GB of RAM and a multi-core CPU for optimal performance, 
 
 ### How do I install Depictio?
 
-Please refer to our [Installation Guide](../installation/install.md) for detailed instructions on how to install Depictio in different environments.
+Please refer to our [Installation Guide](../installation/README.md) for detailed instructions on how to install Depictio in different environments.
 
 ### Can I run Depictio on my local machine?
 
@@ -55,13 +55,17 @@ Depictio currently supports all tabular formats (CSV, TSV, XLSX, Parquet, etc.) 
 
 ### Can I share my dashboards with others?
 
-Depictio currently supports instance-level sharing of dashboards. You can make your dashboards public or private, and share them with other users on the same instance. Future versions will include more advanced sharing options with role-based access control (RBAC) and user groups. We're also envisioning to support sharing dashboards with external users via public links and via [SciLifeLab Serve](https://serve.scilifelab.se/).
+Yes. You can make your dashboards public or private, and share projects with other users on the same instance, or with whole [groups](../usage/administration/groups.md) (owner, editor or viewer roles), since v1.18.0. Groups can also be mirrored from an OpenID Connect provider: see [Groups and access](../installation/sso/groups-and-access.md). Depictio also runs on [SciLifeLab Serve](../installation/kubernetes.md#scilifelab-serve).
 
 ## Technical Questions
 
 ### How does Depictio handle large datasets?
 
 Depictio relies on [Polars](https://pola.rs/) and [Delta lake](https://delta.io/) for efficient data processing and storage. This allows it to handle large datasets efficiently, leveraging lazy evaluation and optimized query execution.
+
+### What is Code Mode, and is it safe?
+
+Code Mode builds a figure from Python and Plotly code instead of the UI. The code runs under RestrictedPython, with only pandas, numpy and Plotly available, and no file, network or system access. See [Figure components](../features/components.md#code-mode) and [Code execution security](../features/security.md#code-execution-security-code-mode).
 
 ### Can I integrate Depictio with my existing workflows?
 
