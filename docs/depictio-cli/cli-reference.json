@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "program": "depictio",
-  "version": "1.24.3",
+  "version": "1.25.0",
   "help_options": [
     "--help",
     "-h"
@@ -338,6 +338,78 @@
           "show_default": true
         },
         {
+          "name": "code",
+          "kind": "option",
+          "opts": [
+            "--code"
+          ],
+          "secondary_opts": [],
+          "type": {
+            "name": "path"
+          },
+          "required": false,
+          "multiple": false,
+          "nargs": 1,
+          "default": null,
+          "metavar": "CHECKOUT",
+          "help": "Run the depictio code of this clone or worktree (first on the API's and worker's PYTHONPATH, with its own viewer bundle), on the dependencies of the running installation",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": null,
+          "is_flag": false,
+          "count": false,
+          "show_default": true
+        },
+        {
+          "name": "reload",
+          "kind": "option",
+          "opts": [
+            "--reload"
+          ],
+          "secondary_opts": [],
+          "type": {
+            "name": "boolean"
+          },
+          "required": false,
+          "multiple": false,
+          "nargs": 1,
+          "default": false,
+          "metavar": null,
+          "help": "Restart the API and the worker when a .py file of the code changes (native file events, needs watchfiles). Off by default.",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": null,
+          "is_flag": true,
+          "count": false,
+          "show_default": true
+        },
+        {
+          "name": "base_url",
+          "kind": "option",
+          "opts": [
+            "--base-url"
+          ],
+          "secondary_opts": [],
+          "type": {
+            "name": "str"
+          },
+          "required": false,
+          "multiple": false,
+          "nargs": 1,
+          "default": null,
+          "metavar": null,
+          "help": "URL path the app is served under, behind a proxy. Detected on JupyterHub, code-server and Codespaces; '' for none.",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": null,
+          "is_flag": false,
+          "count": false,
+          "show_default": true
+        },
+        {
           "name": "template",
           "kind": "option",
           "opts": [
@@ -533,6 +605,246 @@
     {
       "path": [
         "local",
+        "list"
+      ],
+      "name": "list",
+      "group": false,
+      "help": "List the local homes (~/.depictio/local*): port, running, size, last used.",
+      "short_help": "List the local homes (~/.depictio/local*): port, running, size, last used.",
+      "epilog": "",
+      "hidden": false,
+      "deprecated": false,
+      "panel": null,
+      "params": [
+        {
+          "name": "root",
+          "kind": "option",
+          "opts": [
+            "--root"
+          ],
+          "secondary_opts": [],
+          "type": {
+            "name": "path"
+          },
+          "required": false,
+          "multiple": false,
+          "nargs": 1,
+          "default": null,
+          "metavar": null,
+          "help": "Folder holding the homes (default: ~/.depictio)",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": null,
+          "is_flag": false,
+          "count": false,
+          "show_default": true
+        },
+        {
+          "name": "as_json",
+          "kind": "option",
+          "opts": [
+            "--json"
+          ],
+          "secondary_opts": [],
+          "type": {
+            "name": "boolean"
+          },
+          "required": false,
+          "multiple": false,
+          "nargs": 1,
+          "default": false,
+          "metavar": null,
+          "help": "Print JSON",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": null,
+          "is_flag": true,
+          "count": false,
+          "show_default": true
+        }
+      ],
+      "alias_of": null,
+      "aliases": []
+    },
+    {
+      "path": [
+        "local",
+        "prune"
+      ],
+      "name": "prune",
+      "group": false,
+      "help": "Delete stopped local homes unused for longer than --older-than.\n\nA dry run unless --yes. A running home, or one whose state cannot be read, is kept.",
+      "short_help": "Delete stopped local homes unused for longer than --older-than.",
+      "epilog": "",
+      "hidden": false,
+      "deprecated": false,
+      "panel": null,
+      "params": [
+        {
+          "name": "older_than",
+          "kind": "option",
+          "opts": [
+            "--older-than"
+          ],
+          "secondary_opts": [],
+          "type": {
+            "name": "str"
+          },
+          "required": false,
+          "multiple": false,
+          "nargs": 1,
+          "default": "14d",
+          "metavar": null,
+          "help": "Unused for longer than this: 14d, 12h",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": null,
+          "is_flag": false,
+          "count": false,
+          "show_default": true
+        },
+        {
+          "name": "root",
+          "kind": "option",
+          "opts": [
+            "--root"
+          ],
+          "secondary_opts": [],
+          "type": {
+            "name": "path"
+          },
+          "required": false,
+          "multiple": false,
+          "nargs": 1,
+          "default": null,
+          "metavar": null,
+          "help": "Folder holding the homes (default: ~/.depictio)",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": null,
+          "is_flag": false,
+          "count": false,
+          "show_default": true
+        },
+        {
+          "name": "yes",
+          "kind": "option",
+          "opts": [
+            "--yes"
+          ],
+          "secondary_opts": [],
+          "type": {
+            "name": "boolean"
+          },
+          "required": false,
+          "multiple": false,
+          "nargs": 1,
+          "default": false,
+          "metavar": null,
+          "help": "Delete (default: dry run)",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": null,
+          "is_flag": true,
+          "count": false,
+          "show_default": true
+        },
+        {
+          "name": "legacy_env",
+          "kind": "option",
+          "opts": [
+            "--legacy-env"
+          ],
+          "secondary_opts": [],
+          "type": {
+            "name": "boolean"
+          },
+          "required": false,
+          "multiple": false,
+          "nargs": 1,
+          "default": false,
+          "metavar": null,
+          "help": "Instead, delete the per-home env/ folders of stopped homes: every home now shares one services env",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": null,
+          "is_flag": true,
+          "count": false,
+          "show_default": true
+        }
+      ],
+      "alias_of": null,
+      "aliases": []
+    },
+    {
+      "path": [
+        "local",
+        "clone"
+      ],
+      "name": "clone",
+      "group": false,
+      "help": "Fork an ingested local home without ingesting again.\n\nCopies the database, object store, keys, secrets and CLI configuration,\ncopy-on-write where the filesystem can (APFS, btrfs, XFS), else as a plain copy.\nLogs, caches, the downloaded binaries and the recorded ports are left out: the\nfirst `up` of the copy picks its own ports and rewrites its CLI configuration.\n\nThe copy shares the source's admin password, S3 password, token signing keys and\ntokens: a token works on both, and revoking it on one leaves it valid on the other.",
+      "short_help": "Fork an ingested local home without ingesting again.",
+      "epilog": "",
+      "hidden": false,
+      "deprecated": false,
+      "panel": null,
+      "params": [
+        {
+          "name": "source",
+          "kind": "argument",
+          "opts": [
+            "source"
+          ],
+          "secondary_opts": [],
+          "type": {
+            "name": "path"
+          },
+          "required": true,
+          "multiple": false,
+          "nargs": 1,
+          "default": null,
+          "metavar": null,
+          "help": "The local home to copy; it must be stopped",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": null
+        },
+        {
+          "name": "target",
+          "kind": "argument",
+          "opts": [
+            "target"
+          ],
+          "secondary_opts": [],
+          "type": {
+            "name": "path"
+          },
+          "required": true,
+          "multiple": false,
+          "nargs": 1,
+          "default": null,
+          "metavar": null,
+          "help": "A new or empty folder for the copy",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": null
+        }
+      ],
+      "alias_of": null,
+      "aliases": []
+    },
+    {
+      "path": [
+        "local",
         "export"
       ],
       "name": "export",
@@ -620,6 +932,392 @@
         "local",
         "export"
       ],
+      "aliases": []
+    },
+    {
+      "path": [
+        "local",
+        "dev"
+      ],
+      "name": "dev",
+      "group": false,
+      "help": "Start a worktree's own local server: one home per branch, cloned from a\nreference home when there is one, running the worktree's code with --reload.\n\nStop it with the DEPICTIO_LOCAL_HOME=<home> depictio local down line it prints.",
+      "short_help": "Start a worktree's own local server: one home per branch, cloned from a reference home when there is one, running the worktree's code with --reload.",
+      "epilog": "",
+      "hidden": false,
+      "deprecated": false,
+      "panel": null,
+      "params": [
+        {
+          "name": "worktree",
+          "kind": "argument",
+          "opts": [
+            "worktree"
+          ],
+          "secondary_opts": [],
+          "type": {
+            "name": "path"
+          },
+          "required": false,
+          "multiple": false,
+          "nargs": 1,
+          "default": null,
+          "metavar": null,
+          "help": "The clone or worktree to run (default: the current git checkout)",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": null
+        },
+        {
+          "name": "home",
+          "kind": "option",
+          "opts": [
+            "--home"
+          ],
+          "secondary_opts": [],
+          "type": {
+            "name": "path"
+          },
+          "required": false,
+          "multiple": false,
+          "nargs": 1,
+          "default": null,
+          "metavar": null,
+          "help": "The local home to use (default: local-<branch slug>)",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": null,
+          "is_flag": false,
+          "count": false,
+          "show_default": true
+        },
+        {
+          "name": "from_home",
+          "kind": "option",
+          "opts": [
+            "--from"
+          ],
+          "secondary_opts": [],
+          "type": {
+            "name": "path"
+          },
+          "required": false,
+          "multiple": false,
+          "nargs": 1,
+          "default": null,
+          "metavar": "HOME",
+          "help": "Clone a new home from this stopped home (default: $DEPICTIO_LOCAL_REFERENCE_HOME, else local-ref when it exists)",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": null,
+          "is_flag": false,
+          "count": false,
+          "show_default": true
+        },
+        {
+          "name": "fresh",
+          "kind": "option",
+          "opts": [
+            "--fresh"
+          ],
+          "secondary_opts": [],
+          "type": {
+            "name": "boolean"
+          },
+          "required": false,
+          "multiple": false,
+          "nargs": 1,
+          "default": false,
+          "metavar": null,
+          "help": "Start a new home empty, without a reference home",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": null,
+          "is_flag": true,
+          "count": false,
+          "show_default": true
+        },
+        {
+          "name": "reload",
+          "kind": "option",
+          "opts": [
+            "--reload"
+          ],
+          "secondary_opts": [
+            "--no-reload"
+          ],
+          "type": {
+            "name": "boolean"
+          },
+          "required": false,
+          "multiple": false,
+          "nargs": 1,
+          "default": true,
+          "metavar": null,
+          "help": "Restart the API and the worker when a .py file changes (on by default)",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": null,
+          "is_flag": true,
+          "count": false,
+          "show_default": true
+        },
+        {
+          "name": "port",
+          "kind": "option",
+          "opts": [
+            "--port"
+          ],
+          "secondary_opts": [],
+          "type": {
+            "name": "int range"
+          },
+          "required": false,
+          "multiple": false,
+          "nargs": 1,
+          "default": null,
+          "metavar": null,
+          "help": "API/viewer port (as for up)",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": null,
+          "is_flag": false,
+          "count": false,
+          "show_default": true
+        },
+        {
+          "name": "open_browser",
+          "kind": "option",
+          "opts": [
+            "--open"
+          ],
+          "secondary_opts": [
+            "--no-open"
+          ],
+          "type": {
+            "name": "boolean"
+          },
+          "required": false,
+          "multiple": false,
+          "nargs": 1,
+          "default": true,
+          "metavar": null,
+          "help": "Open the dashboards page in a browser",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": null,
+          "is_flag": true,
+          "count": false,
+          "show_default": true
+        },
+        {
+          "name": "root",
+          "kind": "option",
+          "opts": [
+            "--root"
+          ],
+          "secondary_opts": [],
+          "type": {
+            "name": "path"
+          },
+          "required": false,
+          "multiple": false,
+          "nargs": 1,
+          "default": null,
+          "metavar": null,
+          "help": "Folder holding the homes (default: ~/.depictio)",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": null,
+          "is_flag": false,
+          "count": false,
+          "show_default": true
+        }
+      ],
+      "alias_of": null,
+      "aliases": []
+    },
+    {
+      "path": [
+        "local",
+        "cache"
+      ],
+      "name": "cache",
+      "group": true,
+      "help": "List and prune the cache local homes share: services envs and viewer bundles.",
+      "short_help": "List and prune the cache local homes share: services envs and viewer bundles.",
+      "epilog": "",
+      "hidden": false,
+      "deprecated": false,
+      "panel": null,
+      "params": [],
+      "alias_of": null,
+      "aliases": []
+    },
+    {
+      "path": [
+        "local",
+        "cache",
+        "list"
+      ],
+      "name": "list",
+      "group": false,
+      "help": "List the cache entries: kind, hash, size, last used, current / in use.",
+      "short_help": "List the cache entries: kind, hash, size, last used, current / in use.",
+      "epilog": "",
+      "hidden": false,
+      "deprecated": false,
+      "panel": null,
+      "params": [
+        {
+          "name": "as_json",
+          "kind": "option",
+          "opts": [
+            "--json"
+          ],
+          "secondary_opts": [],
+          "type": {
+            "name": "boolean"
+          },
+          "required": false,
+          "multiple": false,
+          "nargs": 1,
+          "default": false,
+          "metavar": null,
+          "help": "Print JSON",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": null,
+          "is_flag": true,
+          "count": false,
+          "show_default": true
+        }
+      ],
+      "alias_of": null,
+      "aliases": []
+    },
+    {
+      "path": [
+        "local",
+        "cache",
+        "prune"
+      ],
+      "name": "prune",
+      "group": false,
+      "help": "Delete old viewer bundles, services envs no home uses, and leftovers.\n\nA dry run unless --yes. The current services env, one a running process uses and\none being installed are kept. A deleted viewer bundle stays served by the\ncheckouts that hardlinked it.",
+      "short_help": "Delete old viewer bundles, services envs no home uses, and leftovers.",
+      "epilog": "",
+      "hidden": false,
+      "deprecated": false,
+      "panel": null,
+      "params": [
+        {
+          "name": "older_than",
+          "kind": "option",
+          "opts": [
+            "--older-than"
+          ],
+          "secondary_opts": [],
+          "type": {
+            "name": "str"
+          },
+          "required": false,
+          "multiple": false,
+          "nargs": 1,
+          "default": "14d",
+          "metavar": null,
+          "help": "Viewer bundles unused for longer than this: 14d, 12h",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": null,
+          "is_flag": false,
+          "count": false,
+          "show_default": true
+        },
+        {
+          "name": "keep",
+          "kind": "option",
+          "opts": [
+            "--keep"
+          ],
+          "secondary_opts": [],
+          "type": {
+            "name": "int range"
+          },
+          "required": false,
+          "multiple": false,
+          "nargs": 1,
+          "default": 3,
+          "metavar": null,
+          "help": "Always keep this many most recent bundles",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": null,
+          "is_flag": false,
+          "count": false,
+          "show_default": true
+        },
+        {
+          "name": "yes",
+          "kind": "option",
+          "opts": [
+            "--yes"
+          ],
+          "secondary_opts": [],
+          "type": {
+            "name": "boolean"
+          },
+          "required": false,
+          "multiple": false,
+          "nargs": 1,
+          "default": false,
+          "metavar": null,
+          "help": "Delete (default: dry run)",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": null,
+          "is_flag": true,
+          "count": false,
+          "show_default": true
+        },
+        {
+          "name": "force",
+          "kind": "option",
+          "opts": [
+            "--force"
+          ],
+          "secondary_opts": [],
+          "type": {
+            "name": "boolean"
+          },
+          "required": false,
+          "multiple": false,
+          "nargs": 1,
+          "default": false,
+          "metavar": null,
+          "help": "Also delete old services envs whose use cannot be checked (no psutil)",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": null,
+          "is_flag": true,
+          "count": false,
+          "show_default": true
+        }
+      ],
+      "alias_of": null,
       "aliases": []
     },
     {
@@ -869,6 +1567,30 @@
           "envvar": null,
           "panel": "Project and runs",
           "is_flag": false,
+          "count": false,
+          "show_default": true
+        },
+        {
+          "name": "public",
+          "kind": "option",
+          "opts": [
+            "--public"
+          ],
+          "secondary_opts": [],
+          "type": {
+            "name": "boolean"
+          },
+          "required": false,
+          "multiple": false,
+          "nargs": 1,
+          "default": false,
+          "metavar": null,
+          "help": "Create the project Public: any signed-in user can open it. Without it, a project ingested from a template is Private, and a project file keeps its `is_public`. A project that exists keeps its visibility: change it on its Permissions page. Not with --user.",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": "Project and runs",
+          "is_flag": true,
           "count": false,
           "show_default": true
         },
@@ -4976,7 +5698,7 @@
       ],
       "name": "export-static",
       "group": false,
-      "help": "Export a static bundle from a RUNNING instance (serverless producer A).\n\nRuns fully local against the instance's backing services — MongoDB and\nS3/MinIO must be reachable from this process (configure via the standard\nDEPICTIO_MONGODB_* / DEPICTIO_MINIO_* environment variables, exactly as the\nAPI reads them). There is intentionally no HTTP path: the export calls the\nserver render pipeline in-process (the API-endpoint flavour is producer C,\nRFC §3.3). Run it on the instance host, inside the backend container, or\nanywhere with port-forwards to Mongo + S3.\n\nComponents the static runtime can serve live (cards, filters, text) ship\ntheir data; everything else is frozen at the default filter state or\nomitted with a reason — use --check to see the tier table first.\n\nThe bundle carries the dashboard's whole TAB FAMILY (one copy of each data\ncollection, however many tabs read it), entered on the tab you named. Pass\n--single-tab for just that tab.\n\nExample:\n    depictio dashboard export-static 6824cb3b89d2b72169309737 --check\n    depictio dashboard export-static 6824cb3b89d2b72169309737 --out bundle.html\n    depictio dashboard export-static 6824cb3b89d2b72169309737 --single-tab",
+      "help": "Export a static bundle from a RUNNING instance (serverless producer A).\n\n`depictio dashboard export <id> --format static` builds the same file through\nthe server's API instead, with the CLI token and no access to its services.\n\nRuns fully local against the instance's backing services — MongoDB and\nS3/MinIO must be reachable from this process (configure via the standard\nDEPICTIO_MONGODB_* / DEPICTIO_MINIO_* environment variables, exactly as the\nAPI reads them). There is intentionally no HTTP path: the export calls the\nserver render pipeline in-process (the API-endpoint flavour is producer C,\nRFC §3.3). Run it on the instance host, inside the backend container, or\nanywhere with port-forwards to Mongo + S3.\n\nComponents the static runtime can serve live (cards, filters, text) ship\ntheir data; everything else is frozen at the default filter state or\nomitted with a reason — use --check to see the tier table first.\n\nThe bundle carries the dashboard's whole TAB FAMILY (one copy of each data\ncollection, however many tabs read it), entered on the tab you named. Pass\n--single-tab for just that tab.\n\nExample:\n    depictio dashboard export-static 6824cb3b89d2b72169309737 --check\n    depictio dashboard export-static 6824cb3b89d2b72169309737 --out bundle.html\n    depictio dashboard export-static 6824cb3b89d2b72169309737 --single-tab",
       "short_help": "Export a static bundle from a RUNNING instance (serverless producer A).",
       "epilog": "",
       "hidden": false,
@@ -5300,8 +6022,8 @@
       ],
       "name": "export",
       "group": false,
-      "help": "Export a dashboard from the server to a YAML file.\n\nDownloads the dashboard configuration and saves it as a minimal YAML file\nsuitable for version control and re-import.\n\nExample:\n    depictio dashboard export 6824cb3b89d2b72169309737 --server local\n    depictio dashboard export 6824cb3b89d2b72169309737 --server admin_config.yaml -o my-dashboard.yaml",
-      "short_help": "Export a dashboard from the server to a YAML file.",
+      "help": "Export a dashboard from the server: YAML, Quarto, a rendered report, or offline HTML.\n\nThe default, --format yaml, saves the dashboard configuration as a minimal YAML\nfile for version control and re-import. The other formats go through the server's\nexport API, as the web UI does, with the CLI token: the CLI starts the export,\nfollows its progress and downloads the file.\n\nThe reports need the server's export switched on (DEPICTIO_NOTEBOOK_EXPORT_ENABLED,\nand DEPICTIO_NOTEBOOK_EXPORT_RENDER_ENABLED for html, pdf and combined). Static\nexport (DEPICTIO_STATIC_EXPORT_ENABLED) is limited to the owners of the project,\nas in the UI. To build a static bundle on the server's own host without the API,\nsee `depictio dashboard export-static`.\n\nExample:\n    depictio dashboard export 6824cb3b89d2b72169309737 --server local\n    depictio dashboard export 6824cb3b89d2b72169309737 --server admin_config.yaml -o my-dashboard.yaml\n    depictio dashboard export 6824cb3b89d2b72169309737 --format qmd\n    depictio dashboard export 6824cb3b89d2b72169309737 --format pdf --pdf-style mono -o reports/\n    depictio dashboard export 6824cb3b89d2b72169309737 --format combined --timeout 1800\n    depictio dashboard export 6824cb3b89d2b72169309737 --format static -o offline.html",
+      "short_help": "Export a dashboard from the server: YAML, Quarto, a rendered report, or offline HTML.",
       "epilog": "",
       "hidden": false,
       "deprecated": false,
@@ -5391,9 +6113,147 @@
           "required": false,
           "multiple": false,
           "nargs": 1,
-          "default": "dashboard.yaml",
+          "default": null,
           "metavar": null,
-          "help": "Output file path",
+          "help": "Output file, or a directory to put it in. Default: dashboard.yaml for yaml, else the name the server gives (from the dashboard's title) in the current directory.",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": null,
+          "is_flag": false,
+          "count": false,
+          "show_default": true
+        },
+        {
+          "name": "export_format",
+          "kind": "option",
+          "opts": [
+            "--format",
+            "-f"
+          ],
+          "secondary_opts": [],
+          "type": {
+            "name": "choice",
+            "choices": [
+              "yaml",
+              "qmd",
+              "html",
+              "pdf",
+              "combined",
+              "static"
+            ]
+          },
+          "required": false,
+          "multiple": false,
+          "nargs": 1,
+          "default": "yaml",
+          "metavar": null,
+          "help": "yaml: the dashboard definition, for version control and re-import. qmd: a Quarto document. html / pdf: the rendered report. combined: the report and the interactive dashboard in one HTML file. static: the offline dashboard HTML.",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": null,
+          "is_flag": false,
+          "count": false,
+          "show_default": true
+        },
+        {
+          "name": "theme",
+          "kind": "option",
+          "opts": [
+            "--theme"
+          ],
+          "secondary_opts": [],
+          "type": {
+            "name": "choice",
+            "choices": [
+              "paper",
+              "classic"
+            ]
+          },
+          "required": false,
+          "multiple": false,
+          "nargs": 1,
+          "default": null,
+          "metavar": null,
+          "help": "Look of the report (qmd, html, pdf, combined): paper (default) or classic.",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": null,
+          "is_flag": false,
+          "count": false,
+          "show_default": false
+        },
+        {
+          "name": "pdf_style",
+          "kind": "option",
+          "opts": [
+            "--pdf-style"
+          ],
+          "secondary_opts": [],
+          "type": {
+            "name": "choice",
+            "choices": [
+              "color",
+              "colour",
+              "mono"
+            ]
+          },
+          "required": false,
+          "multiple": false,
+          "nargs": 1,
+          "default": null,
+          "metavar": null,
+          "help": "Colours of the PDF (--format pdf): color (default) or mono (for printing).",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": null,
+          "is_flag": false,
+          "count": false,
+          "show_default": false
+        },
+        {
+          "name": "timeout",
+          "kind": "option",
+          "opts": [
+            "--timeout"
+          ],
+          "secondary_opts": [],
+          "type": {
+            "name": "float range"
+          },
+          "required": false,
+          "multiple": false,
+          "nargs": 1,
+          "default": 600.0,
+          "metavar": null,
+          "help": "Seconds to wait for a rendered export (html, pdf, combined, static).",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": null,
+          "is_flag": false,
+          "count": false,
+          "show_default": true
+        },
+        {
+          "name": "poll_interval",
+          "kind": "option",
+          "opts": [
+            "--poll-interval"
+          ],
+          "secondary_opts": [],
+          "type": {
+            "name": "float range"
+          },
+          "required": false,
+          "multiple": false,
+          "nargs": 1,
+          "default": 2.0,
+          "metavar": null,
+          "help": "Seconds between two checks of a rendered export's progress.",
           "hidden": false,
           "deprecated": false,
           "envvar": null,
@@ -6168,7 +7028,7 @@
           "nargs": 1,
           "default": null,
           "metavar": null,
-          "help": "Folder to write the template bundle to (default: <dir>/.depictio/template, or ~/.depictio/builder/... when <dir> is read-only)",
+          "help": "Folder to write project.yaml to (default: <dir>, or ~/.depictio/builder/... when <dir> is read-only)",
           "hidden": false,
           "deprecated": false,
           "envvar": null,
@@ -6246,6 +7106,30 @@
           "envvar": null,
           "panel": null,
           "is_flag": true,
+          "count": false,
+          "show_default": true
+        },
+        {
+          "name": "base_url",
+          "kind": "option",
+          "opts": [
+            "--base-url"
+          ],
+          "secondary_opts": [],
+          "type": {
+            "name": "str"
+          },
+          "required": false,
+          "multiple": false,
+          "nargs": 1,
+          "default": null,
+          "metavar": null,
+          "help": "URL path the builder is served under, behind a proxy (default on JupyterHub: $VSCODE_PROXY_URI, Codespaces, else $JUPYTERHUB_SERVICE_PREFIX/proxy/<port>)",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": null,
+          "is_flag": false,
           "count": false,
           "show_default": true
         }
@@ -7183,8 +8067,8 @@
       ],
       "name": "list",
       "group": false,
-      "help": "List every tool + output with its recipe and render targets.",
-      "short_help": "List every tool + output with its recipe and render targets.",
+      "help": "List every tool with its output and render counts.",
+      "short_help": "List every tool with its output and render counts.",
       "epilog": "",
       "hidden": false,
       "deprecated": false,
@@ -7200,8 +8084,8 @@
       ],
       "name": "info",
       "group": false,
-      "help": "Show one tool's identity (clickable URLs) + every output in detail.",
-      "short_help": "Show one tool's identity (clickable URLs) + every output in detail.",
+      "help": "Show a tool and its outputs: the files it reads, its columns and what each one renders.\n\nTakes a tool id or an output id, the same names `catalog preview` takes.",
+      "short_help": "Show a tool and its outputs: the files it reads, its columns and what each one renders.",
       "epilog": "",
       "hidden": false,
       "deprecated": false,
@@ -7221,12 +8105,85 @@
           "multiple": false,
           "nargs": 1,
           "default": null,
-          "metavar": null,
-          "help": "Tool id, e.g. qiime2 or pangolin",
+          "metavar": "TOOL_OR_OUTPUT",
+          "help": "A tool id (pangolin) or an output id (pangolin_report): an output shows its tool and that output only",
           "hidden": false,
           "deprecated": false,
           "envvar": null,
           "panel": null
+        },
+        {
+          "name": "output",
+          "kind": "option",
+          "opts": [
+            "--output",
+            "-o"
+          ],
+          "secondary_opts": [],
+          "type": {
+            "name": "str"
+          },
+          "required": false,
+          "multiple": false,
+          "nargs": 1,
+          "default": null,
+          "metavar": null,
+          "help": "Show only this output (full id, or without the tool prefix)",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": null,
+          "is_flag": false,
+          "count": false,
+          "show_default": true
+        },
+        {
+          "name": "brief",
+          "kind": "option",
+          "opts": [
+            "--brief"
+          ],
+          "secondary_opts": [],
+          "type": {
+            "name": "boolean"
+          },
+          "required": false,
+          "multiple": false,
+          "nargs": 1,
+          "default": false,
+          "metavar": null,
+          "help": "One line per output: id, mode, files, renders",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": null,
+          "is_flag": true,
+          "count": false,
+          "show_default": true
+        },
+        {
+          "name": "as_json",
+          "kind": "option",
+          "opts": [
+            "--json"
+          ],
+          "secondary_opts": [],
+          "type": {
+            "name": "boolean"
+          },
+          "required": false,
+          "multiple": false,
+          "nargs": 1,
+          "default": false,
+          "metavar": null,
+          "help": "The entry as JSON, for scripts",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": null,
+          "is_flag": true,
+          "count": false,
+          "show_default": true
         }
       ],
       "alias_of": null,
@@ -7239,7 +8196,7 @@
       ],
       "name": "preview",
       "group": false,
-      "help": "Preview an output's components in the browser, on its bundled fixture.\n\nServed on an ephemeral localhost server (Ctrl-C to stop); --out FILE exports a\nportable, self-contained HTML instead.\n\nRenders every renders_as target through the depictio React viewer's real\nComponentRenderer (figure/card/table today). The data is computed Dash-free from\nthe output's bundled fixture. Needs the prebuilt bundle\n(cd depictio/viewer && pnpm run build:catalog-preview).",
+      "help": "Preview an output's components in the browser, on its bundled fixture.\n\nTakes an output id, or a tool id to preview all of that tool's outputs on one\npage (the gallery, filtered to the tool; a tool with one output opens it).\n\nServed on an ephemeral localhost server (Ctrl-C to stop); --out FILE exports a\nportable, self-contained HTML instead.\n\nRenders every renders_as target through the depictio React viewer's real\nComponentRenderer (figure/card/table today). The data is computed Dash-free from\nthe output's bundled fixture. Needs the prebuilt bundle\n(cd depictio/viewer && pnpm run build:catalog-preview); without it (a PyPI\ninstall), opens the output in the published catalog instead.",
       "short_help": "Preview an output's components in the browser, on its bundled fixture.",
       "epilog": "",
       "hidden": false,
@@ -7260,8 +8217,8 @@
           "multiple": false,
           "nargs": 1,
           "default": null,
-          "metavar": null,
-          "help": "Output id, e.g. qiime2_alpha_diversity",
+          "metavar": "TOOL_OR_OUTPUT",
+          "help": "An output id (qiime2_alpha_diversity) or a tool id (qiime2: all its outputs)",
           "hidden": false,
           "deprecated": false,
           "envvar": null,
@@ -7376,7 +8333,7 @@
       ],
       "name": "gallery",
       "group": false,
-      "help": "Browse the whole catalog on one page in the browser.\n\nEvery tool's outputs, grouped, with component-type badges, fixture chips,\nsearch/filter and copyable renders_as, served on an ephemeral localhost server\n(Ctrl-C to stop).\n\nClicking an output opens its full live preview (same renderer as\ncatalog preview). Pass --out FILE to export a portable, self-contained HTML\ninstead.\n\nServed or exported, the page needs the prebuilt bundle\n(cd depictio/viewer && pnpm run build:catalog-preview).",
+      "help": "Browse the whole catalog on one page in the browser.\n\nEvery tool's outputs, grouped, with component-type badges, fixture chips,\nsearch/filter and copyable renders_as, served on an ephemeral localhost server\n(Ctrl-C to stop).\n\nClicking an output opens its full live preview (same renderer as\ncatalog preview). Pass --out FILE to export a portable, self-contained HTML\ninstead.\n\nServed or exported, the page needs the prebuilt bundle\n(cd depictio/viewer && pnpm run build:catalog-preview); without it (a PyPI\ninstall), opens the published catalog instead (--out then fails).",
       "short_help": "Browse the whole catalog on one page in the browser.",
       "epilog": "",
       "hidden": false,
@@ -7855,6 +8812,30 @@
           "envvar": null,
           "panel": "Project and runs",
           "is_flag": false,
+          "count": false,
+          "show_default": true
+        },
+        {
+          "name": "public",
+          "kind": "option",
+          "opts": [
+            "--public"
+          ],
+          "secondary_opts": [],
+          "type": {
+            "name": "boolean"
+          },
+          "required": false,
+          "multiple": false,
+          "nargs": 1,
+          "default": false,
+          "metavar": null,
+          "help": "Create the project Public: any signed-in user can open it. Without it, a project ingested from a template is Private, and a project file keeps its `is_public`. A project that exists keeps its visibility: change it on its Permissions page. Not with --user.",
+          "hidden": false,
+          "deprecated": false,
+          "envvar": null,
+          "panel": "Project and runs",
+          "is_flag": true,
           "count": false,
           "show_default": true
         },
