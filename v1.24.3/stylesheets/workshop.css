@@ -460,6 +460,7 @@ body:has(.ws-meta.ws-ep4) .md-sidebar--secondary .twemoji { color: #D4A017; }
 .md-typeset table .twemoji.dp-card { color: #45B8AC; }
 .md-typeset table .twemoji.dp-interactive { color: #8BC34A; }
 .md-typeset table .twemoji.dp-table { color: #6495ED; }
+.md-typeset table .twemoji.dp-advanced-viz { color: #d6336c; }
 .md-typeset table .twemoji.dp-multiqc { color: #201637; } /* the app's current MultiQC mark */
 [data-md-color-scheme="slate"] .md-typeset table .twemoji.dp-multiqc { color: #fff; }
 .md-typeset table .twemoji[class*="dp-"] { font-size: 1.15em; vertical-align: -.12em; margin-right: .15em; }

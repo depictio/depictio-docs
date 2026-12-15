@@ -8114,6 +8114,13 @@
 </div>
 <div class="admonition overview">
 <p class="admonition-title">Overview</p>
+<p><strong>Questions</strong></p>
+<ul>
+<li>How do I turn a folder of results into a project, when no template exists?</li>
+<li>What goes in the project file?</li>
+<li>How do I check and ingest it?</li>
+</ul>
+<p><strong>Objectives</strong></p>
 <ul>
 <li>Describe a folder of results with the <strong>Project Builder</strong>: runs, data collections and links.</li>
 <li>Write the project file, ingest it, and open the project.</li>
@@ -8267,7 +8274,7 @@
 </code></pre></div>
 <ol>
 <li>The project is created on the server, with the name you typed in step 2.</li>
-<li>The four collections are sent: the CLI reads your files where they are and sends only the tables.</li>
+<li>The four collections are sent: the CLI reads your files where they are and sends the server only what the dashboards show.</li>
 <li>The address of the project. Add <code>--dry-run</code> to any <code>ingest</code> to check before sending.</li>
 </ol>
 <p>Open the <strong>Project</strong> link: you see the workflow, its 3 runs, 4 data collections and 3 links.</p>
@@ -8325,7 +8332,7 @@
 <td><strong>Module</strong> <code>fastp</code>; <strong>Plot</strong> <code>Filtered Reads</code></td>
 </tr>
 <tr>
-<td><span class="twemoji dp-advanced-viz"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1c0-.21-.07-.41-.18-.57L13 8.35V4h-2v4.35L5.18 18.43c-.11.16-.18.36-.18.57m1 3a3 3 0 0 1-3-3c0-.6.18-1.16.5-1.63L9 7.81V6a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1v1.81l5.5 9.56c.32.47.5 1.03.5 1.63a3 3 0 0 1-3 3zm7-6 1.34-1.34L16.27 18H7.73l2.66-4.61zm-.5-4a.5.5 0 0 1 .5.5.5.5 0 0 1-.5.5.5.5 0 0 1-.5-.5.5.5 0 0 1 .5-.5"></path></svg></span> <strong>Advanced viz</strong></td>
+<td><span class="twemoji dp-advanced-viz"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 2h2v18h18v2H2zm12 12.5L12 18H7.94l-2.02-3.5L7.94 11H12zm.08-8L12.06 10H8L6 6.5 8 3h4.06zm7.17 4L19.23 14h-4.04l-2.02-3.5L15.19 7h4.04z"></path></svg></span> <strong>Advanced viz</strong></td>
 <td><code>variants</code></td>
 <td><strong>Lollipop plot</strong>; <strong>Column bindings</strong> <code>feature_id</code> = <code>GENE</code>, <code>position</code> = <code>POS</code>, <code>category</code> = <code>EFFECT</code>; optional <code>effect</code> = <code>AF</code> (stem height)</td>
 </tr>

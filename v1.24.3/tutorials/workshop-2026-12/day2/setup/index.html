@@ -8048,6 +8048,12 @@
 </div>
 <div class="admonition overview">
 <p class="admonition-title">Overview</p>
+<p><strong>Questions</strong></p>
+<ul>
+<li>Where do I run the command line?</li>
+<li>How does it connect to my server?</li>
+</ul>
+<p><strong>Objectives</strong></p>
 <ul>
 <li>Open a terminal with the Depictio CLI: JupyterHub, Codespace or laptop.</li>
 <li>Get your <code>CLI.yaml</code> and check the connection.</li>
@@ -8146,7 +8152,7 @@
 </ul>
 </div>
 <ol>
-<li>Open the <strong>workshop server</strong> (link in the Zoom chat) and sign in. The first time, choose your own password: until then, the server refuses everything else, the CLI included.</li>
+<li>Open the <strong>workshop server</strong> (link in the Zoom chat) and sign in.</li>
 <li>Click your profile badge at the top right (1): <strong>Account settings</strong> opens.</li>
 <li>
 <p>Open <strong>CLI agents</strong> (2), then click <strong>Add configuration</strong> (3).</p>
@@ -8174,7 +8180,7 @@
 </code></pre></div>
 <p>Then follow what you did in step 5:</p>
 <ul>
-<li><strong>Copy.</strong> Run <code>code ~/.depictio/CLI.yaml</code>: an empty file opens. Paste the content and save with <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>S</kbd>.</li>
+<li><strong>Copy.</strong> Run <code>code-server ~/.depictio/CLI.yaml</code>: an empty file opens. Paste the content and save with <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>S</kbd>.</li>
 <li>
 <p><strong>Download.</strong> Drag <code>CLI.yaml</code> onto the VS Code <strong>Explorer</strong> panel, on the left. Then, in the terminal, from that folder:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>mv<span class="w"> </span>CLI.yaml<span class="w"> </span>~/.depictio/CLI.yaml
@@ -8202,7 +8208,7 @@
 <a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">    </span><span class="nt">access_token</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">•••</span><span class="w">            </span><span class="c1">#    signs each command in as you [[2]]</span>
 <a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">    </span><span class="nt">refresh_token</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">•••</span><span class="w">           </span><span class="c1">#    not used by the CLI today [[2]]</span>
 <a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">    </span><span class="nt">expire_datetime</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">…</span><span class="w">           </span><span class="c1">#    the configuration stops working on this date [[2]]</span>
-<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="nt">s3_storage</span><span class="p">:</span><span class="w">                      </span><span class="c1"># where the CLI writes your tables [[3]]</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="nt">s3_storage</span><span class="p">:</span><span class="w">                      </span><span class="c1"># where the CLI writes your data [[3]]</span>
 <a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="w">  </span><span class="nt">external_host</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">… [[3]]</span>
 <a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="w">  </span><span class="nt">bucket</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">… [[3]]</span>
 <a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="w">  </span><span class="nt">root_user</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">… [[3]]</span>
@@ -8211,7 +8217,7 @@
 <ol>
 <li><strong>Which server.</strong> <code>api_base_url</code> is the workshop server.</li>
 <li><strong>Who you are.</strong> Your account and its tokens; the configuration stops working on <code>expire_datetime</code>.</li>
-<li><strong>Where your tables go.</strong> The CLI writes your tables straight to the server's storage, hence its address, bucket and keys.</li>
+<li><strong>Where your data goes.</strong> The CLI writes your data straight to the server's storage, hence its address, bucket and keys.</li>
 </ol>
 <div class="admonition warning">
 <p class="admonition-title">Keep it private</p>
@@ -8232,9 +8238,9 @@
 <ol>
 <li>the file is complete;</li>
 <li>the server knows your account;</li>
-<li>the storage accepts your tables.</li>
+<li>the storage accepts your data.</li>
 </ol>
-<p>If a line starts with ✗, or the CLI answers <em>Change your password first</em>, set your password in the browser and run the check again. Still failing? Paste the last lines of the output in the Zoom chat, never the <code>CLI.yaml</code>. Otherwise you are ready: keep the terminal open.</p>
+<p>If a line starts with ✗, paste the last lines of the output in the Zoom chat, never the <code>CLI.yaml</code>. Otherwise you are ready: keep the terminal open.</p>
 <div class="admonition challenge">
 <p class="admonition-title">Challenge 0.1: until when?</p>
 <p>Run <code>depictio config show</code>. Until when does your configuration work? Are your token and the storage password printed?</p>
