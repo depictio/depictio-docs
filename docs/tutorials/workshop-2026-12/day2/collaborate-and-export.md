@@ -15,6 +15,14 @@ description: "Hands-on 3: on your own nf-core/viralrecon dashboard, comment and 
 </div>
 
 !!! overview "Overview"
+    **Questions**
+
+    - How do I comment on a figure and go back to a version?
+    - How do I share a project?
+    - How do I hand a dashboard over as a file?
+
+    **Objectives**
+
     - Comment on a figure and annotate it.
     - Save a version and compare it with the previous one.
     - Share the project with your group, and optionally export the dashboard.
@@ -64,6 +72,7 @@ Every save records a version of the dashboard, and each component keeps its own 
         What you will see: teal and orange bars, a thick red line at 90 %, and the axis named *Breadth (%)*.
 
     Click **Save changes**.
+
 3. Click **Save** in the dock. Your dashboard now has a new version.
 4. Open the **Component actions** menu again and click **History**. Use the left arrow to go to the previous version, then switch on **Compare**: the previous version is on the left, **Current** on the right. The card, the bar colours and the threshold line differ.
 

@@ -39,7 +39,7 @@ glightbox: true
 
     ---
 
-    <span class="ws-role">Designer · nf-core/ampliseq</span>
+    <span class="ws-role">Editor · nf-core/ampliseq</span>
 
     How do I change a dashboard without changing it for others?
 
@@ -95,7 +95,7 @@ After the setup, the episodes take you through three roles, one after the other.
 | Role | Episodes | What you do |
 |---|---|---|
 | :material-account-eye-outline: **Reader** | 1 | Read a shared dashboard: filter, select, comment. You change nothing |
-| :material-pencil-outline: **Designer** | 2 | Change a dashboard, in your own copy; never the data |
+| :material-pencil-outline: **Editor** | 2 | Change a dashboard, in your own copy; never the data |
 | :material-plus-box-outline: **Creator** | 3, then the two optional ones | Bring data in, from a pipeline run or from files; share the project; add new data and follow what changed |
 
 ## Dataset
