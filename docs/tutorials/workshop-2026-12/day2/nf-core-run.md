@@ -15,6 +15,13 @@ description: "Turn an nf-core/viralrecon results folder into a Depictio project 
 </div>
 
 !!! overview "Overview"
+    **Questions**
+
+    - How does a pipeline Depictio knows skip the project file?
+    - How do I check a run before ingesting it?
+
+    **Objectives**
+
     - Dry-run a run folder: the CLI finds the pipeline and its template.
     - Ingest the run into a project of your own, and open its dashboard.
 

@@ -15,6 +15,13 @@ description: "Install the Depictio CLI, connect it to the workshop server with y
 </div>
 
 !!! overview "Overview"
+    **Questions**
+
+    - Where do I run the command line?
+    - How does it connect to my server?
+
+    **Objectives**
+
     - Open a terminal with the Depictio CLI: JupyterHub, Codespace or laptop.
     - Get your `CLI.yaml` and check the connection.
 
@@ -116,7 +123,7 @@ The CLI reads one file, `~/.depictio/CLI.yaml`. You create it once on the server
     - **JupyterHub or Codespace**: the terminal runs in the cloud, so a file downloaded in your browser is **not visible** from it. Drag the file onto the VS Code **Explorer**, or copy and paste its content.
     - **Laptop install**: the terminal and the browser are on the same computer, so the file is already in `~/Downloads`.
 
-1. Open the **workshop server** (link in the Zoom chat) and sign in. The first time, choose your own password: until then, the server refuses everything else, the CLI included.
+1. Open the **workshop server** (link in the Zoom chat) and sign in.
 2. Click your profile badge at the top right (1): **Account settings** opens.
 3. Open **CLI agents** (2), then click **Add configuration** (3).
 
@@ -145,7 +152,7 @@ The CLI reads one file, `~/.depictio/CLI.yaml`. You create it once on the server
 
         Then follow what you did in step 5:
 
-        - **Copy.** Run `code ~/.depictio/CLI.yaml`: an empty file opens. Paste the content and save with <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>S</kbd>.
+        - **Copy.** Run `code-server ~/.depictio/CLI.yaml`: an empty file opens. Paste the content and save with <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>S</kbd>.
         - **Download.** Drag `CLI.yaml` onto the VS Code **Explorer** panel, on the left. Then, in the terminal, from that folder:
 
             ```bash
@@ -175,7 +182,7 @@ user:                            # who you are [[2]]
     access_token: •••            #    signs each command in as you [[2]]
     refresh_token: •••           #    not used by the CLI today [[2]]
     expire_datetime: …           #    the configuration stops working on this date [[2]]
-s3_storage:                      # where the CLI writes your tables [[3]]
+s3_storage:                      # where the CLI writes your data [[3]]
   external_host: … [[3]]
   bucket: … [[3]]
   root_user: … [[3]]
@@ -184,7 +191,7 @@ s3_storage:                      # where the CLI writes your tables [[3]]
 
 1. **Which server.** `api_base_url` is the workshop server.
 2. **Who you are.** Your account and its tokens; the configuration stops working on `expire_datetime`.
-3. **Where your tables go.** The CLI writes your tables straight to the server's storage, hence its address, bucket and keys.
+3. **Where your data goes.** The CLI writes your data straight to the server's storage, hence its address, bucket and keys.
 
 !!! warning "Keep it private"
     `CLI.yaml` works like a password. Never paste it in the chat or commit it to git. Lost it? Create another configuration.
@@ -207,9 +214,9 @@ The version must be **1.24.11**. The three ✓ lines mean that:
 
 1. the file is complete;
 2. the server knows your account;
-3. the storage accepts your tables.
+3. the storage accepts your data.
 
-If a line starts with ✗, or the CLI answers *Change your password first*, set your password in the browser and run the check again. Still failing? Paste the last lines of the output in the Zoom chat, never the `CLI.yaml`. Otherwise you are ready: keep the terminal open.
+If a line starts with ✗, paste the last lines of the output in the Zoom chat, never the `CLI.yaml`. Otherwise you are ready: keep the terminal open.
 
 !!! challenge "Challenge 0.1: until when?"
     Run `depictio config show`. Until when does your configuration work? Are your token and the storage password printed?

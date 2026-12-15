@@ -11,10 +11,10 @@ glightbox: true
 </div>
 
 <div class="ws-meta ws-ep2" markdown>
-<span class="ws-chip" markdown="span">:material-pencil-outline: **Designer**</span> <span class="ws-chip" markdown="span">:material-database-outline: **Your copy of nf-core/ampliseq**</span> <span class="ws-chip" markdown="span">:material-timer-outline: **Hands-on 2 · 10 min**</span> <span class="ws-chip" markdown="span">:material-flag-outline: **After episode 1**</span>
+<span class="ws-chip" markdown="span">:material-pencil-outline: **Editor**</span> <span class="ws-chip" markdown="span">:material-database-outline: **Your copy of nf-core/ampliseq**</span> <span class="ws-chip" markdown="span">:material-timer-outline: **Hands-on 2 · 10 min**</span> <span class="ws-chip" markdown="span">:material-flag-outline: **After episode 1**</span>
 </div>
 
-!!! callout "You are a designer"
+!!! callout "You are an editor"
     - You build and edit dashboards on a project's data.
     - The shared dashboard is close to what you need, but one figure is missing.
     - You change a dashboard, never the data.
@@ -85,7 +85,7 @@ Click **Save** in the bottom toolbar. Every save is kept as a version of your da
     Who owns **nf-core/ampliseq (copy)**, and what happened to the shared **nf-core/ampliseq** when you added your figures? Did you change the data?
 
     ??? solution "Answer"
-        You own the copy, and only you can edit it. The shared dashboard is as it was, and so is the data: a designer changes a dashboard, never the data.
+        You own the copy, and only you can edit it. The shared dashboard is as it was, and so is the data: an editor changes a dashboard, never the data.
 
 !!! challenge "Challenge: read your figure"
     On your scatter plot of Step 3, point at the dot at the top right: which sample is it, and from which habitat? Which habitat has the highest values on both axes, which the lowest?

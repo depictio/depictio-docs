@@ -15,6 +15,14 @@ description: "Hands-on 1: build a project from a folder of three nf-core/viralre
 </div>
 
 !!! overview "Overview"
+    **Questions**
+
+    - How do I turn a folder of results into a project, when no template exists?
+    - What goes in the project file?
+    - How do I check and ingest it?
+
+    **Objectives**
+
     - Describe a folder of results with the **Project Builder**: runs, data collections and links.
     - Write the project file, ingest it, and open the project.
     - Build a dashboard of your own.
@@ -144,7 +152,7 @@ $ depictio ingest --project-config-path viralrecon-runs/project.yaml
 ```
 
 1. The project is created on the server, with the name you typed in step 2.
-2. The four collections are sent: the CLI reads your files where they are and sends only the tables.
+2. The four collections are sent: the CLI reads your files where they are and sends the server only what the dashboards show.
 3. The address of the project. Add `--dry-run` to any `ingest` to check before sending.
 
 Open the **Project** link: you see the workflow, its 3 runs, 4 data collections and 3 links.
@@ -169,7 +177,7 @@ Build a dashboard of your own. The table below suggests components: use some, al
     | :octicons-table-24:{ .dp-table } **Table** (full width) | `nextclade` | In **Columns visibility**, keep `sample`, `clade`, `qc.overallScore` and `qc.overallStatus` |
     | :material-chart-box:{ .dp-figure } **Figure** | `variants` | **Scatter Plot**; **X axis** `POS`; **Y axis** `AF`; **Color by** `EFFECT`; **Hover title** `SAMPLE` |
     | :depictio-multiqc:{ .dp-multiqc } **MultiQC** | `multiqc` | **Module** `fastp`; **Plot** `Filtered Reads` |
-    | :material-flask-outline:{ .dp-advanced-viz } **Advanced viz** | `variants` | **Lollipop plot**; **Column bindings** `feature_id` = `GENE`, `position` = `POS`, `category` = `EFFECT`; optional `effect` = `AF` (stem height) |
+    | :material-chart-scatter-plot-hexbin:{ .dp-advanced-viz } **Advanced viz** | `variants` | **Lollipop plot**; **Column bindings** `feature_id` = `GENE`, `position` = `POS`, `category` = `EFFECT`; optional `effect` = `AF` (stem height) |
 
 3. Arrange the components as you like, then click **Save**.
 4. Try the filters: pick a site, or move the **ct_value** range. Everything linked follows. With the suggested components, the two cards read **48** and **44** without a filter; the difference is the 4 samples that failed Nextclade.
