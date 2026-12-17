@@ -15,6 +15,9 @@ glightbox: true
 <span class="ws-chip" markdown="span">:material-account-school-outline: **No Depictio experience needed**</span> <span class="ws-chip" markdown="span">:material-web: **A browser, nothing to install**</span> <span class="ws-chip" markdown="span">:material-code-tags: **No programming; one optional Python exercise**</span>
 </div>
 
+!!! tip "Missed the session?"
+    The [recording of Day 1](../recordings.md#day-1-depictio-in-the-browser) is online, with chapters.
+
 ## Episodes
 
 <div class="grid cards ws-episodes" markdown>
