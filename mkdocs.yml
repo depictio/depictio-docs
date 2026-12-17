@@ -428,7 +428,6 @@ nav:
             - 2. An nf-core run with its template: tutorials/workshop-2026-12/day2/nf-core-run.md
             - 3. Work on your dashboard, together: tutorials/workshop-2026-12/day2/collaborate-and-export.md
             - Going further: tutorials/workshop-2026-12/day2/going-further.md
-          - Workshop recordings: tutorials/workshop-2026-12/recordings.md
   - Features:
       - Overview: features/README.md
       - Dashboards:

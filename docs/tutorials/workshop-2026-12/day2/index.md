@@ -17,7 +17,7 @@ glightbox: true
 </div>
 
 !!! tip "Missed the session?"
-    The [recording of Day 2](../recordings.md#day-2-depictio-build-and-share) is online, with chapters.
+    The [recording of Day 2](../../watch.md#workshop-recordings) is online.
 
 ## Episodes
 

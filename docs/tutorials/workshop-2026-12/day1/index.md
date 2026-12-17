@@ -16,7 +16,7 @@ glightbox: true
 </div>
 
 !!! tip "Missed the session?"
-    The [recording of Day 1](../recordings.md#day-1-depictio-in-the-browser) is online, with chapters.
+    The [recording of Day 1](../../watch.md#workshop-recordings) is online.
 
 ## Episodes
 
