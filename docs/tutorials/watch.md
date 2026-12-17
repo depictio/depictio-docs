@@ -37,7 +37,13 @@ via [SciLifeLab Serve](https://serve.scilifelab.se/).
 
 ## :material-school-outline: Workshop recordings
 
-The hands-on workshop "From an nf-core run to your dashboard", 15 and 16 December 2026. The exercises are cut out: at each **Hands-on** card, pause and follow the lesson.
+### From an nf-core run to your dashboard · December 2026
+
+Two-day hands-on workshop, 15 and 16 December 2026. The exercises are cut out: at each **Hands-on** card, pause and follow the lesson.
+
+!!! info "Recorded on v1.24.4"
+
+    Menus and labels may have moved since. Check the [changelog](../changelog/README.md) if something doesn't match what you see.
 
 <div class="video-embed">
   <iframe
