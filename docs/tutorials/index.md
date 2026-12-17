@@ -14,7 +14,7 @@ description: "Learn Depictio by watching it used, by following a short tutorial 
 
     ---
 
-    <span class="ws-role">1 webinar · 4 clips</span>
+    <span class="ws-role">1 webinar · 1 workshop</span>
 
     See it used, end to end.
 

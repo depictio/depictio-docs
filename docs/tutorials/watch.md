@@ -1,12 +1,12 @@
 ---
 title: "Watch"
 icon: material/play-circle-outline
-description: "Recorded talks and video walkthroughs: watch Depictio being used end to end, from ingesting a dataset to sharing a dashboard by URL."
+description: "Recorded webinars and workshops: watch Depictio used end to end, from ingesting a dataset to sharing a dashboard."
 ---
 
 # :material-play-circle-outline: Watch
 
-<p class="ws-lead">Recorded webinars and workshops, and short clips next to the pages they belong to.</p>
+<p class="ws-lead">Recorded webinars and workshops. Short clips sit in the guides, next to the steps they show.</p>
 
 ## :material-presentation-play: Talks & webinars
 
@@ -68,44 +68,6 @@ Two-day hands-on workshop, 15 and 16 December 2026. The exercises are cut out: a
 </div>
 
 <p class="video-caption">🎬 <strong>Day 2, 16 December 2026</strong> (EMBL session): build a project from the browser and the command line, then share it. Lesson: <a href="../workshop-2026-12/day2/">Depictio: build and share</a>.</p>
-
-## :material-play-circle-outline: Video walkthroughs
-
-<div class="grid cards ws-episodes" markdown>
-
--   <span class="ws-num">:material-play:</span> **[Projects](../usage/projects/guide.md)**
-
-    ---
-
-    <span class="ws-role">Projects guide</span>
-
-    Start a project from a source.
-
--   <span class="ws-num">:material-play:</span> **[Registering data with the CLI](../usage/get_started.md#video-tutorial)**
-
-    ---
-
-    <span class="ws-role">Getting Started</span>
-
-    The CLI against a project YAML.
-
--   <span class="ws-num">:material-play:</span> **[Building a dashboard](../usage/guides/dashboard_creation.md)**
-
-    ---
-
-    <span class="ws-role">Dashboard creation</span>
-
-    Components, interactivity, saving.
-
--   <span class="ws-num">:material-play:</span> **[Using a dashboard](../usage/guides/dashboard_usage.md)**
-
-    ---
-
-    <span class="ws-role">Using the dashboard</span>
-
-    Filters and selections across collections.
-
-</div>
 
 <div class="ws-next ws-links" markdown>
 [<span class="ws-k">Rather read?</span><span class="ws-t">Getting Started</span>](../usage/get_started.md){ .ws-help }
