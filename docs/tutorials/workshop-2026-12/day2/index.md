@@ -16,6 +16,9 @@ glightbox: true
 <span class="ws-chip" markdown="span">:material-console: **Some terminal practice**</span> <span class="ws-chip" markdown="span">:material-domain: **EMBL JupyterHub, nothing to install**</span> <span class="ws-chip" markdown="span">:material-account-group-outline: **EMBL only**</span>
 </div>
 
+!!! tip "Missed the session?"
+    The [recording of Day 2](../../watch.md#workshop-recordings) is online.
+
 ## Episodes
 
 <div class="grid cards ws-episodes" markdown>

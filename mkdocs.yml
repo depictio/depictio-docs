@@ -401,15 +401,16 @@ nav:
           - Authentication Modes: usage/guides/authentication-modes.md
           - Unauthenticated mode (legacy): usage/guides/unauthenticated_mode.md
   - Learn:
-      - Overview: tutorials/index.md
-      - Watch: tutorials/watch.md
-      - Step by step:
-          - tutorials/step-by-step/index.md
-          - What's new since your last visit: tutorials/whats-new.md
-          - Compare runs: tutorials/compare-runs.md
-          - Watch the data update: tutorials/data-updates.md
-          - Label samples: tutorials/metadata-panel.md
-          - Move a project to another instance: tutorials/instance-migration.md
+      - Learn:
+          - tutorials/index.md
+          - Watch: tutorials/watch.md
+          - Step by step:
+            - tutorials/step-by-step/index.md
+            - What's new since your last visit: tutorials/whats-new.md
+            - Compare runs: tutorials/compare-runs.md
+            - Watch the data update: tutorials/data-updates.md
+            - Label samples: tutorials/metadata-panel.md
+            - Move a project to another instance: tutorials/instance-migration.md
       - Hands-on courses:
           - tutorials/courses/index.md
           - Depictio in the browser:
